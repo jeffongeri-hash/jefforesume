@@ -1,6 +1,16 @@
 # Emergency Pathophysiology Atlas
 
-## Current request: anatomy-first Common Disease Atlas redesign
+## Current request: complete anatomy-first Common Disease Atlas batch
+- [x] Inventory all 43 lesson IDs at a97ce82: 15 anatomy-led, 28 generic three-step fallbacks
+- [x] Upgrade the 26 requested cardiovascular, GI, pulmonary, endocrine, neurologic, MSK/rheumatology, hematology and remaining GU lessons with reusable disease-specific scenes; also replace the prior right-HF EF view with dedicated RV/venous/renal anatomy
+- [x] Replace behavioral-health generic sequences with non-anatomic conceptual education; do not imply structural lesions or a simple chemical imbalance
+- [x] Preserve heart failure/organ labs, dermatology images, existing routes and all unrelated content; cross-link rather than duplicate emergency lessons
+- [x] Verify 54 source destinations, replace six retired links, confirm PubMed guideline titles and disclose publisher bot-blocking; original SVG provenance documented
+- [x] 226 tests across 24 files (26 new focused tests) and build OK; all 43 desktop routes and 29 new/updated phone routes passed with no overflow/browser errors, including playback, comparison, keyboard, reduced motion and six variant-intervention checks
+- [x] Commit one consolidated change to main; preview only and no production publication while the countdown security choice remains unresolved
+- [x] Leave countdown data, permissions, auth and environment configuration unchanged
+
+## Previous request: anatomy-first Common Disease Atlas redesign
 - [x] Reuse the ECG atlas four-chamber anatomy, valve timing, visual tokens and accessible playback inside `/common-disease-atlas`
 - [x] Replace EF bars with synchronized normal/HFrEF/HFpEF anatomy, illustrative hemodynamics and counterclockwise PV loops
 - [x] Add verified EF taxonomy, congestion/cardiorenal physiology, medication targets, monitoring/cautions and intervention overlays
