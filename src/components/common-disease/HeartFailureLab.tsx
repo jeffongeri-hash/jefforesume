@@ -6,6 +6,8 @@ import PressureVolumeLoop from './PressureVolumeLoop';
 import { useAnatomyPlayback } from './useAnatomyPlayback';
 import { cardiacCycleState, heartMetrics, heartPhaseAt, HEART_PHASES, HF_CLASSIFICATIONS, HF_CLINICAL_NOTES, HF_INTERVENTIONS, HF_MEDICATIONS, HF_PHENOTYPES, HF_SOURCES, type HeartPhenotype } from '@/data/commonDisease/heartFailure';
 import { pv } from '@/components/pathophysiology/sceneKit';
+import { ClinicalScenarioPanel } from './ClinicalConsiderationsLab';
+import { clinicalConsiderationFor } from '@/data/commonDisease/clinicalConsiderations';
 
 const STRUCTURE_INFO: Record<HeartStructure, { name: string; text: string }> = {
   ra: { name: 'Right atrium', text: 'Receives systemic venous blood from the superior and inferior venae cavae. Right atrial pressure is related to systemic venous congestion but is not directly measured by this drawing.' },
@@ -40,7 +42,7 @@ function CongestionKidneyInset({ intervention, medication }: { intervention: str
   </svg>;
 }
 
-export default function HeartFailureLab({ initialPhenotype = 'hfref' }: { initialPhenotype?: HeartPhenotype }) {
+export default function HeartFailureLab({ initialPhenotype = 'hfref', lessonId = 'hfref-systolic-heart-failure' }: { initialPhenotype?: HeartPhenotype; lessonId?: string }) {
   const playback = useAnatomyPlayback(4);
   const [phenotype, setPhenotype] = useState<HeartPhenotype>(initialPhenotype);
   const [showLabels, setShowLabels] = useState(true);
@@ -84,6 +86,7 @@ export default function HeartFailureLab({ initialPhenotype = 'hfref' }: { initia
 
     <section aria-label="Heart failure intervention overlays"><h4 className="font-journal text-xl">Interventions and hemodynamic profiles</h4><div className="mt-3 flex flex-wrap gap-2">{HF_INTERVENTIONS.map(item => <Button key={item.id} variant={intervention === item.id ? 'secondary' : 'outline'} aria-pressed={intervention === item.id} className="h-auto min-h-11 whitespace-normal" onClick={() => setIntervention(item.id)}>{item.name}</Button>)}</div><div className="mt-4 grid items-start gap-4 lg:grid-cols-2"><div><h5 className="font-semibold">{interventionInfo.target}</h5><p className="mt-2 text-sm leading-relaxed">{interventionInfo.text}</p><p className="mt-3 rounded border border-destructive/60 bg-destructive/10 p-3 text-sm"><strong>Caution:</strong> {interventionInfo.caution}</p></div><CongestionKidneyInset intervention={intervention} medication={medication} /></div><p className="mt-3 text-xs text-muted-foreground">Warm/cold describes perfusion; wet/dry describes congestion. These bedside profiles are approximations and can be mixed or misclassified. No blanket fluid or beta-blockade rule is safe.</p></section>
 
+    <ClinicalScenarioPanel profile={clinicalConsiderationFor(lessonId)} compact />
     <section aria-label="Heart failure clinical interpretation"><h4 className="font-journal text-xl">Diagnosis, congestion and cardiorenal connections</h4><div className="mt-3 grid gap-3 md:grid-cols-2">{HF_CLINICAL_NOTES.map(note => <details key={note.title} className="rounded-lg border border-border p-4" open={note.title.startsWith('HFpEF is')}><summary className="min-h-8 cursor-pointer text-sm font-semibold">{note.title}</summary><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{note.text}</p></details>)}</div></section>
     <section aria-label="Heart failure sources"><h4 className="font-journal text-lg">Authoritative sources</h4><ul className="mt-2 grid gap-2 text-sm md:grid-cols-2">{HF_SOURCES.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.name} ↗</a></li>)}</ul><p className="mt-3 text-xs text-muted-foreground">The cutaway paths and valve choreography were adapted from this project’s existing interactive 12-Lead ECG Atlas, whose anatomy was source-checked against AHA and CDC references. All graphics are original code-native SVG; no external clinical images are used.</p></section>
   </section>;

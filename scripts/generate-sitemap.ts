@@ -5,6 +5,7 @@ import { resolve } from "path"
 const BASE_URL = "https://jeffongeri.com"
 
 const staticPaths = [
+  "/common-disease-atlas", "/genetic-disorders-atlas", "/congenital-anomalies-atlas",
   "/cta-learning-atlas",
   "/neurology-atlas/visual-pathways",
   "/pathophysiology-atlas/traumatic-intracranial-hemorrhage", "/pathophysiology-atlas/pelvic-fracture-hemorrhage", "/pathophysiology-atlas/open-fracture",

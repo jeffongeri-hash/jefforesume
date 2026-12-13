@@ -89,6 +89,8 @@ const TraumaDetailLesson = lazy(() => import("./pages/TraumaDetailLesson"));
 const HeentAtlasLesson = lazy(() => import("./pages/HeentAtlasLesson"));
 const FinalSystemsLesson = lazy(() => import("./pages/FinalSystemsLesson"));
 const CommonDiseaseAtlas = lazy(() => import("./pages/CommonDiseaseAtlas"));
+const GeneticDisordersAtlas = lazy(() => import("./pages/GeneticDisordersAtlas"));
+const CongenitalAnomaliesAtlas = lazy(() => import("./pages/CongenitalAnomaliesAtlas"));
 const DermatologyAtlas = lazy(() => import("./pages/DermatologyAtlas"));
 const HeadNeckEmergencyLesson = lazy(() => import("./pages/HeadNeckEmergencyLesson"));
 const DermatologicEmergencyLesson = lazy(() => import("./pages/DermatologicEmergencyLesson"));
@@ -156,6 +158,8 @@ const App = () => (
                 <Route path="/cta-learning-atlas" element={<CtaLearningAtlas />} />
                 <Route path="/neurology-atlas/visual-pathways" element={<VisualPathwaysAtlas />} />
                 <Route path="/common-disease-atlas" element={<CommonDiseaseAtlas />} />
+                <Route path="/genetic-disorders-atlas" element={<GeneticDisordersAtlas />} />
+                <Route path="/congenital-anomalies-atlas" element={<CongenitalAnomaliesAtlas />} />
                 <Route path="/dermatology-atlas" element={<DermatologyAtlas />} />
                 <Route path="/dermatology-atlas/conditions" element={<DermatologyAtlas section="conditions" />} />
                 <Route path="/dermatology-atlas/medications" element={<DermatologyAtlas section="medications" />} />

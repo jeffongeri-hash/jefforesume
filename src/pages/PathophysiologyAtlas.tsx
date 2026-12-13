@@ -154,6 +154,7 @@ export default function PathophysiologyAtlas() {
         <p className="mt-6 text-xs font-semibold uppercase text-muted-foreground">Clinician-facing conceptual education</p>
         <h1 className="mt-2 font-journal text-3xl md:text-5xl">Emergency Pathophysiology Atlas</h1>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Code-native teaching animations of how emergencies can evolve. Not diagnostic tools, patient simulations or treatment protocols.</p>
+        <nav aria-label="Related clinical atlases" className="mt-5 flex flex-wrap gap-4 text-sm"><Link className="underline underline-offset-4" to="/common-disease-atlas">Common Disease Atlas</Link><Link className="underline underline-offset-4" to="/genetic-disorders-atlas">Genetic Disorders Atlas</Link><Link className="underline underline-offset-4" to="/congenital-anomalies-atlas">Congenital Anomalies Atlas</Link><Link className="underline underline-offset-4" to="/msk-anatomy-atlas">MSK Anatomy Atlas</Link></nav>
         <nav aria-label="Jump to system" className="mt-6 flex flex-wrap gap-2">
           {groups.map(g => <a key={g.id} href={`#sys-${g.id}`} className="rounded-full border border-border px-3 py-1 text-xs font-medium hover:border-primary">{g.label} <span className="text-muted-foreground">({g.lessons.length})</span></a>)}
         </nav>

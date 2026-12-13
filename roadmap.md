@@ -1,6 +1,14 @@
 # Emergency Pathophysiology Atlas
 
-## Current request: complete anatomy-first Common Disease Atlas batch
+## Current request: clinical intervention, genetics and congenital anomalies atlases
+- [x] Add a typed Clinical Considerations / Intervention Lab to all 43 existing Common Disease Atlas lesson IDs while preserving the detailed HF lab
+- [x] Build `/genetic-disorders-atlas` with 69 unique authored disorders, filters, direct links, molecular/organ art and six interactive inheritance examples
+- [x] Build `/congenital-anomalies-atlas` with 45 unique structural anomalies, normal/anomaly art and correct neonatal physiology/safety distinctions
+- [x] Add Professional and atlas-hub navigation plus direct-detail links and truthful coverage flags
+- [x] Verify sources, run 395 tests across 25 files, confirm build OK and all 157 desktop condition routes plus representative phone/reduced-motion checks with no browser errors or overflow
+- [x] Commit one consolidated batch to main; preview only, with no countdown data/permission/auth/env changes and no publication while its security choice remains unresolved
+
+## Completed request: complete anatomy-first Common Disease Atlas batch
 - [x] Inventory all 43 lesson IDs at a97ce82: 15 anatomy-led, 28 generic three-step fallbacks
 - [x] Upgrade the 26 requested cardiovascular, GI, pulmonary, endocrine, neurologic, MSK/rheumatology, hematology and remaining GU lessons with reusable disease-specific scenes; also replace the prior right-HF EF view with dedicated RV/venous/renal anatomy
 - [x] Replace behavioral-health generic sequences with non-anatomic conceptual education; do not imply structural lesions or a simple chemical imbalance
