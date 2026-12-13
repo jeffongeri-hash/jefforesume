@@ -1,5 +1,14 @@
 # Emergency Pathophysiology Atlas
 
+## Current request: anatomy-first Common Disease Atlas redesign
+- [x] Reuse the ECG atlas four-chamber anatomy, valve timing, visual tokens and accessible playback inside `/common-disease-atlas`
+- [x] Replace EF bars with synchronized normal/HFrEF/HFpEF anatomy, illustrative hemodynamics and counterclockwise PV loops
+- [x] Add verified EF taxonomy, congestion/cardiorenal physiology, medication targets, monitoring/cautions and intervention overlays
+- [x] Upgrade the requested existing asthma/COPD, diabetes, dyslipidemia, hypertension, retention/BPH, prolapse and CKD lessons without changing dermatology or unrelated routes
+- [x] Verify authoritative sources, clinical rules and image provenance; 22 focused tests cover arithmetic, valves, guidelines, playback safety and targets
+- [x] 200 full-suite tests, desktop/phone interactions, reduced motion, source checks and build passed; all 12 upgraded phone routes have no overflow or browser errors
+- [ ] Publish after resolving the separately flagged shared-countdown permission without losing 70 existing saved days; awaiting the user's choice of admin-only preservation versus per-browser private saves with a one-time admin claim
+
 ## Current request: Accolades and Fair Value Monitor
 - [x] Add the supplied patient testimonial verbatim without changing historical satisfaction metrics
 - [x] Integrated the GitHub Fair Value Monitor at /fair-value-monitor with Yahoo Finance quote batches, five-minute refresh, explicit provider timestamps and failure/stale states; unlisted footer “Ongeri” link preserves hidden API-tool navigation
