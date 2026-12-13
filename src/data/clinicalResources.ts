@@ -1,0 +1,93 @@
+export type ClinicalResource = {
+  title: string;
+  path: string;
+  description: string;
+  eyebrow: string;
+  featured?: boolean;
+};
+
+export const EMERGENCY_RESOURCES: ClinicalResource[] = [
+  {
+    title: 'Emergency Pathophysiology Atlas',
+    path: '/pathophysiology-atlas',
+    eyebrow: 'Independent emergency medicine atlas',
+    description: 'Phase-by-phase acute illness, injury, airway, shock, toxicology and emergency procedural mechanisms with synchronized clinical signals.',
+    featured: true,
+  },
+  {
+    title: 'Shock & Circulation',
+    path: '/pathophysiology-atlas/hemorrhagic-shock',
+    eyebrow: 'Emergency-specific lesson',
+    description: 'Begin with hemorrhagic shock, then explore cardiogenic, obstructive and anaphylactic shock inside the emergency atlas.',
+  },
+  {
+    title: 'Emergency Vascular Imaging',
+    path: '/cta-learning-atlas',
+    eyebrow: 'Emergency learning resource',
+    description: 'CTA orientation for cerebral, cervical and pulmonary vessels, with schematic occlusion examples and interpretation limits.',
+  },
+];
+
+export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [
+  {
+    title: 'Common Disease Atlas',
+    path: '/common-disease-atlas',
+    eyebrow: '43 conditions',
+    description: 'Anatomy-first mechanisms, diagnosis, longitudinal management and condition-specific intervention laboratories.',
+  },
+  {
+    title: 'Dermatology Atlas',
+    path: '/dermatology-atlas',
+    eyebrow: 'Outpatient morphology & mechanisms',
+    description: 'Animated skin pathways, clinical morphology, medication targets and skincare ingredient science.',
+  },
+  {
+    title: 'Genetic Disorders Atlas',
+    path: '/genetic-disorders-atlas',
+    eyebrow: '69 authored disorders',
+    description: 'Searchable molecular and organ illustrations, inheritance, screening, surveillance and family counseling.',
+  },
+  {
+    title: 'Congenital Anomalies Atlas',
+    path: '/congenital-anomalies-atlas',
+    eyebrow: '45 structural anomalies',
+    description: 'Normal-versus-anomaly cutaways, developmental sequences, neonatal transition and long-term follow-up.',
+  },
+  {
+    title: 'MSK Anatomy Atlas',
+    path: '/msk-anatomy-atlas',
+    eyebrow: 'Interactive real-3D anatomy',
+    description: 'Regional musculoskeletal models with selectable structures, clinical correlations and independent regional framing.',
+  },
+  {
+    title: 'MSK Movement & Injury Mechanics',
+    path: '/msk-anatomy-atlas/movement-injury',
+    eyebrow: 'Muscle-led movement',
+    description: 'Animated movement roles, innervation and separate tissue-at-risk overlays using the regional anatomy viewer.',
+  },
+  {
+    title: 'Physiology Animation Lab',
+    path: '/physiology-animation-lab',
+    eyebrow: 'Foundational physiology',
+    description: 'Synthetic organ and microcirculation diagrams with source-linked phase explanations and explicit model limitations.',
+  },
+  {
+    title: 'Visual Pathways & Field Defects',
+    path: '/neurology-atlas/visual-pathways',
+    eyebrow: 'Neuroanatomy',
+    description: 'Trace retinal crossing, optic radiations and visual cortex anatomy with conceptual field-pattern comparisons.',
+  },
+];
+
+export const RELATED_LONGITUDINAL_LESSONS = [
+  {
+    title: 'Blood Cell Disorders',
+    path: '/pathophysiology-atlas/blood-cell-disorders',
+    description: 'Longitudinal hematologic mechanisms housed on their original emergency-atlas-compatible URL.',
+  },
+  {
+    title: 'Inherited Bleeding and Clotting',
+    path: '/pathophysiology-atlas/inherited-bleeding-and-clotting',
+    description: 'Inherited hemostasis mechanisms and family context, preserved at the original lesson URL.',
+  },
+];

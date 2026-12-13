@@ -57,10 +57,20 @@ const Header = () => {
       ],
     },
     {
-      label: 'Clinical',
+      label: 'Emergency Medicine',
       items: [
-        { name: 'Anatomy Atlas', href: '/msk-anatomy-atlas', icon: Bone, desc: 'Interactive 3D anatomy modules' },
-        { name: 'Pathophysiology Atlas', href: '/pathophysiology-atlas', icon: HeartPulse, desc: 'Animated emergency lessons' },
+        { name: 'Emergency Pathophysiology Atlas', href: '/pathophysiology-atlas', icon: HeartPulse, desc: 'Acute illness, injury, shock and toxicology' },
+      ],
+    },
+    {
+      label: 'Clinical Anatomy & Disease',
+      items: [
+        { name: 'MSK Anatomy Atlas', href: '/msk-anatomy-atlas', icon: Bone, desc: 'Interactive 3D anatomy modules' },
+        { name: 'Common Disease Atlas', href: '/common-disease-atlas', icon: BookOpen, desc: 'Longitudinal mechanisms and management' },
+        { name: 'Genetic Disorders Atlas', href: '/genetic-disorders-atlas', icon: BookOpen, desc: 'Molecular, organ and inheritance lessons' },
+        { name: 'Congenital Anomalies Atlas', href: '/congenital-anomalies-atlas', icon: BookOpen, desc: 'Development and neonatal transition' },
+        { name: 'Dermatology Atlas', href: '/dermatology-atlas', icon: BookOpen, desc: 'Outpatient morphology and mechanisms' },
+        { name: 'Physiology Animation Lab', href: '/physiology-animation-lab', icon: BookOpen, desc: 'Foundational synthetic physiology' },
       ],
     },
     {

@@ -1,6 +1,12 @@
 # Emergency Pathophysiology Atlas
 
-## Current request: clinical intervention, genetics and congenital anomalies atlases
+## Current request: emergency/longitudinal navigation and visual coverage
+- [x] Separate Emergency Medicine from Clinical Anatomy & Disease Atlases on Professional and atlas navigation while preserving every direct URL
+- [x] Keep outpatient dermatology, routine chronic and inherited-condition references out of the emergency hub's primary entries; label cross-links explicitly
+- [x] Give all 69 genetic and 45 congenital records visible static normal/abnormal art plus playback-driven, record-specific causal visual states
+- [x] Verify reduced motion, playback/scrub/pause, all 114 direct routes and mobile layout; 513 tests across 25 files and 8,616 assertions passed; coverage report updated
+
+## Completed request: clinical intervention, genetics and congenital anomalies atlases
 - [x] Add a typed Clinical Considerations / Intervention Lab to all 43 existing Common Disease Atlas lesson IDs while preserving the detailed HF lab
 - [x] Build `/genetic-disorders-atlas` with 69 unique authored disorders, filters, direct links, molecular/organ art and six interactive inheritance examples
 - [x] Build `/congenital-anomalies-atlas` with 45 unique structural anomalies, normal/anomaly art and correct neonatal physiology/safety distinctions

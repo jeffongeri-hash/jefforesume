@@ -28,5 +28,5 @@ test('safety: never says surgery is automatic, sepsis framed as possible', () =>
 test('routes and sitemap registered', () => {
   const app = readFileSync('src/App.tsx', 'utf8'), map = readFileSync('scripts/generate-sitemap.ts', 'utf8');
   for (const p of ['/pathophysiology-atlas', '/pathophysiology-atlas/bowel-perforation']) { expect(app).toContain(`path="${p}"`); expect(map).toContain(`"${p}"`); }
-  expect(readFileSync('src/pages/PhysiologyAnimationLab.tsx', 'utf8')).toContain('to="/pathophysiology-atlas"');
+  expect(readFileSync('src/pages/PhysiologyAnimationLab.tsx', 'utf8')).toContain("path:'/pathophysiology-atlas'");
 });

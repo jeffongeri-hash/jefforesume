@@ -25,8 +25,6 @@ import { PATHS as TOX_PATHS } from '@/data/pathophysiology/toxicology';
 import { DIC_PATH } from '@/data/pathophysiology/disseminatedCoagulation';
 import { HEMOSTASIS_PATH } from '@/data/pathophysiology/hemostasis';
 import { VASCULAR_FLOW_PATH } from '@/data/pathophysiology/vascularFlow';
-import { BLOOD_CELLS_PATH } from '@/data/pathophysiology/bloodCells';
-import { INHERITED_HEMOSTASIS_PATH } from '@/data/pathophysiology/inheritedHemostasis';
 import { GU_LESSONS, GU_PATHS, type GuKind } from '@/data/pathophysiology/genitourinary';
 import { PEDIATRIC_LESSONS } from '@/data/pathophysiology/pediatricEmergencies';
 import { DIGESTIVE_LESSONS } from '@/data/pathophysiology/pediatricDigestiveEmergencies';
@@ -40,11 +38,11 @@ import { DERM_LESSONS } from '@/data/pathophysiology/dermatologicEmergencies';
 import { CARDIOGENIC_PATH } from '@/data/pathophysiology/cardiogenicShock';
 import { OBSTRUCTIVE_PATH } from '@/data/pathophysiology/obstructiveShock';
 import { ANAPHYLACTIC_PATH } from '@/data/pathophysiology/anaphylacticShock';
+import AtlasCrossLinks from '@/components/clinical/AtlasCrossLinks';
+import { LONGITUDINAL_RESOURCES, RELATED_LONGITUDINAL_LESSONS } from '@/data/clinicalResources';
 
 export const PATHO_LESSONS = [
-  { path: '/neurology-atlas/visual-pathways', system: 'Neurology · Visual pathways', title: 'Visual Pathways & Field Defects', blurb: 'Trace retinal crossing, optic radiations, the visual cortex and predicted field patterns.' },
   { path: '/cta-learning-atlas', system: 'Imaging · Vascular anatomy', title: 'CTA: Brain, Neck & Pulmonary Arteries', blurb: 'Selectable head and neck vessels, schematic normal and occlusion examples, and a systematic approach to CTPA.' },
-  { path: '/dermatology-atlas', system: 'Dermatology · Outpatient learning', title: 'Dermatology Learning Atlas', blurb: 'Skin conditions and rash morphology, separate medication mechanisms, and OTC skincare ingredient science.' },
   { path: FINAL_PATHS.derm, system: 'Dermatologic · Infection and swelling', title: FINAL_TITLES.derm, blurb: 'Cellulitis, abscess, histamine and bradykinin pathways with treatment mechanisms.' },
   { path: FINAL_PATHS.ob, system: 'OB/GYN · Emergencies', title: FINAL_TITLES.ob, blurb: 'Preeclampsia/eclampsia, HELLP, abruption, previa, atony and postpartum endometritis.' },
   { path: FINAL_PATHS.vascular, system: 'Vascular · Emergencies', title: FINAL_TITLES.vascular, blurb: 'Acute limb ischemia, DVT, PE, abdominal aortic aneurysm and dissection.' },
@@ -70,8 +68,6 @@ export const PATHO_LESSONS = [
   { path: '/pathophysiology-atlas/necrotizing-soft-tissue-infection', system: 'Infectious · Soft tissue', title: 'Necrotizing Soft-Tissue Infection', blurb: 'Deep fascial spread, tissue ischemia, and surgical source control.' },
   { path: '/pathophysiology-atlas/febrile-neutropenia', system: 'Immune · Host defense', title: 'Febrile Neutropenia', blurb: 'Marrow suppression, barrier disruption, and infection risk.' },
   { path: '/pathophysiology-atlas/infective-endocarditis', system: 'Infectious · Cardiac', title: 'Infective Endocarditis and Septic Emboli', blurb: 'Valve seeding, vegetation growth, and systemic versus pulmonary embolization.' },
-  { path: BLOOD_CELLS_PATH, system: 'Hematology · Blood cells', title: 'Blood Cell Disorders', blurb: 'Marrow and lymphoid changes in leukemia, lymphoma, reactive leukocytosis, megaloblastic anemia and thrombocytopenia.' },
-  { path: INHERITED_HEMOSTASIS_PATH, system: 'Hematology · Hemostasis', title: 'Inherited Bleeding and Clotting', blurb: 'Compare platelet adhesion, fibrin stabilization and inherited venous thrombosis mechanisms.' },
   { path: VASCULAR_FLOW_PATH, system: 'Vascular · Circulation', title: 'Arteries, Veins and AVMs', blurb: 'Vessel wall thickness, pulsatile flow, venous valves and AVM physiology.' },
   { path: HEMOSTASIS_PATH, system: 'Hematology · Hemostasis', title: 'Hemostasis and Antithrombotics', blurb: 'Platelet aggregation, intrinsic and extrinsic cascade, and medication targets.' },
   { path: DIC_PATH, system: 'Hematology · Coagulation', title: 'Disseminated Intravascular Coagulation', blurb: 'Microvascular clotting, platelet and factor consumption, fibrinolysis and bleeding risk.' },
@@ -154,7 +150,7 @@ export default function PathophysiologyAtlas() {
         <p className="mt-6 text-xs font-semibold uppercase text-muted-foreground">Clinician-facing conceptual education</p>
         <h1 className="mt-2 font-journal text-3xl md:text-5xl">Emergency Pathophysiology Atlas</h1>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Code-native teaching animations of how emergencies can evolve. Not diagnostic tools, patient simulations or treatment protocols.</p>
-        <nav aria-label="Related clinical atlases" className="mt-5 flex flex-wrap gap-4 text-sm"><Link className="underline underline-offset-4" to="/common-disease-atlas">Common Disease Atlas</Link><Link className="underline underline-offset-4" to="/genetic-disorders-atlas">Genetic Disorders Atlas</Link><Link className="underline underline-offset-4" to="/congenital-anomalies-atlas">Congenital Anomalies Atlas</Link><Link className="underline underline-offset-4" to="/msk-anatomy-atlas">MSK Anatomy Atlas</Link></nav>
+        <p className="mt-4 max-w-3xl rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">Emergency Medicine only:</strong> primary cards below are acute-care lessons or emergency learning resources. Outpatient, genetic and longitudinal collections are cross-linked separately.</p>
         <nav aria-label="Jump to system" className="mt-6 flex flex-wrap gap-2">
           {groups.map(g => <a key={g.id} href={`#sys-${g.id}`} className="rounded-full border border-border px-3 py-1 text-xs font-medium hover:border-primary">{g.label} <span className="text-muted-foreground">({g.lessons.length})</span></a>)}
         </nav>
@@ -175,7 +171,11 @@ export default function PathophysiologyAtlas() {
             </ul>
           </section>
         ))}
-        <p className="mt-6 text-xs text-muted-foreground">More lessons will be added one at a time.</p>
+        <div className="mt-10 space-y-4">
+          <AtlasCrossLinks kind="longitudinal" title="Related longitudinal atlases" links={LONGITUDINAL_RESOURCES.filter(resource => ['/common-disease-atlas','/dermatology-atlas','/genetic-disorders-atlas','/congenital-anomalies-atlas'].includes(resource.path))} />
+          <AtlasCrossLinks kind="longitudinal" title="Related longitudinal lessons" links={RELATED_LONGITUDINAL_LESSONS.map(lesson => ({...lesson,label:'Related longitudinal lesson'}))} />
+        </div>
+        <p className="mt-6 text-xs text-muted-foreground">More emergency lessons will be added one at a time.</p>
       </main>
       <Footer />
     </div>
