@@ -1,3 +1,5 @@
+import MechanismPathway from '@/components/clinical/MechanismPathway';
+import { movementPathway } from '@/data/clinicalPathways/learning';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -102,6 +104,7 @@ export default function MskMovementMechanics() {
    </div>
    <section className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground"><h2 className="font-journal text-xl text-foreground">Educational reference &amp; model limitations</h2><p className="mt-2">No autoplay. Local GLBs were inspected: no skins, armature joints or native articulation. This lab uses procedural, attachment-weighted muscle deformation across anatomical landmark-derived pivots, including coupled hip/knee/ankle and shoulder/elbow motion. Exact insertion points, scapular rhythm and closed-chain contact remain approximate. It does not solve joint contact, muscle activation, strain, injury thresholds, balance or patient-specific biomechanics. Twisting does not establish an injury or imply surgery. Angles are illustrative, not normal-range measurements or exercise targets. No animation establishes an injury or guides treatment.</p><p className="mt-3">Local Z-Anatomy / BodyParts3D reference models. Z-Anatomy: CC BY-SA 4.0; BodyParts3D: CC BY-SA 2.1 Japan. <a href="https://www.z-anatomy.com/" target="_blank" rel="noreferrer" className="underline">Z-Anatomy credits</a> · <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer" className="underline">BodyParts3D credits</a>. Retained model license details: <Link className="underline" to="/msk-anatomy-atlas">full atlas</Link>.</p></section>
    <p className="mt-5"><Link className="underline font-semibold" to="/physiology-animation-lab">Physiology Animation Lab →</Link></p><nav aria-label="Related anatomy" className="mt-6 flex flex-wrap gap-2"><Button variant="outline" asChild><Link to="/msk-anatomy-atlas"><ArrowLeft/>Full atlas</Link></Button>{[['Shoulder','upper-extremity/shoulder'],['Knee','lower-extremity/knee'],['Ankle & Foot','lower-extremity/ankle-foot']].map(([name,path])=><Button variant="outline" asChild key={path}><Link to={`/msk-anatomy-atlas/${path}`}>{name}</Link></Button>)}</nav>
+<MechanismPathway pathway={movementPathway(current)}/>
   </main><Footer/>
  </div>;
 }

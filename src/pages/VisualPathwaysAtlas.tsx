@@ -1,3 +1,5 @@
+import MechanismPathway from '@/components/clinical/MechanismPathway';
+import { visualPathway } from '@/data/clinicalPathways/learning';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -20,6 +22,7 @@ export default function VisualPathwaysAtlas(){
  <section className="rounded-xl border border-border p-4"><h2 className="font-semibold">Predicted visual fields</h2><p className="mt-2 text-xs text-muted-foreground">Each circle is the visual world as experienced by the patient when that eye is tested; left/right labels refer to the patient’s visual field. Shaded areas represent conceptual loss.</p><div className="mt-3"><VisualFieldDiagram rightEye={item.rightEye} leftEye={item.leftEye}/></div></section>
  <section className="rounded-xl border border-border p-4"><h2 className="font-semibold">Where does it cross?</h2><p className="mt-2 text-sm leading-relaxed">Nasal retinal fibers cross at the optic chiasm. Temporal retinal fibers stay on the same side. The image-forming fibers then travel to the LGN and cortex without another obligatory midbrain or cortical crossing. Some retinal fibers branch to midbrain reflex centers; bilateral pupillary connections are a different circuit.</p></section>
  <section className="rounded-xl border border-border p-4"><h2 className="font-semibold">From V1 to interpretation</h2><p className="mt-2 text-sm leading-relaxed">Retinotopic V1 begins cortical processing. Interacting visual networks project toward occipitotemporal regions for form and object recognition and toward occipitoparietal regions for spatial processing and visually guided action.</p></section></aside></div>
+<MechanismPathway pathway={visualPathway(lesion)}/>
  <section className="mt-8 border-t border-border pt-5"><h2 className="font-journal text-xl">References</h2><ul className="mt-3 space-y-2">{SOURCES.map(s=><li key={s.url}><a className="text-sm underline" href={s.url} target="_blank" rel="noreferrer">{s.name} ↗</a></li>)}</ul><div className="mt-4 flex flex-wrap gap-4 text-sm"><Link className="underline" to="/cta-learning-atlas">CTA: cerebral vessels and stroke →</Link><Link className="underline" to="/pathophysiology-atlas/mca-ischemic-stroke">Stroke territory and symptoms →</Link></div><p className="mt-4 text-xs text-muted-foreground">Educational patterns, not formal perimetry or patient-specific localization. The primary pathway shown is the geniculostriate visual pathway; additional subcortical projections are simplified.</p></section>
  </div></main><Footer/></div>;
 }

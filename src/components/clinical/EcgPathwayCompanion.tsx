@@ -1,0 +1,4 @@
+import { useState } from 'react';
+import MechanismPathway from './MechanismPathway';
+import { ECG_LEADS, ecgPathway } from '@/data/clinicalPathways/ecg';
+export default function EcgPathwayCompanion(){const [lead,setLead]=useState<string>('II');return <section className="mt-8 text-foreground"><h2 className="font-journal text-2xl">Normal conduction and lead projection companion</h2><p className="mt-2 text-sm text-muted-foreground">The original full ECG atlas and cases are preserved above. This static companion explains normal conduction, not a replacement case engine.</p><label htmlFor="ecg-pathway-lead" className="mt-4 block text-sm font-semibold">Pathway lead</label><select id="ecg-pathway-lead" value={lead} onChange={e=>setLead(e.target.value)} className="mt-2 min-h-12 rounded-lg border border-border bg-card p-3">{ECG_LEADS.map(l=><option key={l}>{l}</option>)}</select><MechanismPathway pathway={ecgPathway(lead)}/></section>}

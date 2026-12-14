@@ -98,7 +98,7 @@ export const SOURCES = [
   { name: 'Sartelli M, et al. 2017 WSES guidelines for management of intra-abdominal infections, World J Emerg Surg', url: 'https://wjes.biomedcentral.com/articles/10.1186/s13017-017-0141-6' },
   { name: 'Mazuski JE, et al. Surgical Infection Society guidelines on intra-abdominal infection (2017), Surg Infect', url: 'https://www.liebertpub.com/doi/10.1089/sur.2016.261' },
   { name: 'Tarasconi A, et al. Perforated and bleeding peptic ulcer: WSES guidelines (2020), World J Emerg Surg', url: 'https://wjes.biomedcentral.com/articles/10.1186/s13017-020-00288-4' },
-  { name: 'Hall JC, et al. The pathobiology of peritonitis, Gastroenterology 1998', url: 'https://doi.org/10.1016/S0016-5085(98)70391-7' },
+  { name: 'Hall JC, et al. The pathobiology of peritonitis, Gastroenterology 1998', url: 'https://doi.org/10.1016/s0016-5085(98)70646-8' },
   { name: 'Garcia-Alvarez M, Marik P, Bellomo R. Sepsis-associated hyperlactatemia, Crit Care 2014', url: 'https://ccforum.biomedcentral.com/articles/10.1186/s13054-014-0503-3' },
   { name: 'StatPearls: Bowel Perforation (NCBI Bookshelf)', url: 'https://www.ncbi.nlm.nih.gov/books/NBK537224/' },
 ];

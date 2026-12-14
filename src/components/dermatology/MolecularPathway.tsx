@@ -1,18 +1,19 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { ArrowDown, Ban, ExternalLink, GitBranch, MapPin } from 'lucide-react';
-import { getDermatologyPathway, type PathwayEdge, type PathwayNode, type PathwayNodeKind } from '@/data/dermatologyPathways';
-import { pv } from '@/components/pathophysiology/sceneKit';
+import { getDermatologyPathway, type PathwayEdge, type PathwayNode, type PathwayNodeKind, type DiseasePathway } from '@/data/dermatologyPathways';
+// Retain atlas palette where supplied; standalone companions inherit the site theme.
+const pv = (name: 'bg' | 'panel' | 'ink') => `hsl(var(--patho-${name}, var(--${name === 'ink' ? 'foreground' : name === 'panel' ? 'card' : 'background'})))`;
 
 const kindLabels: Record<PathwayNodeKind, string> = {
   trigger: 'Trigger', producer: 'Producing cell', mediator: 'Mediator', receptor: 'Receptor / target cell',
-  signal: 'Intracellular signal', tissue: 'Tissue / histology', morphology: 'Clinical morphology',
-  cell: 'Effector cell', organism: 'Organism', barrier: 'Barrier change',
+  signal: 'Molecular / mechanical signal', tissue: 'Tissue / histology', morphology: 'Clinical morphology',
+  cell: 'Effector cell', organism: 'Organism', barrier: 'Barrier change', diagnostic: 'Diagnostic correlate', physiology: 'Physiologic change', complication: 'Complication', intervention: 'Intervention target',
 };
 const kindOrder: PathwayNodeKind[] = ['trigger', 'producer', 'mediator', 'receptor', 'signal', 'tissue', 'morphology'];
 const kindStroke: Record<PathwayNodeKind, string> = {
   trigger: 'hsl(var(--destructive) / .7)', producer: 'hsl(var(--primary) / .8)', mediator: 'hsl(var(--primary) / .65)',
   receptor: 'hsl(var(--primary))', signal: 'hsl(var(--secondary-foreground) / .7)', tissue: 'hsl(var(--accent-foreground) / .75)',
-  morphology: 'hsl(var(--destructive))', cell: 'hsl(var(--primary) / .75)', organism: 'hsl(var(--secondary-foreground))', barrier: 'hsl(var(--primary) / .65)',
+  morphology: 'hsl(var(--destructive))', cell: 'hsl(var(--primary) / .75)', organism: 'hsl(var(--secondary-foreground))', barrier: 'hsl(var(--primary) / .65)', diagnostic: 'hsl(var(--muted-foreground))', physiology: 'hsl(var(--primary))', complication: 'hsl(var(--destructive))', intervention: 'hsl(var(--primary))',
 };
 
 function edgePoints(a: PathwayNode, b: PathwayNode) {
@@ -44,7 +45,7 @@ function DirectedEdge({ edge, nodes, marker }: { edge: PathwayEdge; nodes: Map<s
   const connectorLength = Math.hypot(end.x - start.x, end.y - start.y);
   const showLabel = edge.label && (connectorLength > 130 || kind === 'feedback' || edge.label === 'NOT JAK–STAT');
   return <g data-edge={`${edge.from}-${edge.to}`} data-edge-kind={kind}>
-    <path d={d} fill="none" stroke={color} strokeWidth={kind === 'feedback' ? 2.5 : 1.8} strokeDasharray={kind === 'feedback' ? '7 5' : undefined} markerEnd={`url(#${marker}-${kind})`} />
+    <path d={d} fill="none" stroke={color} strokeWidth={kind === 'feedback' ? 2.5 : 1.8} strokeDasharray={kind === 'feedback' || kind === 'association' ? '7 5' : undefined} markerEnd={`url(#${marker}-${kind})`} />
     {showLabel && <text x={bend ? cx : mx} y={(bend ? cy : my) - 6} textAnchor="middle" fontSize="10.5" fill={color} style={{ paintOrder: 'stroke', stroke: pv('bg'), strokeWidth: 4 }}>{edge.label}</text>}
   </g>;
 }
@@ -65,8 +66,9 @@ function PathwayNodeShape({ node, selected, targeted, onSelect }: { node: Pathwa
   </g>;
 }
 
-export default function MolecularPathway({ conditionId }: { conditionId: string }) {
-  const pathway = getDermatologyPathway(conditionId);
+export default function MolecularPathway({ conditionId, providedPathway }: { conditionId: string; providedPathway?: DiseasePathway }) {
+  const pathway = providedPathway ?? getDermatologyPathway(conditionId);
+  const general = !!providedPathway;
   const reactId = useId().replace(/:/g, '');
   const [selectedId, setSelectedId] = useState(pathway.nodes[0].id);
   const [medicationId, setMedicationId] = useState(pathway.medications[0]?.id ?? '');
@@ -81,22 +83,22 @@ export default function MolecularPathway({ conditionId }: { conditionId: string 
 
   return <section aria-labelledby={`${marker}-title`} className="mt-8 rounded-2xl border border-border bg-card p-4 sm:p-6" data-pathway={conditionId}>
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="max-w-4xl"><p className="text-xs font-semibold uppercase tracking-wide text-primary">Static molecular pathway · not a movie</p>
+      <div className="max-w-4xl"><p className="text-xs font-semibold uppercase tracking-wide text-primary">{general ? 'Static mechanism pathway · conceptual education' : 'Static molecular pathway · not a movie'}</p>
         <h2 id={`${marker}-title`} className="mt-2 font-journal text-2xl sm:text-3xl">{pathway.title}</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{pathway.summary}</p></div>
       <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold">Interactive SVG + full text map</span>
     </div>
 
     <div className="mt-5 grid gap-3 md:grid-cols-2">
-      <div className="rounded-xl border border-border bg-background p-4"><h3 className="text-sm font-semibold">Normal skin location / state</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pathway.normal}</p></div>
-      <div className="rounded-xl border border-destructive/40 bg-background p-4"><h3 className="text-sm font-semibold">Abnormal skin location / state</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pathway.abnormal}</p></div>
+      <div className="rounded-xl border border-border bg-background p-4"><h3 className="text-sm font-semibold">{general ? 'Normal anatomy / physiology' : 'Normal skin location / state'}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pathway.normal}</p></div>
+      <div className="rounded-xl border border-destructive/40 bg-background p-4"><h3 className="text-sm font-semibold">{general ? 'Perturbation / abnormal state' : 'Abnormal skin location / state'}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pathway.abnormal}</p></div>
     </div>
 
     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-border bg-background p-3 text-xs" aria-label="Pathway legend">
       <span className="inline-flex items-center gap-2"><ArrowDown className="h-4 w-4 text-muted-foreground" aria-hidden /> Activating arrow</span>
-      <span className="inline-flex items-center gap-2"><Ban className="h-4 w-4 text-primary" aria-hidden /> Blunt end = selected intervention inhibits/interrupts</span>
-      <span className="inline-flex items-center gap-2"><GitBranch className="h-4 w-4 text-destructive" aria-hidden /> Dashed arrow = explicit positive feedback</span>
-      <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden /> Click or Tab + Enter for skin location and significance</span>
+      <span className="inline-flex items-center gap-2"><Ban className="h-4 w-4 text-primary" aria-hidden /> Blunt end = inhibits/interrupts; target badge alone does not mean inhibition</span>
+      <span className="inline-flex items-center gap-2"><GitBranch className="h-4 w-4 text-destructive" aria-hidden /> Red dashed = positive feedback; gray dashed = association, not causation</span>
+      <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden /> Click or Tab + Enter for location and significance</span>
     </div>
 
     <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-background" tabIndex={0} role="region" aria-label={`${pathway.title}; scrollable diagram. The complete pathway is also listed below.`}>
@@ -105,9 +107,10 @@ export default function MolecularPathway({ conditionId }: { conditionId: string 
           <marker id={`${marker}-activation`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="hsl(var(--muted-foreground))" /></marker>
           <marker id={`${marker}-feedback`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="hsl(var(--destructive))" /></marker>
           <marker id={`${marker}-inhibition`} viewBox="0 0 10 12" refX="1" refY="6" markerWidth="7" markerHeight="9" orient="auto"><path d="M 1 0 V 12" stroke="hsl(var(--primary))" strokeWidth="2" /></marker>
+          <marker id={`${marker}-association`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="hsl(var(--muted-foreground))" /></marker>
         </defs>
         <g aria-label="Directed relationships">{pathway.edges.map(edge => <DirectedEdge key={`${edge.from}-${edge.to}-${edge.label}`} edge={edge} nodes={nodes} marker={marker} />)}</g>
-        {target && <g data-selected-target={target.id} aria-hidden>
+        {target && !medication?.targetType.startsWith('Non-inhibitory') && <g data-selected-target={target.id} aria-hidden>
           {target.y < 75 ? <>
             <path d={`M ${target.x + target.w / 2} ${target.y + target.h + 35} V ${target.y + target.h + 5}`} stroke="hsl(var(--primary))" strokeWidth="4" />
             <path d={`M ${target.x + target.w / 2 - 10} ${target.y + target.h + 5} h20`} stroke="hsl(var(--primary))" strokeWidth="4" />
@@ -127,15 +130,17 @@ export default function MolecularPathway({ conditionId }: { conditionId: string 
         <h3 className="mt-1 text-lg font-semibold">{selected.label.replace('\n', ' ')}</h3>
         <p className="mt-3 text-sm leading-relaxed">{selected.detail}</p>
         <p className="mt-3 text-sm leading-relaxed"><strong>Why this step matters:</strong> {selected.why}</p>
-        <p className="mt-3 text-xs text-muted-foreground"><strong>Skin / cell location:</strong> {selected.location}</p>
+        <p className="mt-3 text-xs text-muted-foreground"><strong>{general ? 'Anatomical / cellular location:' : 'Skin / cell location:'}</strong> {selected.location}</p>
         {selected.sourceIds.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{sourceFor(selected.sourceIds).map(source => <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="text-xs underline underline-offset-4">Source: {source.name} ↗</a>)}</div>}
       </section>
 
       <section className="rounded-xl border border-border bg-background p-4" aria-labelledby={`${marker}-medication`}>
         <label htmlFor={`${marker}-select`} id={`${marker}-medication`} className="text-sm font-semibold">Medication / intervention target selector</label>
-        <select id={`${marker}-select`} value={medicationId} onChange={event => { setMedicationId(event.target.value); const next = pathway.medications.find(item => item.id === event.target.value); if (next) setSelectedId(next.targetNode); }} className="mt-2 min-h-12 w-full rounded-lg border border-border bg-card px-3 text-sm">
+        <select id={`${marker}-select`} value={medicationId} disabled={!pathway.medications.length} onChange={event => { setMedicationId(event.target.value); const next = pathway.medications.find(item => item.id === event.target.value); if (next) setSelectedId(next.targetNode); }} className="mt-2 min-h-12 w-full rounded-lg border border-border bg-card px-3 text-sm">
+          {!pathway.medications.length && <option value="">No exact therapeutic target newly asserted</option>}
           {pathway.medications.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
+        {!medication && <p className="mt-3 text-sm text-muted-foreground">Refer to the preserved clinical considerations and source-linked lesson for care. This map does not invent a drug target for every mechanism.</p>}
         {medication && <div className="mt-4 space-y-3 text-sm leading-relaxed" data-medication={medication.id}>
           <div className="flex flex-wrap gap-2"><span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold">Target: {target?.label.replace('\n', ' ')}</span><span className="rounded-full bg-secondary px-3 py-1 text-xs">{medication.targetType}</span></div>
           <p><strong>Approved / evidence status:</strong> {medication.status}</p>
@@ -148,10 +153,11 @@ export default function MolecularPathway({ conditionId }: { conditionId: string 
 
     <section className="mt-5 rounded-xl border border-border bg-background p-4" aria-labelledby={`${marker}-text-map`}>
       <h3 id={`${marker}-text-map`} className="font-semibold">Complete readable pathway and feedback map</h3>
+      <div className="mt-3 grid gap-3 md:grid-cols-2">{pathway.nodes.map(node => <details key={node.id} className="rounded-lg border border-border p-3"><summary className="cursor-pointer text-sm font-semibold">{node.label.replace(/\n/g, ' ')}</summary><p className="mt-2 text-sm">{node.detail}</p><p className="mt-2 text-xs text-muted-foreground">Why: {node.why} Location: {node.location}</p>{sourceFor(node.sourceIds).map(source => <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="mt-2 block text-xs underline">{source.name} ↗</a>)}</details>)}</div>
       <ol className="mt-3 grid gap-2 text-sm md:grid-cols-2">
         {pathway.edges.map((edge, index) => <li key={`${edge.from}-${edge.to}-${index}`} className="rounded-lg bg-card p-3">
           <span className="font-medium">{nodes.get(edge.from)?.label.replace('\n', ' ')}</span>{' '}
-          <span className={edge.kind === 'feedback' ? 'text-destructive' : 'text-muted-foreground'}>{edge.kind === 'feedback' ? '⇢ positive feedback:' : edge.kind === 'inhibition' ? '—| inhibits:' : '→ activates:'}</span>{' '}
+          <span className={edge.kind === 'feedback' ? 'text-destructive' : 'text-muted-foreground'}>{edge.kind === 'feedback' ? '⇢ positive feedback:' : edge.kind === 'inhibition' ? '—| inhibits:' : edge.kind === 'association' ? '⇢ associated with:' : '→ contributes to:'}</span>{' '}
           <span className="font-medium">{nodes.get(edge.to)?.label.replace('\n', ' ')}</span>
           {edge.label && <span className="block text-xs text-muted-foreground">{edge.label}</span>}
         </li>)}

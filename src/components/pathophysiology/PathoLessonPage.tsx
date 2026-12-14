@@ -1,3 +1,5 @@
+import MechanismPathway from '@/components/clinical/MechanismPathway';
+import { emergencyPathway } from '@/data/clinicalPathways/emergency';
 import type { Deep } from '@/data/pathophysiology/deepMechanisms';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -141,6 +143,8 @@ export default function PathoLessonPage({ config }: { config: LessonConfig }) {
             </aside>
           </div>
 
+          <p className="mt-8 text-xs text-muted-foreground">Pathway coverage: directed source-linked mechanism map for the selected lesson/scenario. Expanded causal drug-target circuits are prioritized for core shock, DKA, coronary/stroke and airway lessons; other lessons retain detailed source-linked mechanism branches with molecular-target gaps explicitly disclosed.</p>
+          <MechanismPathway pathway={emergencyPathway(config, variant, side)} />
           <section className="mt-8 border-t border-border pt-6"><h2 className="font-journal text-2xl">{config.variationsTitle ?? "Variations and limitations"}</h2><p className="mt-2 max-w-3xl text-sm text-muted-foreground">{config.variationsIntro}</p><dl className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{VARIATIONS.map(x => <div key={x.title} className="rounded border border-border p-3"><dt className="text-sm font-semibold">{x.title}</dt><dd className="mt-1 text-sm text-muted-foreground">{x.text}</dd></div>)}</dl></section>
           {config.extra?.map(x => <section key={x.title} aria-label={x.title} className="mt-8 border-t border-border pt-6"><h2 className="font-journal text-2xl">{x.title}</h2><ul className="mt-3 max-w-4xl list-disc space-y-2 pl-5 text-sm">{x.items.map(i => <li key={i}>{i}</li>)}</ul></section>)}
           <section className="mt-8 border-t border-border py-6"><h2 className="font-journal text-2xl">Sources</h2><ul className="mt-3 space-y-2 text-sm">{SOURCES.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="underline hover:text-primary">{s.name} ↗</a></li>)}</ul><p className="mt-3 text-xs text-muted-foreground">Source-informed educational synthesis by Jefney Ongeri, PA-C. Simplified; omits clinical heterogeneity.</p></section>

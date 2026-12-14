@@ -1,5 +1,5 @@
-export type PathwayNodeKind = 'trigger' | 'producer' | 'mediator' | 'receptor' | 'signal' | 'tissue' | 'morphology' | 'cell' | 'organism' | 'barrier';
-export type PathwayEdgeKind = 'activation' | 'inhibition' | 'feedback';
+export type PathwayNodeKind = 'trigger' | 'producer' | 'mediator' | 'receptor' | 'signal' | 'tissue' | 'morphology' | 'cell' | 'organism' | 'barrier' | 'diagnostic' | 'physiology' | 'complication' | 'intervention';
+export type PathwayEdgeKind = 'activation' | 'inhibition' | 'feedback' | 'association';
 export type PathwaySource = { id: string; name: string; url: string };
 export type PathwayNode = {
   id: string; label: string; kind: PathwayNodeKind; detail: string; why: string;

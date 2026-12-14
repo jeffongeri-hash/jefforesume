@@ -1,3 +1,5 @@
+import MechanismPathway from '@/components/clinical/MechanismPathway';
+import { mskStructurePathway } from '@/data/clinicalPathways/learning';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -515,6 +517,7 @@ const MskAnatomyAtlas = () => {
             ))}
           </ol>
         </section>
+<MechanismPathway pathway={mskStructurePathway(studyRegion, current)}/>
       </main>
       <Footer />
     </div>

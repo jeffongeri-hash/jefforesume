@@ -1,3 +1,13 @@
+# Current request: atlas-wide directed pathways (preview only)
+- [x] Inventory actual routes, lesson IDs, variants and embedded ECG/MSK resources
+- [x] Prioritize emergency and all 43 common-disease graphs using the dermatology renderer without removing existing content
+- [x] Add genetics/congenital and meaningful normal-physiology pathways; disclose depth and remaining gaps
+- [x] Verify node/edge/target integrity, clinical distinctions, sources, routes and desktop/mobile controls — 431 broad browser checks plus 45 focused checks passed
+- [x] Run regression suite and fresh build check, document exact coverage — 768 tests/27 files, 41,645 assertions, build OK; 518 rendered source destinations audited
+- [x] Save the verified batch as one consolidated commit; no publication
+- Remaining requested depth: 64 emergency branch maps need independent deeper molecular/target authoring; 60 genetics records lack additional protein-level expansions; 133 embedded clinical posts have no new pathways. These are reported gaps, not completed coverage.
+- Countdown permission warning remains active by the user's explicit choice; no database/auth/countdown changes.
+
 # Emergency Pathophysiology Atlas
 
 ## Completed request: Dermatology Atlas molecular-pathophysiology upgrade

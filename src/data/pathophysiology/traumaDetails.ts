@@ -28,7 +28,7 @@ const headSources: Source[] = [
 ];
 const pelvisSources: Source[] = [
   { name: 'American College of Surgeons — Orthopaedic trauma best practices', url: 'https://www.facs.org/media/mkbnhqtw/ortho_guidelines.pdf' },
-  { name: 'American College of Surgeons — Trauma diagnosis and management', url: 'https://www.facs.org/media/qlylhqyz/trauma_ii.pdf' },
+  { name: 'American College of Surgeons — Imaging best practices', url: 'https://www.facs.org/media/oxdjw5zj/imaging_guidelines.pdf' },
 ];
 const fractureSources: Source[] = [
   { name: 'AAOS — Prevention of infection after major extremity trauma', url: 'https://www.aaos.org/quality/quality-programs/prevention-of-surgical-site-infections-after-major-extremity-trauma/' },

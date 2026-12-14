@@ -1,3 +1,4 @@
+import EcgPathwayCompanion from '@/components/clinical/EcgPathwayCompanion';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Download, Check, ExternalLink } from 'lucide-react';
@@ -5727,7 +5728,7 @@ const BlogDetail = () => {
         <div className="container-blog py-12">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Main Content */}
-            <article className="lg:col-span-2">
+            <article className={slug === '12-lead-ecg-atlas' ? 'lg:col-span-2 min-w-0' : 'lg:col-span-2'}>
               <div 
                 className="prose prose-lg max-w-none text-foreground
                   prose-headings:text-foreground 
@@ -5738,6 +5739,8 @@ const BlogDetail = () => {
                   prose-strong:text-foreground"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
+
+              {slug === '12-lead-ecg-atlas' && <EcgPathwayCompanion/>}
 
               {slug === 'retirement-accounts-401k-ira-explained' && <RetirementAnimations />}
               {slug === 'stock-market-basics-owning-a-piece' && <StockAnimations />}

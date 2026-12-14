@@ -38,7 +38,7 @@ const pediatricVaricocele = { name: 'EAU Paediatric Urology — Varicocele', url
 const varicoceleSource = { name: 'EAU Guidelines on Male Infertility — Varicocele', url: 'https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/male-infertility' };
 const retentionSource = { name: 'NIDDK — Urinary retention causes', url: 'https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes' };
 const catheterSource = { name: 'NIDDK — Treatment of urinary retention', url: 'https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/treatment' };
-const sepsisSource = { name: 'Surviving Sepsis Campaign — Adult guidelines', url: 'https://www.sccm.org/clinical-resources/surviving-sepsis-campaign-guidelines-2021' };
+const sepsisSource = { name: 'Surviving Sepsis Campaign — Adult guidelines', url: 'https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026' };
 
 const phase = (id: string, name: string, short: string, explanation: string, focus: GuStructure[], bedside: string, ...labs: Lab[]): Phase =>
   ({ id, name, short, explanation, focus, bedside: [bedside], labs });
