@@ -21,6 +21,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -41,6 +42,7 @@ export type Database = {
           id: string
           marked_at: string
         }
+        ComputedFields: never
         Insert: {
           day_key: string
           id?: string
@@ -81,6 +83,7 @@ export type Database = {
           updated_at: string
           ventilation: Json | null
         }
+        ComputedFields: never
         Insert: {
           additional_notes?: string | null
           allergies?: string | null
@@ -151,6 +154,7 @@ export type Database = {
           symbol: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           asset_type?: string | null
           average_cost: number
@@ -191,6 +195,7 @@ export type Database = {
           uploaded_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           expires_on?: string | null
@@ -236,6 +241,7 @@ export type Database = {
           url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           external_id?: string | null
           first_seen_at?: string
@@ -301,6 +307,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expiration_date?: string | null
@@ -351,6 +358,7 @@ export type Database = {
           user_id: string
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           acls_expiry?: string | null
           bls_expiry?: string | null
@@ -405,6 +413,7 @@ export type Database = {
           title: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -446,6 +455,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           error?: string | null
           finished_at?: string | null
@@ -489,6 +499,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -512,7 +523,7 @@ export type Database = {
           active: boolean
           base_url: string
           category: string
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           id: string
           last_error: string | null
@@ -522,11 +533,12 @@ export type Database = {
           platform: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_url: string
           category: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           last_error?: string | null
@@ -540,7 +552,7 @@ export type Database = {
           active?: boolean
           base_url?: string
           category?: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           last_error?: string | null
@@ -562,6 +574,7 @@ export type Database = {
           refresh_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           account_hash?: string | null
@@ -595,6 +608,7 @@ export type Database = {
           trade_date: string
           trade_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -603,7 +617,7 @@ export type Database = {
           price: number
           shares: number
           symbol: string
-          total_value?: number | null
+          total_value?: never
           trade_date: string
           trade_type: string
         }
@@ -615,7 +629,7 @@ export type Database = {
           price?: number
           shares?: number
           symbol?: string
-          total_value?: number | null
+          total_value?: never
           trade_date?: string
           trade_type?: string
         }
