@@ -1,3 +1,8 @@
+# Current request: Freedom Countdown reopening and July target
+- [x] Restore shared read/mark/unmark access for anyone with the hidden countdown link.
+- [x] End the calendar on July 19, 2027, shorten it to 170 work days, and exclude later saved keys from its progress count.
+- [x] Verify the date rules and anonymous load/save flow without publishing.
+
 # Follow-on congenital and genetic anatomy reconstruction (preview only)
 - [x] Inventory and review all 45 congenital IDs; replace generic organ art with organ-specific normal/abnormal cutaways and real developmental playback.
 - [x] Replace genetic cardiac art and add verified reciprocal cross-atlas associations with exact routes.

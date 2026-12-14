@@ -6,15 +6,15 @@ import { Printer, Rocket, Trophy, Target, Star, Flame, Zap, Crown, Save } from '
 import { supabase } from '@/integrations/supabase/client';
 import confetti from 'canvas-confetti';
 import { toast } from '@/hooks/use-toast';
+import {
+  FREEDOM_COUNTDOWN_END_DATE,
+  FREEDOM_COUNTDOWN_MONTHS,
+  FREEDOM_COUNTDOWN_TOTAL_DAYS,
+  isFreedomCountdownDayKey,
+} from '@/data/freedomCountdown';
 
-const months = [
-  "March 2026", "April 2026", "May 2026", "June 2026", "July 2026",
-  "August 2026", "September 2026", "October 2026", "November 2026", "December 2026",
-  "January 2027", "February 2027", "March 2027", "April 2027", "May 2027",
-  "June 2027", "July 2027", "August 2027", "September 2027", "October 2027",
-];
-
-const TOTAL_DAYS = months.length * 10;
+const months = FREEDOM_COUNTDOWN_MONTHS;
+const TOTAL_DAYS = FREEDOM_COUNTDOWN_TOTAL_DAYS;
 
 const FreedomCountdown = () => {
   const [doneDays, setDoneDays] = useState<Set<string>>(new Set());
@@ -28,7 +28,7 @@ const FreedomCountdown = () => {
     const load = async () => {
       const { data } = await supabase.from('countdown_progress').select('day_key');
       if (data) {
-        const keys = new Set(data.map(r => r.day_key));
+        const keys = new Set(data.map(r => r.day_key).filter(isFreedomCountdownDayKey));
         setDoneDays(keys);
         initialLoadRef.current = new Set(keys);
       }
@@ -128,7 +128,7 @@ const FreedomCountdown = () => {
           <p className="text-base md:text-lg text-gray-400 mb-10">Every day crossed off is one day closer to freedom</p>
           <div className="text-2xl md:text-4xl font-bold text-red-500 rounded-xl px-6 md:px-10 py-4 mb-10 flex items-center gap-3" style={{ borderWidth: 3, borderStyle: 'solid', borderColor: '#ef4444' }}>
             <Target className="h-6 w-6 md:h-8 md:w-8" />
-            October 20, 2027
+            {FREEDOM_COUNTDOWN_END_DATE}
           </div>
           <div className="grid grid-cols-3 gap-3 md:gap-5 w-full max-w-2xl mb-10">
             {[
@@ -257,7 +257,7 @@ const FreedomCountdown = () => {
           <Trophy className="h-12 w-12 md:h-16 md:w-16 text-yellow-400 mb-4" />
           <h2 className="text-3xl md:text-5xl font-bold text-yellow-400 mb-5 font-serif">YOU MADE IT!</h2>
           <p className="text-lg md:text-xl text-gray-400">
-            October 20, 2027 — Today is YOUR day.<br />You earned every bit of this freedom.
+            {FREEDOM_COUNTDOWN_END_DATE} — Today is YOUR day.<br />You earned every bit of this freedom.
           </p>
         </section>
       </main>
