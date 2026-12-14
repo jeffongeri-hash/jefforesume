@@ -14,6 +14,7 @@ export default function PediatricEmergencyLesson({ kind }: { kind: data.Pediatri
   const lesson = data.PEDIATRIC_LESSONS[kind];
   return <PathoLessonPage config={{
     path: lesson.path, lessonNo: { tetralogy: 63, measles: 64, intussusception: 65 }[kind],
+    crosslinks: kind === 'tetralogy' ? [{ kind: 'emergency', id: 'tetralogy-of-fallot' }] : undefined,
     crumb: lesson.title, title: lesson.title, metaTitle: `${lesson.title} | Emergency Pathophysiology Atlas`,
     metaDescription: lesson.intro, ogDescription: lesson.intro, intro: lesson.intro,
     normalTitle: 'Reference anatomy and physiology', variationsIntro: 'Presentations and timing vary.',

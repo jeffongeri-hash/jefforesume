@@ -1,4 +1,11 @@
-# Current request: targeted anatomy QA and dermatology clinical photography (preview only)
+# Follow-on congenital and genetic anatomy reconstruction (preview only)
+- [x] Inventory and review all 45 congenital IDs; replace generic organ art with organ-specific normal/abnormal cutaways and real developmental playback.
+- [x] Replace genetic cardiac art and add verified reciprocal cross-atlas associations with exact routes.
+- [x] Rebuild Pompe and Gaucher lysosomal cell/organ anatomy, then the remaining 17 metabolic/inborn-error lessons.
+- [x] Visually review every revised congenital and genetic cardiac/metabolic lesson at desktop and mobile; run regression/build checks.
+- [x] Save one consolidated preview-only commit; report exact coverage and gaps. Do not publish or touch countdown/auth/database.
+
+# Completed: targeted anatomy QA and dermatology clinical photography (preview only)
 - [x] Inventory the 15 requested lesson IDs and capture all existing anatomy labs for visual deficit review
 - [x] Replace only the listed anatomy scenes with detailed condition-specific cutaways, comparisons, variants and meaningful playback — all 15 requested lesson routes
 - [x] Add a dedicated right-heart four-chamber/RV pressure-volume laboratory without altering HFrEF/HFpEF, edema or dyslipidemia

@@ -14,6 +14,7 @@ export default function PediatricDigestiveLesson({ kind }: { kind: data.Digestiv
   const lesson = data.DIGESTIVE_LESSONS[kind];
   return <PathoLessonPage config={{
     path: lesson.path,
+    crosslinks: kind === 'volvulus' ? [{ kind: 'emergency', id: 'malrotation-midgut-volvulus' }] : undefined,
     lessonNo: { pyloric: 76, volvulus: 77, dehydration: 78 }[kind],
     crumb: lesson.title,
     title: lesson.title,

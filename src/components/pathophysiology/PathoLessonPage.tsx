@@ -1,4 +1,5 @@
 import MechanismPathway from '@/components/clinical/MechanismPathway';
+import ConditionCrosslinks from '@/components/clinical/ConditionCrosslinks';
 import { emergencyPathway } from '@/data/clinicalPathways/emergency';
 import type { Deep } from '@/data/pathophysiology/deepMechanisms';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
@@ -12,7 +13,7 @@ import { PATHO_HUB_PATH, SPEEDS, type Phase as BowelPhase } from '@/data/pathoph
 
 export type SceneExtraProps = { variant?: string; side?: 'left' | 'right' };
 export type CompanionProps = { time: number; normal: boolean; variant: string; side: 'left' | 'right'; phaseIndex: number; reduced: boolean };
-export type LessonConfig = { variants?: { param: string; legend: string; aliases?: Record<string, string>; options: { id: string; label: string; hint: string }[] }; sides?: { param: string; legend: string; hideFor?: string[]; labels?: { left: string; right: string } }; Companion?: ComponentType<CompanionProps>; deep?: (variant: string, phaseId: string) => Deep | undefined; companionTitle?: string; path: string; lessonNo: number; title: string; metaTitle: string; metaDescription: string; ogDescription: string; crumb: string; normalTitle?: string; intro: string; variationsIntro: string; variationsTitle?: string; extra?: { title: string; items: string[] }[]; data: { phasesFor?: (variant: string) => (Omit<BowelPhase, 'focus'> & { focus: string[] })[]; LESSON_DURATION: number; PHASES: (Omit<BowelPhase, 'focus'> & { focus: string[] })[]; STRUCTURES: Record<string, { label: string; explanation: string }>; VARIATIONS: { title: string; text: string }[]; CANNOT_DETERMINE: string[]; ESCALATION_NOTE: string; SOURCES: { name: string; url: string }[]; clampTime: (t: number) => number; phaseAt: (t: number) => number; phaseStart: (i: number) => number; tick: (t: number, dt: number, s: number) => { time: number; playing: boolean } }; Scene: ComponentType<{ time: number; normal?: boolean; compact?: boolean; showLabels: boolean; selected: any; onSelect: (id: any) => void; title?: string } & SceneExtraProps> };
+export type LessonConfig = { crosslinks?: { kind: import('@/data/crossAtlas').CrossAtlasKind; id: string }[]; variants?: { param: string; legend: string; aliases?: Record<string, string>; options: { id: string; label: string; hint: string }[] }; sides?: { param: string; legend: string; hideFor?: string[]; labels?: { left: string; right: string } }; Companion?: ComponentType<CompanionProps>; deep?: (variant: string, phaseId: string) => Deep | undefined; companionTitle?: string; path: string; lessonNo: number; title: string; metaTitle: string; metaDescription: string; ogDescription: string; crumb: string; normalTitle?: string; intro: string; variationsIntro: string; variationsTitle?: string; extra?: { title: string; items: string[] }[]; data: { phasesFor?: (variant: string) => (Omit<BowelPhase, 'focus'> & { focus: string[] })[]; LESSON_DURATION: number; PHASES: (Omit<BowelPhase, 'focus'> & { focus: string[] })[]; STRUCTURES: Record<string, { label: string; explanation: string }>; VARIATIONS: { title: string; text: string }[]; CANNOT_DETERMINE: string[]; ESCALATION_NOTE: string; SOURCES: { name: string; url: string }[]; clampTime: (t: number) => number; phaseAt: (t: number) => number; phaseStart: (i: number) => number; tick: (t: number, dt: number, s: number) => { time: number; playing: boolean } }; Scene: ComponentType<{ time: number; normal?: boolean; compact?: boolean; showLabels: boolean; selected: any; onSelect: (id: any) => void; title?: string } & SceneExtraProps> };
 
 export default function PathoLessonPage({ config }: { config: LessonConfig }) {
   const [params, setParams] = useSearchParams();
@@ -74,6 +75,7 @@ export default function PathoLessonPage({ config }: { config: LessonConfig }) {
           <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Emergency Pathophysiology Atlas · Lesson {config.lessonNo}</p>
           <h1 className="mt-2 font-journal text-3xl md:text-5xl">{config.title}</h1>
           <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{config.intro}</p>
+          {config.crosslinks?.map(link => <div key={`${link.kind}-${link.id}`} className="mt-4"><ConditionCrosslinks kind={link.kind} id={link.id}/></div>)}
 
           <div className="mt-6 grid items-start gap-7 xl:grid-cols-[minmax(0,1.7fr)_minmax(300px,1fr)]">
             <section aria-label="Animated conceptual scene" className="min-w-0">
