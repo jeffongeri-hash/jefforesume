@@ -1,11 +1,13 @@
 import { advancedState } from '@/data/commonDisease/advancedLessons';
 import { Label, pv } from '@/components/pathophysiology/sceneKit';
 import { structureHit, structureStroke, type AdvancedSceneProps } from './advancedSceneTypes';
+import JointDiseaseScenes from './JointDiseaseScenes';
 
 export default function JointAnatomyScene({ lessonId, time, variant, normal = false, showLabels, selected, onSelect, target }: AdvancedSceneProps) {
   const hit = (id: string) => structureHit(id, selected, onSelect), stroke = (id: string, fallback?: string) => structureStroke(id, selected, target, fallback);
   const label = (x: number, y: number, text: string) => <Label show={showLabels} x={x} y={y} size={11}>{text}</Label>;
-  const state = advancedState(time, normal), oa = lessonId === 'osteoarthritis', ra = lessonId === 'rheumatoid-arthritis', gout = lessonId === 'gout';
+  if (lessonId === 'rheumatoid-arthritis' || lessonId === 'osteoarthritis') return <JointDiseaseScenes lessonId={lessonId} time={time} variant={variant} normal={normal} showLabels={showLabels} selected={selected} onSelect={onSelect} target={target} />;
+  const state = advancedState(time, normal), oa = false, ra = false, gout = lessonId === 'gout';
   const damage = normal ? 0 : state.progression;
   return <svg viewBox="0 0 900 560" role="group" aria-label={`${lessonId} synovial joint cutaway with cartilage, synovium, subchondral bone and disease-specific ${oa?'osteophytes':ra?'pannus and erosions':'monosodium urate crystals and neutrophils'}`} className="patho-scene block h-auto w-full rounded-lg" data-kind={lessonId} data-variant={variant} data-damage={damage} data-osteophyte={oa&&!normal} data-pannus={ra&&!normal} data-crystals={gout&&!normal}>
     <rect width="900" height="560" fill={pv('bg')} /><text x="22" y="28" fill={pv('ink')} fontSize="14">Synovial joint cutaway · articular cartilage / synovium / subchondral bone</text><text x="22" y="49" fill={pv('ink',0.7)} fontSize="10">Conceptual morphology · not radiography, MRI, arthroscopy or polarized microscopy</text>

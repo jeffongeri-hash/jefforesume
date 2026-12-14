@@ -84,11 +84,11 @@ describe('cardiovascular state and clinical distinctions', () => {
 
 describe('GI mechanism branches stay anatomically distinct', () => {
   test('PUD separates ulcer, bleeding and full-thickness perforation', () => {
-    expect(ADVANCED_LESSONS['peptic-ulcer-disease'].variants.map(v => v.id)).toEqual(['ulcer','bleeding','perforation']);
+    expect(ADVANCED_LESSONS['peptic-ulcer-disease'].variants.map(v => v.id)).toEqual(['ulcer','duodenal','bleeding','perforation']);
     expect(ADVANCED_LESSONS['peptic-ulcer-disease'].limits[1]).toContain('not sequential certainties');
   });
   test('gallstone variants distinguish cystic, CBD and ampullary obstruction', () => {
-    expect(ADVANCED_LESSONS['gallstones-biliary-colic'].variants.map(v => v.id)).toEqual(['cystic','cbd','ampulla']);
+    expect(ADVANCED_LESSONS['gallstones-biliary-colic'].variants.map(v => v.id)).toEqual(['cystic','cholecystitis','cbd','ampulla']);
     expect(Object.keys(ADVANCED_LESSONS['gallstones-biliary-colic'].structures)).toEqual(['gallbladder','liver','cbd','pancreas']);
   });
   test('IBD contrasts continuous mucosal UC with skip transmural Crohn and fistulizing complications', () => {
@@ -106,12 +106,12 @@ describe('GI mechanism branches stay anatomically distinct', () => {
 describe('endocrine, neurologic, joint, blood and GU safety rules', () => {
   test('hyperthyroidism separates Graves synthesis, thyroiditis release and nodular autonomy', () => {
     const lesson = ADVANCED_LESSONS.hyperthyroidism;
-    expect(lesson.variants.map(v => v.id)).toEqual(['graves','thyroiditis','nodular']);
+    expect(lesson.variants.map(v => v.id)).toEqual(['graves','thyroiditis','nodular','subclinical']);
     expect(lesson.medications.find(m => m.id === 'thionamide')!.caution).toContain('not useful for hormone already released');
   });
   test('central hypothyroidism warns that TSH alone can mislead', () => {
     const lesson = ADVANCED_LESSONS.hypothyroidism;
-    expect(lesson.variants.map(v => v.id)).toEqual(['primary','central']);
+    expect(lesson.variants.map(v => v.id)).toEqual(['primary','central','subclinical']);
     expect(lesson.variants[1].hint).toContain('TSH alone can mislead');
   });
   test('Epley is appropriate only for posterior-canal BPPV in this lesson', () => {
@@ -131,7 +131,7 @@ describe('endocrine, neurologic, joint, blood and GU safety rules', () => {
   });
   test('migraine aura is optional and epilepsy distinguishes focal from generalized onset', () => {
     expect(ADVANCED_LESSONS.migraine.variants.map(v => v.id)).toEqual(['without-aura','with-aura']);
-    expect(ADVANCED_LESSONS.epilepsy.variants.map(v => v.id)).toEqual(['focal','generalized']);
+    expect(ADVANCED_LESSONS.epilepsy.variants.map(v => v.id)).toEqual(['focal','generalized','spread']);
     expect(ADVANCED_LESSONS.epilepsy.medications.map(m => m.id)).toContain('rescue');
   });
   test('gout explicitly warns that crystals do not exclude infection', () => {

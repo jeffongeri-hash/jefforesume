@@ -1,11 +1,13 @@
 import { advancedState } from '@/data/commonDisease/advancedLessons';
 import { Label, pv } from '@/components/pathophysiology/sceneKit';
 import { structureHit, structureStroke, type AdvancedSceneProps } from './advancedSceneTypes';
+import TargetedDigestiveScenes from './TargetedDigestiveScenes';
 
 export default function DigestiveAnatomyScene({ lessonId, time, variant, normal = false, showLabels, selected, onSelect, target }: AdvancedSceneProps) {
   const hit = (id: string) => structureHit(id, selected, onSelect), stroke = (id: string, fallback?: string) => structureStroke(id, selected, target, fallback);
   const label = (x: number, y: number, text: string) => <Label show={showLabels} x={x} y={y} size={11}>{text}</Label>;
   const state = advancedState(time, normal);
+  if (['gerd','peptic-ulcer-disease','gallstones-biliary-colic','masld-and-cirrhosis','inflammatory-bowel-disease'].includes(lessonId)) return <TargetedDigestiveScenes lessonId={lessonId} time={time} variant={variant} normal={normal} showLabels={showLabels} selected={selected} onSelect={onSelect} target={target} />;
 
   if (lessonId === 'gerd') {
     const reflux = normal ? 0 : state.onset, hiatus = variant === 'hiatus' && !normal;

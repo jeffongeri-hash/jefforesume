@@ -1,26 +1,15 @@
 import { advancedState, bppvCanalState } from '@/data/commonDisease/advancedLessons';
 import { Label, pv } from '@/components/pathophysiology/sceneKit';
 import { structureHit, structureStroke, type AdvancedSceneProps } from './advancedSceneTypes';
+import EpilepsyScene from './EpilepsyScene';
+import BppvScene from './BppvScene';
 
 export default function NeurologicAnatomyScene({ lessonId, time, variant, normal = false, showLabels, selected, onSelect, target }: AdvancedSceneProps) {
   const hit = (id: string) => structureHit(id, selected, onSelect), stroke = (id: string, fallback?: string) => structureStroke(id, selected, target, fallback);
   const label = (x: number, y: number, text: string) => <Label show={showLabels} x={x} y={y} size={11}>{text}</Label>;
   const state = advancedState(time, normal);
-  if (lessonId === 'benign-paroxysmal-positional-vertigo') {
-    const bppv = bppvCanalState(variant, time, normal), posterior = bppv.canal === 'posterior', horizontal = bppv.canal === 'horizontal';
-    const px = posterior ? 568 + bppv.otoconiaInCanal*80 : horizontal ? 360 + bppv.otoconiaInCanal*105 : 455;
-    const py = posterior ? 162 + bppv.otoconiaInCanal*124 : horizontal ? 153 : 270;
-    return <svg viewBox="0 0 900 560" role="group" aria-label={`Inner-ear vestibular anatomy with three semicircular canals, utricle, otoconia and cupula showing ${variant}; Epley appropriate=${bppv.epleyAppropriate}`} className="patho-scene block h-auto w-full rounded-lg" data-kind="bppv" data-canal={bppv.canal} data-otoconia={bppv.otoconiaInCanal} data-epley-appropriate={bppv.epleyAppropriate}>
-      <rect width="900" height="560" fill={pv('bg')} /><text x="22" y="28" fill={pv('ink')} fontSize="14">Vestibular labyrinth · enlarged conceptual orientation</text><text x="22" y="49" fill={pv('ink',0.7)} fontSize="10">Three canals + utricle · not vestibular imaging or a nystagmus tracing</text>
-      <g opacity={normal?0.7:1}><ellipse cx="355" cy="180" rx="125" ry="76" fill="none" stroke={horizontal?pv('alert'):pv('serosa')} strokeWidth="18" /><ellipse cx="551" cy="195" rx="91" ry="145" fill="none" stroke={posterior?pv('alert'):pv('serosa')} strokeWidth="18" transform="rotate(-24 551 195)" /><ellipse cx="461" cy="128" rx="66" ry="101" fill="none" stroke={pv('serosa')} strokeWidth="17" transform="rotate(40 461 128)" /></g>
-      <g {...hit('horizontal')}><path d="M231 181Q355 105 479 180" fill="none" stroke={stroke('horizontal',pv('serosa'))} strokeWidth={target==='horizontal'?22:10} />{label(183,80,'Horizontal canal')}{label(183,99,horizontal?'Roll-test / horizontal maneuver':'Canal-specific disease')}</g>
-      <g {...hit('posterior')}><path d="M545 70Q648 177 574 337" fill="none" stroke={stroke('posterior',pv('serosa'))} strokeWidth={target==='posterior'?22:10} />{label(658,159,'Posterior canal')}{label(658,179,posterior?'Epley target':'Not every canal uses Epley')}</g>
-      <g {...hit('utricle')}><path d="M376 264Q423 225 490 257Q534 292 499 340Q443 375 390 339Q350 310 376 264Z" fill={pv('contents',0.2)} stroke={stroke('utricle',pv('contents'))} strokeWidth={target==='utricle'?8:4} /><path d="M395 294Q443 268 489 296" stroke={pv('contents')} strokeWidth="7" />{Array.from({length:6},(_,i)=><circle key={i} cx={407+i*15} cy={291-(i%2)*7} r="6" fill={pv('contents')} />)}{label(332,398,'Utricle / otoconia')}</g>
-      <g {...hit('cupula')}><path d="M511 248Q536 223 558 249L550 278H519Z" fill={pv('mucosa',0.6)} stroke={stroke('cupula',pv('mucosa'))} strokeWidth={target==='cupula'?7:3} />{label(560,261,'Ampulla / cupula')}{label(560,281,'Particle motion deflects endolymph/cupula')}</g>
-      {bppv.otoconiaInCanal>0 && <g>{Array.from({length:4},(_,i)=><circle key={i} cx={px+i*11} cy={py+(i%2)*9} r="7" fill={pv('contents')} stroke={pv('alert')} strokeWidth="2" />)}</g>}
-      <g transform="translate(684 319)"><rect width="180" height="189" rx="12" fill={pv('panel')} stroke={pv('ink',0.25)} /><text x="16" y="29" fill={pv('ink')} fontSize="12" fontWeight="700">Canal-specific treatment</text><text x="16" y="63" fill={pv('ink',0.8)} fontSize="10">Posterior: Epley may apply</text><text x="16" y="91" fill={pv('ink',0.8)} fontSize="10">Horizontal: different maneuver</text><text x="16" y="128" fill={pv('alert')} fontSize="10">Central deficits or severe</text><text x="16" y="147" fill={pv('alert')} fontSize="10">ataxia are not typical BPPV.</text></g>
-    </svg>;
-  }
+  if (lessonId === 'epilepsy') return <EpilepsyScene lessonId={lessonId} time={time} variant={variant} normal={normal} showLabels={showLabels} selected={selected} onSelect={onSelect} target={target} />;
+  if (lessonId === 'benign-paroxysmal-positional-vertigo') return <BppvScene lessonId={lessonId} time={time} variant={variant} normal={normal} showLabels={showLabels} selected={selected} onSelect={onSelect} target={target} />;
   if (lessonId === 'migraine') {
     const aura = variant === 'with-aura' && !normal, activation = normal ? 0 : state.onset, cgrp = normal ? 0.15 : state.progression;
     return <svg viewBox="0 0 900 550" role="group" aria-label={`Migraine conceptual neurocircuit with cortex, trigeminal pathways, CGRP signaling and brainstem showing ${variant}`} className="patho-scene block h-auto w-full rounded-lg" data-kind="migraine" data-aura={aura} data-cgrp={cgrp}>

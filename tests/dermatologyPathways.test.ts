@@ -54,7 +54,7 @@ describe('actual Dermatology Atlas condition coverage', () => {
     const page = readFileSync('src/pages/DermatologyAtlas.tsx', 'utf8');
     expect(page).toContain("<MolecularPathway key={`pathway:${c.id}`} conditionId={c.id}/>");
     expect(page).toContain('<DermatologyScene');
-    expect(page).toContain('<ClinicalPhotoGallery id={c.id}/>');
+    expect(page).toContain('<DermatologyClinicalPhotos condition={c.id}/>');
     expect(page).toContain('Illustrative skin tone');
   });
 });

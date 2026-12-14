@@ -1,4 +1,14 @@
-# Current request: atlas-wide directed pathways (preview only)
+# Current request: targeted anatomy QA and dermatology clinical photography (preview only)
+- [x] Inventory the 15 requested lesson IDs and capture all existing anatomy labs for visual deficit review
+- [x] Replace only the listed anatomy scenes with detailed condition-specific cutaways, comparisons, variants and meaningful playback — all 15 requested lesson routes
+- [x] Add a dedicated right-heart four-chamber/RV pressure-volume laboratory without altering HFrEF/HFpEF, edema or dyslipidemia
+- [x] Audit all 14 dermatology conditions; 28 unique self-hosted verified-license clinical photos (2 each), 14 separate external reference links and zero embedded coverage gaps
+- [x] Add focused anatomy/photo provenance tests; review every targeted lesson on desktop and phone — 58 unique page/viewport combinations, 30/30 comparisons and 30/30 keyboard selections
+- [x] Run full regression/build checks and document exact coverage/gaps — 776 tests across 28 files, 41,906 assertions, build OK; coverage in `docs/targeted-anatomy-photo-qa.md`
+- [x] Save one consolidated commit without publishing
+- Countdown permissions, saved records, database, auth and unrelated settings remain unchanged; the known countdown warning remains active by explicit user choice.
+
+# Previous request: atlas-wide directed pathways (preview only)
 - [x] Inventory actual routes, lesson IDs, variants and embedded ECG/MSK resources
 - [x] Prioritize emergency and all 43 common-disease graphs using the dermatology renderer without removing existing content
 - [x] Add genetics/congenital and meaningful normal-physiology pathways; disclose depth and remaining gaps
