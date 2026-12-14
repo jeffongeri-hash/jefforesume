@@ -1,6 +1,14 @@
 # Emergency Pathophysiology Atlas
 
-## Current request: emergency/longitudinal navigation and visual coverage
+## Completed request: Dermatology Atlas molecular-pathophysiology upgrade
+- [x] Added static, keyboard-accessible directed pathway diagrams to all 14 actual dermatology condition IDs, including a complete new vitiligo lesson
+- [x] Distinguished triggers, cells, mediators, receptors, intracellular signals, tissue change and morphology with activating, inhibitory and positive-feedback notation
+- [x] Added exact medication/intervention target highlighting, location labels, approved/investigational status and source-linked safety/monitoring notes
+- [x] Preserved existing dermatology art, animation, photos, tones, routes and emergency/longitudinal separation; countdown/auth/database/settings unchanged
+- [x] 528 tests across 26 files (9,947 assertions), all 14 desktop and phone route checks, keyboard/target controls, reduced motion and all 55 unique source URLs passed; build OK
+- [x] No condition-pathway coverage gaps; diagrams are conceptual, not validated diagnostic simulations or individualized prescribing; commit once without publishing
+
+## Completed request: emergency/longitudinal navigation and visual coverage
 - [x] Separate Emergency Medicine from Clinical Anatomy & Disease Atlases on Professional and atlas navigation while preserving every direct URL
 - [x] Keep outpatient dermatology, routine chronic and inherited-condition references out of the emergency hub's primary entries; label cross-links explicitly
 - [x] Give all 69 genetic and 45 congenital records visible static normal/abnormal art plus playback-driven, record-specific causal visual states
