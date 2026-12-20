@@ -1,7 +1,7 @@
 # Current request: Freedom Countdown April target
 - [x] End the countdown on April 30, 2027 with 140 work days; retain saved records and exclude later keys from the count.
 - [x] Verify the date rules and desktop/phone calendar without publishing.
-- [ ] Resolve the flagged shared-progress access risk; awaiting the owner's access choice, with public saving unchanged meanwhile.
+- [x] Record the owner's confirmed choice: keep shared public saving unchanged and leave the access warning active; no permission changes or warning dismissal.
 
 # Completed: Freedom Countdown reopening and July target
 - [x] Restore shared read/mark/unmark access for anyone with the hidden countdown link.
