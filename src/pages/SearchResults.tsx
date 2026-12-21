@@ -111,7 +111,7 @@ const SearchResults = () => {
                       date={post.date}
                       excerpt={post.excerpt}
                       image={post.image}
-                      href={`/blog/${post.slug}`}
+                      href={post.href ?? `/blog/${post.slug}`}
                       isSmall={false}
                     />
                   ))}
