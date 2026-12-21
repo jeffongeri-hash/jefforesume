@@ -220,7 +220,6 @@ const blogPosts = {
     heroImage: businessPost,
     content: `
       <p>A point-of-care ultrasound atlas mapping each common exam to its probe choice, acoustic window, expected on-screen anatomy, and the pitfalls that fool clinicians — from cardiac and lung scans to FAST, biliary, renal, and vascular access.</p>
-      <p class="my-6 rounded-xl border border-primary/40 bg-primary/10 p-4"><strong>New companion — 3D Ultrasound Lab.</strong> Rotate a 3D anatomy cutaway, move the probe and watch the simulated scan change for FAST/eFAST, peripheral IV and central line windows. <a href="/ultrasound-lab"><strong>Open the 3D Ultrasound Lab →</strong></a></p>
       <p>The interactive atlas below is best viewed full-screen. Use the toggle inside the frame to switch light and dark modes.</p>
       <div class="my-8 rounded-xl overflow-hidden border border-border shadow-sm bg-card">
         <iframe

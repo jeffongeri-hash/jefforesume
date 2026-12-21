@@ -1337,17 +1337,6 @@ export const blogPosts: Post[] = [
     tags: ["POCUS", "Ultrasound", "Clinical Education"]
   },
   {
-    title: "3D Ultrasound Lab — Probe, Plane & Live Scan",
-    category: "HEALTHCARE",
-    subcategory: "Clinical Education",
-    date: "December 21, 2026",
-    excerpt: "Interactive companion to the POCUS Atlas: rotate a 3D anatomy cutaway, move the probe and watch the simulated scan change for FAST/eFAST, peripheral IV and central line windows.",
-    image: businessPost,
-    slug: "ultrasound-lab",
-    href: "/ultrasound-lab",
-    tags: ["POCUS", "Ultrasound", "3D", "Clinical Education"]
-  },
-  {
     title: "Toxidrome Atlas — Recognition, Overdoses & Antidotes",
     category: "HEALTHCARE",
     subcategory: "Clinical Education",
@@ -1513,7 +1502,6 @@ const AllPosts = () => {
     // Procedures
     "reduction-field-manual": "Procedures",
     "pocus-atlas": "Procedures",
-    "ultrasound-lab": "Procedures",
     "procedural-companions-atlas": "Procedures",
     "sedation-master-atlas": "Procedures",
     "wound-burn-abscess-atlas": "Procedures",
@@ -1802,7 +1790,7 @@ const AllPosts = () => {
                     date={post.date}
                     excerpt={post.excerpt}
                     image={post.image}
-                    href={post.href ?? `/blog/${post.slug}`}
+                    href={`/blog/${post.slug}`}
                     isSmall={false}
                   />
                 ))}
@@ -1827,7 +1815,7 @@ const AllPosts = () => {
                     date={post.date}
                     excerpt={post.excerpt}
                     image={post.image}
-                    href={post.href ?? `/blog/${post.slug}`}
+                    href={`/blog/${post.slug}`}
                     isSmall={false}
                   />
                 ))}

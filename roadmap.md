@@ -1,12 +1,3 @@
-# Current request: 3D Ultrasound Lab (preview only, not published)
-- [x] Shared analytic anatomy model driving both the 3D cutaway and the simulated sonogram; pure typed data/state modules.
-- [x] FAST/eFAST (RUQ, LUQ, pelvis sagittal/transverse, subxiphoid, bilateral pleural bases, bilateral anterior lung) with normal/finding toggles.
-- [x] Peripheral IV (short/long axis, compression, needle tip tracking with locked advance, posterior wall hazard).
-- [x] Central line anatomy (IJ, infraclavicular axillary/subclavian, femoral) with needle, guidewire and catheter stages.
-- [x] Lazy `/ultrasound-lab` route with `?view=` deep links; Procedures entry; links from the POCUS Atlas post and embed; return link.
-- [x] State/geometry tests, desktop and phone browser checks, reduced motion, keyboard and WebGL fallback.
-- [ ] Countdown shared-progress access warning stays open by the owner's confirmed choice (no change made).
-
 # Current request: Freedom Countdown April target
 - [x] End the countdown on April 30, 2027 with 140 work days; retain saved records and exclude later keys from the count.
 - [x] Verify the date rules and desktop/phone calendar without publishing.

@@ -11,8 +11,6 @@ export interface Post {
   excerpt: string;
   image: string;
   slug: string;
-  /** Standalone route for entries that are not /blog/:slug posts. */
-  href?: string;
   tags?: string[];
 }
 
