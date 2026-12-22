@@ -1,3 +1,4 @@
+import {landmarks,terms} from './landmarks.js'
 import * as T from './three.js'
 const V=T.Vector3
 export function setup(host,onPick){
@@ -16,11 +17,12 @@ export function setup(host,onPick){
  function paint(){
  if(!s)return
  renderer.render(scene,camera)
+ const point=landmarks[v.id]?.find(([key])=>key===s.selected)
  const item=obj.children.find(m=>m.userData.name===s.selected)
  tag.style.display='none'
- if(item){
- const pos=item.geometry.boundingSphere.center.clone().project(camera)
- tag.textContent=s.selected;tag.style.display='block'
+ if(item||point){
+ const pos=(point?new V(point[1],-point[2],0):item.geometry.boundingSphere.center.clone()).project(camera)
+ tag.textContent=terms[s.selected]||s.selected;tag.style.display='block'
  tag.style.top=Math.max(4,Math.min(host.clientHeight-36,(.5-pos.y*.5)*host.clientHeight-18))+'px'
  tag.style.left=Math.max(5,Math.min(host.clientWidth-tag.offsetWidth-5,(.5+pos.x*.5)*host.clientWidth-tag.offsetWidth/2))+'px'
  }
@@ -69,6 +71,12 @@ export function setup(host,onPick){
  const mat=new T.Matrix4().makeBasis(f.u,f.down,f.w).setPosition(f.center)
  add(new T.ShapeGeometry(shape).applyMatrix4(mat),'#23dace',.145,false,true)
  line([...border,border[0]].map(([x,d])=>at(x,d)),'#58f6e2',.95,true)
+ const anchor=landmarks[v.id]?.find(([key])=>key===s.selected)
+ if(anchor){
+ const dot=new T.SphereGeometry(.23,18,12)
+ dot.translate(anchor[1],-anchor[2],0)
+ add(dot,'#ffd28b',1,false,true)
+ }
  const width=f.face/D
  const profile=[[-f.top/D,1],[.028,.98],[.055,1],[.10,.95],[.135,.73],[.165,.48],[.19,.38],[.255,.32],[.287,.25],[.295,.15],[.31,.14]]
  for(let i=1;i<profile.length;i++){

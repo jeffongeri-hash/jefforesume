@@ -4,7 +4,7 @@ export const probes={
  curved:{label:'Curvilinear',radius:4.8,angle:.56,hint:'Broad curved footprint · Low frequency for a wide abdominal field.'},
  phased:{label:'Phased array',radius:0,angle:.756,hint:'Small footprint · Low frequency sector for narrow acoustic windows.'}
 }
-export function preset(v){return v.linear?'linear':v.id==='cardiac'?'phased':'curved'}
+export function preset(v){return v.linear?'linear':v.cardiac?'phased':'curved'}
 export function defaultDepth(v,probe){return probe==='linear'?Math.min(v.depth,7):Math.max(v.depth,7)}
 export function field(v,s){
  const probe=s.probe||preset(v),{angle:a,radius:r,face}=probes[probe],linear=!a
@@ -24,6 +24,9 @@ export function orientation(v,s){
  let axis=head,beam=ap
  if(['luq','ruq','rbase','lbase'].includes(v.id))beam=[v.id[0]==='r'?'Right flank':'Left flank','Medial']
  if(v.id==='transverse')axis=rl
+ if(v.id==='plax')return ['Left hip','Right shoulder','Anterior','Posterior']
+ if(v.id==='psax')return ['Right hip','Left shoulder','Anterior','Posterior']
+ if(v.id==='a4c')return [...rl,'Apex','Base']
  if(v.id==='cardiac'){axis=rl;beam=['Subxiphoid','Toward heart']}
  if(v.access){
  axis=v.id==='ax'?head:rl

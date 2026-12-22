@@ -42,8 +42,23 @@ export function build(v,s){
  const {points,faces}=models[key],g=new T.BufferGeometry(),p=new Float32Array(points.length)
  for(let i=0;i<p.length;i+=3){
  const x=points[i],y=points[i+1],z=points[i+2]
- if(id==='cardiac'){
+ if(v.cardiac){
  p[i]=x-1;p[i+1]=-.64*(y-122)+.768375*(z-11);p[i+2]=.768375*(y-122)+.64*(z-11)
+ if(id!=='cardiac'){
+ const h=p[i],d=-p[i+1],q=p[i+2]
+ const X=-.64*(h-3)+.768375*(d-11),Y=.768375*(h-3)+.64*(d-11)
+ const a=id==='plax'?.24:.38,b=id==='plax'?-.6:.9
+ const lateral=Math.cos(a)*Y+Math.sin(a)*q
+ const deep=8+Math.sin(a)*Y-Math.cos(a)*q
+ if(id==='a4c'){
+ p[i]=.695*(h-1)+.719*(d-11.6)
+ p[i+1]=-8+.719*(h-1)-.695*(d-11.6)
+ }else{
+ p[i]=id==='plax'?X:lateral
+ p[i+1]=-deep
+ p[i+2]=(id==='plax'?lateral:X)+b
+ }
+ }
  }else{
  p[i]=(base?(left?122.8:125):left?117.9:116.1)-y;p[i+1]=-14+(left?1:-1)*x;p[i+2]=(left?-1:1)*(z+(left?1.95:1.5))
  }
@@ -77,7 +92,7 @@ export function build(v,s){
  }
  return map
  }
- const sign=limit?-1:1,surf=surface(target,sign),stop=limit?surface(limit,1):null
+ const sign=limit||name==='Tip fluid'?-1:1,surf=surface(target,sign),stop=limit?surface(limit,1):null
  const pts=[],faces=[]
  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
  const a=2*i/nx-1,b=2*j/nz-1,k=j*(nx+1)+i,h=sign*surf[k]
@@ -139,20 +154,42 @@ export function build(v,s){
  ell('Pleural line','#efc1a7',221,0,1.82,0,4,.074,3,0,.72)
  ell('Lung surface',colors.lung,42,0,2.51,0,4.2,.66,3.11,0,.88,{slide:true})
  }else if(id==='pelvis'||id==='transverse'){
- ell('Bladder wall','#c38a74',166,0,6.6,0,3.96,3.48,4.49,.08,.7)
- ell('Bladder lumen','#507cac',6,0,6.6,0,3.77,3.29,4.3,.08,.84)
- ell('Prostate','#a16760',80,0,8.04,5.72,2.16,1.39,1.37,0,.86)
- tube('Rectum','#a25d56',62,[[0,13.7,-7],[0,12.6,-2],[0,12.28,3],[0,12.9,6]],1.33,.86)
- tube('Pubic symphysis',colors.bone,196,[[-5,4.4,7],[0,4,5.56],[5,4.4,7]],1.07,.86,{shadow:true})
- if(s.positive)ell('Pelvic fluid',colors.fluid,3,0,10.55,-.15,3.18,.36,2.6,0,.95)
- }else if(id==='cardiac'){
- anatomical('liver','Liver',colors.liver,93,.65)
+ // x to patient left, z caudal. Narrow the bladder toward its outlet.
+ const uterus=s.uterus,bd=uterus?5.42:6.6,br=uterus?2.39:3.48
+ function pelvic(name,col,echo,d,z,rx,rd,rz,angle,taper,opacity=.88){
+ const g=new T.SphereGeometry(1,56,40),p=g.attributes.position
+ for(let i=0;i<p.count;i++){
+ const t=p.getZ(i),a=1-taper*t
+ p.setXYZ(i,p.getX(i)*a,p.getY(i)*a,t)
+ }
+ g.scale(rx,rd,rz);g.rotateX(angle);g.translate(0,-d,z);add(g,name,col,echo,opacity)
+ }
+ pelvic('Bladder wall','#c38a74',166,bd,0,3.96,br,4.49,.15,.21,.62)
+ pelvic('Bladder lumen','#507cac',6,bd,0,3.8,br-.16,4.32,.15,.21,.82)
+ if(uterus){
+ pelvic('Vagina','#a46078',74,10.48,5.24,1.35,.54,2.49,-.05,.03)
+ pelvic('Cervix','#ca827e',98,10.44,2.73,1.25,1.0,1.16,.23,.04)
+ pelvic('Uterus','#bd657d',88,9.5,-.68,2.5,1.4,3.17,.32,.28)
+ pelvic('Endometrium','#f5cfad',157,9.49,-.61,1.36,.13,2.74,.32,.36)
+ }else{
+ pelvic('Prostate','#a16760',80,7.76,5.92,2.16,1.39,1.53,.06,.1)
+ for(const x of [-1,1])ell('Seminal vesicles','#be937c',99,x,9.36,4.05,.76,.46,1.35,0,.88)
+ }
+ tube('Rectum','#a25d56',62,[[0,14.1,-7],[0,uterus?13.82:12.9,-2],[0,uterus?13.63:12.51,3],[0,13,7]],1.25,.86)
+ tube('Pubic symphysis',colors.bone,196,[[-4.7,4.9,6.9],[0,3.72,5.48],[4.7,4.9,6.9]],.86,.86,{shadow:true})
+ for(const x of [-1,1])ell('Pelvic sidewall',colors.muscle,69,5.46*x,8.45,1.46,1.15,4.02,5.37,-x*.17,.4)
+ if(s.positive){
+ if(uterus)pelvic('Pelvic fluid',colors.fluid,3,11.72,-.54,2.54,.45,2.58,.2,.05,.97)
+ else ell('Pelvic fluid',colors.fluid,3,0,10.55,-.15,3.18,.36,2.6,0,.95)
+ }
+ }else if(v.cardiac){
+ if(id==='cardiac')anatomical('liver','Liver',colors.liver,93,.65)
  anatomical('heart','Heart',colors.heart,93,.83,{heart:true})
  anatomical('aorta','Aorta',colors.artery,15,.95,{lumen:true})
  anatomical('vena_cava_inferior','Inferior vena cava',colors.vein,12,.85,{lumen:true})
  anatomical('vena_cava_superior','Superior vena cava',colors.vein,12,.85,{lumen:true})
  anatomical('sternum','Sternum',colors.bone,192,.32,{ghost:true})
- if(s.positive)pocket('Pericardial fluid','Heart',false,1.65,3.87,1.33,.68)
+ if(s.positive&&!v.normalOnly)pocket('Pericardial fluid','Heart',false,1.65,3.87,1.33,.68)
  }else{
  const k=left?'l':'r',off=base?(left?4.9:8.9):0
  anatomical('diaphragm','Diaphragm','#e2a27e',183,.32)
@@ -163,19 +200,27 @@ export function build(v,s){
  if(s.positive){
  if(base)pocket('Pleural fluid','Diaphragm',true,7.55,3.6,1.96,2.12)
  else if(left)pocket('Perisplenic fluid','Spleen',true,5.28,1.77,.93,.90)
+ else if(s.tipOnly)pocket('Tip fluid','Liver',true,4.54,1.08,1.15,.48)
  else pocket('Hepatorenal fluid','Liver',false,1.09,2.87,1.14,.62,'Right kidney')
  }
  }
  return parts
 }
+export function travel(v,s){
+ return [v.access?(s.long?v.depth*.59:v.depth*.80):v.linear?2.5:5.3,v.linear?2.6:6]
+}
 export function frame(v,s){
  const long=v.access&&s.long,side=v.id==='pelvis',a=s.tilt*Math.PI/180
  const u=new V(...(long?[0,0,1]:side?[0,0,1]:[1,0,0]))
  const normal=new V(...(long||side?[1,0,0]:[0,0,1]))
- const center=normal.clone().multiplyScalar(s.sweep/100*(v.access?(long?v.depth*.59:v.depth*.80):v.linear?2.5:5.3))
+ const [across,along]=travel(v,s)
+ const center=normal.clone().multiplyScalar(s.sweep/100*across).addScaledVector(u,(s.slide||0)/100*along)
  if(v.id==='ruq'||v.id==='luq')center.x+=v.id==='ruq'?1.7:1.1
  const down=new V(0,-Math.cos(a),0).addScaledVector(normal,Math.sin(a))
  const w=normal.clone().multiplyScalar(Math.cos(a)).add(new V(0,Math.sin(a),0))
+ const b=(s.rock||0)*Math.PI/180,axis=u.clone()
+ u.multiplyScalar(Math.cos(b)).addScaledVector(down,-Math.sin(b))
+ down.multiplyScalar(Math.cos(b)).addScaledVector(axis,Math.sin(b))
  return {u,down,w,center,...field(v,s),at:(x,d)=>center.clone().addScaledVector(u,x).addScaledVector(down,d)}
 }
 export function intersect(parts,f){

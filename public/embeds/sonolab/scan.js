@@ -1,3 +1,4 @@
+import {landmarks,target,flow} from './landmarks.js'
 const W=840,H=600,ox=420
 const gray=n=>'rgb('+n+','+n+','+n+')'
 const random=new Float32Array(W*H)
@@ -21,6 +22,7 @@ export function renderScan(canvas,sections,f,v,s){
  }
  
  let pleuraY=0
+ const pleura=new Float32Array(W).fill(Infinity)
  for(const part of sections){
  const {lines,name,color,echo}=part
  if(!lines.length||part.ghost&&!v.linear||part.slide)continue
@@ -30,7 +32,14 @@ export function renderScan(canvas,sections,f,v,s){
  for(let j=0;j<lines.length;j+=4){
  let x=ox+lines[j]*scale,y=oy+lines[j+1]*scale,b=ox+lines[j+2]*scale,c=oy+lines[j+3]*scale
  if(Math.min(y,c)>H||Math.max(y,c)<0)continue
- if(name==='Diaphragm'&&((y+c)/2>oy+scale*11.95||(x+b)/2>ox+scale*(v.id.endsWith('base')?2:v.id==='ruq'?-8:-4.4)))continue
+ if(name==='Diaphragm'){
+ const pos=f.at(((x+b)/2-ox)/scale,((y+c)/2-oy)/scale)
+ if(-pos.y>11.95||pos.x>(v.id.endsWith('base')?2:v.id==='ruq'?-6.3:-3.3))continue
+ }
+ if(name==='Pleural line'){
+ for(let i=Math.max(0,Math.ceil(Math.min(x,b)));i<Math.min(W,Math.max(x,b));i++)
+ pleura[i]=Math.min(pleura[i],y+(c-y)*(i-x)/(b-x))
+ }
  if(!solid){outline.moveTo(x,y);outline.lineTo(b,c)}
  if(inField(x,y)){win.push([x,y]);x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)}
  if(c===y)continue
@@ -98,10 +107,15 @@ export function renderScan(canvas,sections,f,v,s){
  if(name==='Pleural line'&&win.length)pleuraY=y0
  }
  if(v.id.endsWith('lung')&&pleuraY){
- ctx.fillStyle=gray(39);ctx.fillRect(0,pleuraY+7,W,H)
+ for(let x=0;x<W;x++){
+ const py=pleura[x]
+ if(!Number.isFinite(py))continue
+ ctx.fillStyle=gray(39);ctx.fillRect(x,py+9,1,H)
  for(let a=1;a<=2;a++){
- ctx.strokeStyle=gray(95/a);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,pleuraY+a*(pleuraY-oy));ctx.lineTo(W,pleuraY+a*(pleuraY-oy));ctx.stroke()
- }}
+ ctx.fillStyle=gray(114/a);ctx.fillRect(x,py+a*(py-oy),1,3)
+ }
+ }
+ }
  for(const [x0,x1,y] of shadows){
  const shade=ctx.createLinearGradient(x0,0,x1,0)
  for(const [a,b] of [[0,.2],[.16,.88],[.53,.97],[.87,.85],[1,.2]])shade.addColorStop(a,'rgba(0,0,0,'+b+')')
@@ -109,6 +123,7 @@ export function renderScan(canvas,sections,f,v,s){
  for(let row=Math.ceil(y+7);row<H;row++)owner.fill(0,row*W+Math.floor(x0),row*W+Math.ceil(x1))
  }
  const im=ctx.getImageData(0,0,W,H),pixels=im.data
+ const signal=flow(f,s)
  for(let k=0;k<random.length;k++){
  const x=k%W,y=k/W|0,i=k*4,a=pixels[i]
  if(a!==pixels[i+1])continue
@@ -121,6 +136,12 @@ export function renderScan(canvas,sections,f,v,s){
  if(!(x%2)||region.part.instrument)region.samples.push(k)
  }
  pixels[i]=val*.988;pixels[i+1]=val;pixels[i+2]=val*1.04
+ if(v.access&&s.color&&region?.part.lumen&&a<35&&Math.abs(signal)>.08&&inField(x,y)){
+ const toward=(signal>0)!==region.part.name.includes('vein')
+ const red=toward!==!!s.invert
+ const power=Math.min(250,82+230*Math.abs(signal)+noise*31)*fade
+ pixels[i]=red?power:17;pixels[i+1]=power*(red?.22:.46);pixels[i+2]=red?20:power
+ }
  }
  // Use a visible pixel of the actual tissue, even for crescents and cropped sections.
  for(const {part,outline,samples} of regions){
@@ -143,6 +164,19 @@ export function renderScan(canvas,sections,f,v,s){
  }
  layers.push({instrument,name,color,outline,x,y})
  }
+ if(v.cardiac){
+ const points=[]
+ for(const [name,x,d] of landmarks[v.id]){
+ const [h,y,off]=target(f,x,d)
+ if(Math.abs(off)>.55||!f.inside(h,y))continue
+ const [px,py]=project([h,y]),tissue=regions[owner[Math.floor(py)*W+Math.floor(px)]-1]?.part
+ if(!tissue?.heart&&tissue?.name!=='Aorta'&&name!=='Apex'&&!(name==='Desc. Ao'&&Math.abs(off)<.3))continue
+ const outline=new Path2D()
+ outline.arc(px,py,14,0,Math.PI*2)
+ points.push({name,x:px,y:py,outline});visible.add(name)
+ }
+ layers.unshift(...points)
+ }
  ctx.putImageData(im,0,0)
  ctx.save()
  for(const [l,r,y] of shadows){
@@ -159,8 +193,9 @@ export function renderScan(canvas,sections,f,v,s){
  const used=[[],[]],named=new Set()
  for(const l of labels){
  if(named.has(l.name))continue
- if(l!==selected&&!s.labels||l!==selected&&used.flat().length>5)continue
- const right=(l.x>ox+8||!!l.instrument),bank=used[+right];let y=Math.max(47,Math.min(l.y,550))
+ if(l!==selected&&!s.labels||l!==selected&&used.flat().length>(v.cardiac?8:v.id==='pelvis'?7:5))continue
+ if(v.cardiac&&l!==selected&&['Heart','Aorta','Superior vena cava','Inferior vena cava'].includes(l.name))continue
+ const right=(l.x>ox+8||!!l.instrument)&&!(v.id==='cardiac'&&l.name==='RV'),bank=used[+right];let y=Math.max(47,Math.min(l.y,550))
  for(let n=0;n<30&&bank.some(k=>Math.abs(k-y)<42);n++)y=Math.min(552,Math.max(48,l.y+Math.ceil((n+1)/2)*44*(n%2?1:-1)))
  if(bank.some(k=>Math.abs(k-y)<40))continue
  bank.push(y);named.add(l.name)
@@ -172,19 +207,35 @@ export function renderScan(canvas,sections,f,v,s){
  ctx.fillStyle='#07141dea';ctx.fillRect(right?x-width:x,y-17,width,34);ctx.textAlign=right?'right':'left';ctx.fillStyle=c;ctx.fillText(label,x+(right?-9:9),y+7)
  }
  const snapshot=pleuraY?ctx.getImageData(0,0,W,H):null
+ const open=(x,y)=>Number.isFinite(y)&&inField(x,y)&&!shadows.some(([l,r,d])=>x>=l&&x<=r&&y>d)
+ function move(t){
+ if(!snapshot||s.positive)return
+ ctx.putImageData(snapshot,0,0)
+ const breath=Math.sin(t*.003),motion=13*breath
+ const edge=s.lung==='point'?ox+breath*scale*.67:-1
+ for(let i=0;i<82;i++){
+ const x=Math.round(ox+(i-41)*scale*.076+motion),y=pleura[x]
+ if(x<edge||!open(x,y+6)||!open(x+8,y+6))continue
+ ctx.fillStyle='rgba(246,246,246,'+(.25+.65*Math.abs(random[50*i])*2)+')'
+ ctx.fillRect(x,y+4+random[200*i]*6,3+5*random[i]+2,3)
+ }
+ if(s.lung==='b'){
+ const x=Math.round(ox+motion),py=pleura[x]
+ if(!open(x,py+5))return
+ for(let y=Math.ceil(py+5);y<H&&open(x,y);y++){
+ const r=4+(y-py)*.054
+ const g=ctx.createLinearGradient(x-r,y,x+r,y)
+ g.addColorStop(0,'#ccc0');g.addColorStop(.5,'#fff');g.addColorStop(1,'#ccc0')
+ ctx.fillStyle=g;ctx.fillRect(x-r,y,r*2,1)
+ }
+ }
+ }
+ move(0)
  return {visible,tipSeen(x,d){
  if(!f.inside(x,d))return false
  const [px,py]=project([x,d])
  return !shadows.some(([l,r,y])=>px>=l&&px<=r&&py>y+7)
  },animate(t){
- if(!snapshot||s.positive||s.freeze)return
- ctx.putImageData(snapshot,0,0)
- const motion=13*Math.sin(t*.003)
- for(let i=0;i<26;i++){
- const x=ox+(i-13)*scale*.076+motion
- if(!inField(x,pleuraY+6)||!inField(x+8,pleuraY+6))continue
- ctx.fillStyle='rgba(246,246,246,'+(.25+.65*Math.abs(random[50*i])*2)+')'
- ctx.fillRect(x,pleuraY+4+random[200*i]*6,3+5*random[i]+2,3)
- }
+ if(!s.freeze)move(t)
  }}
 }

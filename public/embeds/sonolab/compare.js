@@ -70,7 +70,7 @@ export function comparison(dialog){
  function sync(v,s){
  view=v;state=s
  if(!enabled)return
- const key=[v.id,s.long,s.positive,s.stage].join('/')
+ const key=[v.id,s.long,s.positive,s.stage,s.color,s.lung,s.tipOnly].join('/')
  if(signature===key)return
  signature=key
  picker.replaceChildren(...groups[v.id].map(id=>new Option(cases[id].title,id)))

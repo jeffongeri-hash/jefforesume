@@ -6,7 +6,7 @@ import maps from '../public/embeds/sonolab/maps.js'
 decode(readFileSync(new URL('../public/embeds/sonolab/organs.bin',import.meta.url)).buffer)
 let count=0
 for(const v of Object.values(views)){
- assert(maps[v.id])
+ assert(maps[v.id]||v.normalOnly)
  for(const long of (v.access?[true,false]:[false]))for(const stage of (v.access?(v.group===1?[0,1]:[0,1,2,3]):[0]))for(const positive of (v.access?[false]:[true,false])){
  const s={long,stage,positive,overlap:0,pressure:0,sweep:0,tilt:0,progress:68}
  const parts=build(v,s)
@@ -16,7 +16,7 @@ for(const v of Object.values(views)){
  assert(Math.abs(f.down.dot(f.w))<1e-6)
  for(const p of slices){assert(p.lines.every(Number.isFinite));assert(p.lines.length%4===0)}
  if(!pos){
- if(positive&&!v.linear)assert(slices.some(p=>p.name.includes('fluid')&&p.lines.length>16))
+ if(positive&&!v.linear&&!v.normalOnly)assert(slices.some(p=>p.name.includes('fluid')&&p.lines.length>16))
  if(stage)assert(slices.some(p=>p.instrument&&p.lines.length>0))
  if(v.access)assert(slices.some(p=>p.lumen&&p.name.includes('vein')&&p.lines.length>0))
  }
@@ -130,3 +130,49 @@ assert.equal(recommended(views.ij,{stage:2,long:true}),'wire-long')
 assert.equal(recommended(views.ij,{stage:2,long:false}),'wire-short')
 assert.equal(recommended(views.ruq,{positive:true}),'ruq-fluid')
 console.log('Clinical coverage and media checks passed for',Object.keys(cases).length,'examples')
+
+import {target,flow,landmarks} from '../public/embeds/sonolab/landmarks.js'
+import {diagram,directions,placement,practice} from '../public/embeds/sonolab/coach.js'
+for(const v of Object.values(views)){
+ for(const long of v.access?[false,true]:[false]){
+ const s={...neutral,slide:38,sweep:22,rock:-17,tilt:21,long}
+ const f=frame(v,s)
+ for(const a of [f.u,f.down,f.w])assert(Math.abs(a.length()-1)<1e-6)
+ for(const [a,b] of [[f.u,f.down],[f.u,f.w],[f.down,f.w]])assert(Math.abs(a.dot(b))<1e-6)
+ const point=f.at(-.43,2.3)
+ const [x,y,z]=target(f,point.x,-point.y,point.z)
+ assert(Math.hypot(x+.43,y-2.3,z)<1e-6)
+ assert(diagram(v,s).includes('Starting probe'))
+ assert(![placement(v,s),practice(v,s),...directions(v,s).flat()].join(' ').includes('undefined'))
+ }
+ if(v.cardiac){
+ const centered=frame(v,neutral)
+ for(const [name,x,d] of landmarks[v.id]){
+ assert(centered.inside(x,d),v.id+' '+name)
+ assert(Math.abs(target(frame(v,{...neutral,sweep:34}),x,d)[2])>.55)
+ }
+ }
+}
+for(const id of ['pelvis','transverse']){
+ const p=sections(id,{...neutral,uterus:true})
+ for(const x of [-1,.01,1]){
+ const end=name=>range(byName(p,name),x)[1]
+ const start=name=>range(byName(p,name),x)[0]
+ assert(end('Bladder wall')<start('Uterus'))
+ assert(end('Uterus')<start('Pelvic fluid'))
+ assert(end('Pelvic fluid')<start('Rectum'))
+ }
+}
+const neck=frame(views.ij,neutral)
+assert(flow(neck,{steer:20})>0&&flow(neck,{steer:-20})<0)
+assert.equal(flow(neck,{steer:0}),0)
+assert.equal(recommended(views.ij,{color:true,stage:0}),'ij-color')
+assert.equal(recommended(views.rlung,{lung:'point'}),'lung-point')
+console.log('Placement, compound beam geometry, cardiac anchors, pelvic recesses and Doppler checks passed')
+const tip=sections('ruq',{...neutral,tipOnly:true})
+assert(!tip.some(p=>p.name==='Hepatorenal fluid'))
+for(const d of [4.1,4.4,4.7,5]){
+ const [a,b]=range(byName(tip,'Tip fluid'),d,true)
+ assert(a>range(byName(tip,'Liver'),d,true)[1]&&b>a)
+}
+console.log('Isolated liver tip collection passed')

@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const windows = new Set([
-  "ruq", "luq", "pelvis", "transverse", "cardiac", "rbase", "lbase",
+  "ruq", "luq", "pelvis", "transverse", "cardiac", "plax", "psax", "a4c", "rbase", "lbase",
   "rlung", "llung", "piv", "ij", "ax", "fem",
 ]);
 
