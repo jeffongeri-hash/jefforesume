@@ -64,6 +64,33 @@ export function renderScan(canvas,sections,f,v,s){
  for(let j=1;j<xs.length;j+=2)fill(xs[j-1],xs[j],y)
  }
  }
+ // At a venous opening a horizontal ray can miss the atrial wall.
+ // A second pass along the beam keeps the blood pool continuous.
+ if(part.heart){
+ const columns=Array.from({length:W},()=>[])
+ for(let j=0;j<lines.length;j+=4){
+ const a=ox+lines[j]*scale,b=oy+lines[j+1]*scale,c=ox+lines[j+2]*scale,d=oy+lines[j+3]*scale
+ for(let x=Math.max(0,Math.ceil(Math.min(a,c)-.5));x<Math.min(W,Math.max(a,c)-.5);x++)
+ columns[x].push(b+(x+.5-a)*(d-b)/(c-a))
+ }
+ ctx.fillStyle=gray(11)
+ for(let x=0;x<W;x++){
+ const ys=columns[x]
+ if(ys.length<4)continue
+ ys.sort((a,b)=>a-b)
+ for(let j=2;j<ys.length;j+=2){
+ let start=-1
+ const end=Math.min(H,Math.ceil(ys[j]-.5))
+ for(let y=Math.max(0,Math.ceil(ys[j-1]-.5));y<=end;y++){
+ if(y<end&&!owner[y*W+x]){if(start<0)start=y}
+ else if(start>=0){
+ if(y-start<scale&&owner[(start-1)*W+x]===index&&owner[y*W+x]===index)ctx.fillRect(x,start,1,y-start)
+ start=-1
+ }
+ }
+ }
+ }
+ }
  ctx.strokeStyle=gray(echo>200?249:part.lumen?125:echo<6?65:part.heart?134:solid?117:161)
  ctx.lineWidth=part.instrument?2.5:part.lumen?3.4:1.9
  if(name!=='Renal sinus')ctx.stroke(outline)
