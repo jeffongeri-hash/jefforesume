@@ -7,6 +7,7 @@ const BASE_URL = "https://jeffongeri.com"
 const staticPaths = [
   "/common-disease-atlas", "/genetic-disorders-atlas", "/congenital-anomalies-atlas",
   "/cta-learning-atlas",
+  "/ultrasound-lab",
   "/neurology-atlas/visual-pathways",
   "/pathophysiology-atlas/traumatic-intracranial-hemorrhage", "/pathophysiology-atlas/pelvic-fracture-hemorrhage", "/pathophysiology-atlas/open-fracture",
   "/pathophysiology-atlas/infantile-pyloric-stenosis", "/pathophysiology-atlas/malrotation-midgut-volvulus", "/pathophysiology-atlas/pediatric-dehydration",
@@ -58,6 +59,8 @@ const staticPaths = [
 const postsSrc = readFileSync(resolve("src/pages/AllPosts.tsx"), "utf8")
 const slugs = new Set<string>(["finance-retirement", "finance-stocks", "finance-fire"])
 for (const m of postsSrc.matchAll(/slug:\s*['"]([a-z0-9-]+)['"]/g)) slugs.add(m[1])
+// Entries with their own standalone route (href) are not /blog/:slug pages.
+for (const m of postsSrc.matchAll(/slug:\s*['"]([a-z0-9-]+)['"],\s*href:/g)) slugs.delete(m[1])
 
 const upperPaths = ["shoulder", "arm", "elbow-forearm", "wrist-hand"].map(s => `/msk-anatomy-atlas/upper-extremity/${s}`);
 const paths = [...staticPaths, "/msk-anatomy-atlas/axial/neck", "/msk-anatomy-atlas/axial/back", "/msk-anatomy-atlas/axial/face", "/msk-anatomy-atlas/lower-extremity/hip-pelvis", "/msk-anatomy-atlas/lower-extremity/thigh", "/msk-anatomy-atlas/lower-extremity/knee", "/msk-anatomy-atlas/lower-extremity/calf", "/msk-anatomy-atlas/lower-extremity/ankle-foot", ...upperPaths, ...[...slugs].map((s) => `/blog/${s}`)]
