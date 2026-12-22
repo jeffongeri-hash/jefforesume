@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 const windows = new Set([
   "ruq", "luq", "pelvis", "transverse", "cardiac", "plax", "psax", "a4c", "rbase", "lbase",
   "rlung", "llung", "piv", "ij", "ax", "fem",
+  "cuff", "biceps", "joint", "cfv", "fv", "pop", "gsv", "ef", "motion", "stenosis", "regurg",
 ]);
 
 export default function UltrasoundLab() {
@@ -42,7 +43,7 @@ export default function UltrasoundLab() {
     <main id="main-content" style={{ position: "fixed", inset: 0, background: "#091118" }}>
       <Helmet>
         <title>SonoLab · 3D Ultrasound Lab | Jefney Ongeri, PA-C</title>
-        <meta name="description" content="Explore FAST and eFAST windows, peripheral IV access and central line anatomy with linked 3D models, simulated ultrasound and published clinical scans." />
+        <meta name="description" content="Explore the shoulder, leg veins, cardiac function, FAST and eFAST, peripheral IV access and central line anatomy with linked 3D models, simulated ultrasound and published clinical scans." />
         <link rel="canonical" href="https://jeffongeri.com/ultrasound-lab" />
       </Helmet>
       <iframe

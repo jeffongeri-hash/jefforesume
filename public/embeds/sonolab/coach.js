@@ -1,3 +1,4 @@
+import {startMap,extraPractice,extraFeedback} from './coaching-plus.js'
 import {orientation,preset} from './imaging.js'
 import {flow} from './landmarks.js'
 const starts={
@@ -20,6 +21,7 @@ for(const side of ['r','l']){
  starts[side+'lung']=[name+' anterior chest · Supine','Start high near the midclavicular line, spanning two ribs. Sample lower spaces, then move laterally. Repeat on the opposite chest.','Find two dark rib shadows and the bright pleural line just deep to the ribs. Watch this line through several breaths.']
 }
 export function directions(v,s){
+ if(v.leg||v.msk)return s.long?[v.axis,v.cross]:[v.cross,v.axis]
  const [a,b]=orientation(v,s)
  let across=['Back','Front']
  if(['luq','lbase'].includes(v.id))across.reverse()
@@ -34,6 +36,7 @@ const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>'
 const path=d=>'<path d="'+d+'"/>'
 const guide=d=>'<path d="'+d+'" stroke="#95b6c8" stroke-width="1" stroke-dasharray="3 3"/>'
 export function diagram(v,s){
+ if(v.leg||v.msk)return startMap(v,s)
  const id=v.id,R=id[0]==='r',pel=id==='pelvis'||id==='transverse',flank=['ruq','luq','rbase','lbase'].includes(id)
  let art='',labels='',x=110,y=67,a=90
  if(flank){
@@ -71,13 +74,14 @@ export function diagram(v,s){
  return '<svg viewBox="0 0 220 130" role="img" aria-label="'+starts[id][0]+' · Starting probe position, dot toward '+orientation(v,s)[0]+'"><g fill="none" stroke="#66899d" stroke-width="2.4" stroke-linejoin="round">'+art+'</g><g text-anchor="middle" font-size="12" fill="#d4e6ef">'+labels+'</g><g transform="translate('+x+' '+y+') rotate('+a+')"><circle r="19" fill="#56dfc52b"/><rect x="-16" y="-6" width="32" height="12" rx="5" fill="#0e3035" stroke="#62ead0" stroke-width="2"/><circle cx="-11" r="3.6" fill="#84ffe4"/></g></svg>'
 }
 export function placement(v,s){
- const [site,start,goal]=starts[v.id]
+ const [site,start,goal]=v.msk||v.leg?[v.site,v.acquire,v.read]:starts[v.id]
  return '<div class="map">'+diagram(v,s)+'</div><div><small>START HERE · DOT TO '+orientation(v,s)[0].toUpperCase()+'</small><h2>'+site+'</h2>'+start+'</div><div><small>FIND YOUR BEARINGS</small><br>'+goal+(v.cardiac?' <strong>Screen dot on left here. Check the preset on each machine.</strong>':'')+'</div>'
 }
 export function feedback(v,s,scan,f){
  const has=k=>scan.visible.has(k)
  if(f.probe!==preset(v)&&(!scan.visible.size||s.depth<v.depth*.7))return 'This probe may miss deep structures. Return to the '+v.probe.toLowerCase()+' probe and restore depth.'
  if(s.depth<v.depth*.64)return 'The far field is cropped. Increase depth until you can follow the far boundary.'
+ if(v.leg||v.msk)return extraFeedback(v,s,scan)
  if(v.access){
  if(s.stage)return 'Check the plane in both axes. Rock changes the in-plane angle. Fanning can take the tip out of view.'
  if(s.color&&Math.abs(flow(f,s))<=.08)return 'The beam is nearly perpendicular to flow. Change steering or angulation. No color here does not establish occlusion.'
@@ -111,6 +115,7 @@ export function feedback(v,s,scan,f){
  return right?'Find the bright renal sinus. Trace the liver–kidney interface, then slide toward the feet until the liver tapers.':starts.luq[2]
 }
 export function practice(v,s){
+ if(v.leg||v.msk)return extraPractice(v)
  let heading,steps
  if(v.access){
  heading='Artery or vein? Use several clues'

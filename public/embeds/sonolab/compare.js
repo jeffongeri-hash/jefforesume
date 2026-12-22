@@ -4,11 +4,11 @@ const el=id=>document.getElementById(id)
 const paths=id=>'clinical/'+id
 const licenseName=c=>'CC '+c.license.replace('/',' ').toUpperCase()
 function credit(c){
- const mod=c.image?'Original published figure, unchanged.':'Clinical recording converted to silent MP4. The still is a selected frame. Some clips are excerpted or have machine headers masked.'
+ const mod=c.image?'Original published figure, unchanged.':'Clinical recording converted to silent MP4. The still is a selected frame. Some clips are excerpted, cropped to the ultrasound panel or have machine headers masked.'
  return `<h2>${c.title}</h2><p>${c.ref} · ${c.credit}</p><p>${mod}</p><p><a href="${c.source}">Original publication or gallery</a> · <a href="https://creativecommons.org/licenses/${c.license}/">${licenseName(c)}</a></p><p>Each image and recording retains its source license. Noncommercial material is provided for education. Source authors have not reviewed this simulation.</p>`
 }
 export function allCredits(){
- return '<h2>Clinical media</h2><p>Source credits apply to the recordings, selected frames and original figures. Click a title for its publication or collection. Video excerpts are silent MP4 conversions. Selected machine headers are masked. Original figures are unchanged.</p><ul>'+Object.values(cases).map(c=>`<li><a href="${c.source}">${c.ref}</a> · ${c.credit} · <a href="https://creativecommons.org/licenses/${c.license}/">${licenseName(c)}</a></li>`).join('')+'</ul>'
+ return '<h2>Clinical media</h2><p>Source credits apply to the recordings, selected frames and original figures. Click a title for its publication or collection. Video excerpts are silent MP4 conversions. Selected machine headers are masked and split-screen shoulder recordings are cropped to the ultrasound panel. Original figures are unchanged.</p><ul>'+Object.values(cases).map(c=>`<li><a href="${c.source}">${c.ref}</a> · ${c.credit} · <a href="https://creativecommons.org/licenses/${c.license}/">${licenseName(c)}</a></li>`).join('')+'</ul>'
 }
 export function comparison(dialog){
  const panel=el('clinical'),model=el('model'),video=el('cine'),poster=el('frame'),picker=el('case')
@@ -69,8 +69,9 @@ export function comparison(dialog){
  picker.onchange=()=>select(picker.value)
  function sync(v,s){
  view=v;state=s
- if(!enabled)return
- const key=[v.id,s.long,s.positive,s.stage,s.color,s.lung,s.tipOnly].join('/')
+ panel.hidden=!(enabled||v.study);model.hidden=enabled||v.study
+ if(s.blind||!enabled&&!v.study){video.pause();return}
+ const key=[v.id,s.long,s.positive,s.stage,s.color,s.lung,s.tipOnly,s.finding,s.reference].join('/')
  if(signature===key)return
  signature=key
  picker.replaceChildren(...groups[v.id].map(id=>new Option(cases[id].title,id)))

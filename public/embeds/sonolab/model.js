@@ -1,3 +1,4 @@
+import {specialtyParts} from './sections.js'
 import {field} from './imaging.js'
 import * as T from './three.js'
 const V=T.Vector3; export const models={}
@@ -113,7 +114,9 @@ export function build(v,s){
  g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(faces)
  add(g,name,colors.fluid,2,.95)
  }
- if(v.access){
+ if(v.msk||v.leg){
+ specialtyParts(v,s,{ell,tube,add,colors,parts})
+ }else if(v.access){
  const iv=id==='piv',fem=id==='fem',ax=id==='ax',ij=id==='ij',d=iv?1.08:ax?2.55:fem?2.45:1.75,R=iv?.31:ax?.56:.62
  const span=D*.94,ad=d+(iv?.78:fem?-.32:.85),axial=(fem||iv||ax?-1:1)
  const lateral=(iv?1.23:1.55)-s.overlap*.0125,artery=axial*lateral
@@ -210,7 +213,7 @@ export function travel(v,s){
  return [v.access?(s.long?v.depth*.59:v.depth*.80):v.linear?2.5:5.3,v.linear?2.6:6]
 }
 export function frame(v,s){
- const long=v.access&&s.long,side=v.id==='pelvis',a=s.tilt*Math.PI/180
+ const long=(v.access||v.msk)&&s.long,side=v.id==='pelvis',a=s.tilt*Math.PI/180
  const u=new V(...(long?[0,0,1]:side?[0,0,1]:[1,0,0]))
  const normal=new V(...(long||side?[1,0,0]:[0,0,1]))
  const [across,along]=travel(v,s)

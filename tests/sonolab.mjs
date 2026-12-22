@@ -6,7 +6,8 @@ import maps from '../public/embeds/sonolab/maps.js'
 decode(readFileSync(new URL('../public/embeds/sonolab/organs.bin',import.meta.url)).buffer)
 let count=0
 for(const v of Object.values(views)){
- assert(maps[v.id]||v.normalOnly)
+ if(v.study)continue
+ assert(maps[v.id]||v.normalOnly||v.msk||v.leg)
  for(const long of (v.access?[true,false]:[false]))for(const stage of (v.access?(v.group===1?[0,1]:[0,1,2,3]):[0]))for(const positive of (v.access?[false]:[true,false])){
  const s={long,stage,positive,overlap:0,pressure:0,sweep:0,tilt:0,progress:68}
  const parts=build(v,s)
@@ -24,7 +25,7 @@ for(const v of Object.values(views)){
  }
  }
 }
-console.log(count,'plane configurations across',Object.keys(views).length,'views passed')
+console.log(count,'plane configurations across',Object.values(views).filter(v=>!v.study).length,'views passed')
 
 import {probes,orientation,preset,ticks} from '../public/embeds/sonolab/imaging.js'
 const neutral={long:false,positive:true,sweep:0,tilt:0,pressure:0,overlap:0,stage:0}
@@ -43,6 +44,7 @@ function range(lines,x,horizontal=false){
 }
 let fields=0
 for(const v of Object.values(views)){
+ if(v.study)continue
  assert.equal(probes[preset(v)].label,v.probe)
  for(const probe of Object.keys(probes)){
  for(const depth of [2,5,probe==='linear'?10:26]){
@@ -134,6 +136,7 @@ console.log('Clinical coverage and media checks passed for',Object.keys(cases).l
 import {target,flow,landmarks} from '../public/embeds/sonolab/landmarks.js'
 import {diagram,directions,placement,practice} from '../public/embeds/sonolab/coach.js'
 for(const v of Object.values(views)){
+ if(v.study)continue
  for(const long of v.access?[false,true]:[false]){
  const s={...neutral,slide:38,sweep:22,rock:-17,tilt:21,long}
  const f=frame(v,s)
@@ -176,3 +179,44 @@ for(const d of [4.1,4.4,4.7,5]){
  assert(a>range(byName(tip,'Liver'),d,true)[1]&&b>a)
 }
 console.log('Isolated liver tip collection passed')
+
+import {ef,aortic,segmentRadius,studyLesson} from '../public/embeds/sonolab/echo-lab.js'
+for(const v of Object.values(views)){
+ if(v.study){assert(!studyLesson(v.id).includes('undefined'));continue}
+ if(!v.msk&&!v.leg)continue
+ for(let finding=0;finding<v.options.length;finding++)for(const long of v.msk&&v.id!=='joint'?[false,true]:[false]){
+ const state={...neutral,positive:false,finding,long}
+ const slices=sections(v.id,state)
+ assert(groups[v.id].includes(recommended(v,state)))
+ if(v.msk){
+ const keys={cuff:['Supraspinatus','Tear gap','Tear gap','Bursal fluid'],biceps:['Biceps tendon','Empty groove','Sheath fluid'],joint:['Glenoid','Joint fluid','Humeral head']}
+ assert(byName(slices,keys[v.id][finding]).length)
+ if(v.id==='cuff'&&(finding===1||finding===2)){
+ const gap=range(byName(slices,'Tear gap'),0)
+ assert(gap[1]-gap[0]>(finding===1?.5:.19)&&gap[1]-gap[0]<(finding===1?.7:.4))
+ }
+ }else{
+ const size=list=>{const l=list.find(p=>p.targetVein).lines;const xs=l.filter((_,i)=>!(i%2));const [a,b]=range(l,(Math.min(...xs)+Math.max(...xs))/2);return b-a}
+ const compressed=sections(v.id,{...state,pressure:100})
+ const fraction=size(compressed)/size(slices)
+ assert(finding?fraction>.77:fraction<.05,v.id+' compression')
+ const near=sections(v.id,{...state,sweep:90,pressure:100})
+ assert(size(near)/size(slices)<.05,v.id+' patent adjacent level')
+ }
+ }
+}
+assert.deepEqual(ef(120,48),{sv:72,percent:60})
+for(const args of [[0,0],[45,70],[150,-1],[NaN,15]])assert.equal(ef(...args),null)
+const av=aortic(2,20,90,4.3,45)
+assert(Math.abs(av.area-.69813)<.0001&&Math.abs(av.peak-73.96)<.001)
+assert.equal(aortic(2,20,90,2,40),null)
+assert.deepEqual([0,1,2,3].map(i=>segmentRadius(0,1,i)[0]),[46,63,74,89])
+console.log('Tendon defects, joint landmarks, DVT/SVT compression, EF, wall motion and valve calculations passed')
+import {randomCase,caseFinding} from '../public/embeds/sonolab/practice.js'
+for(const value of [0,.21,.42,.65,.95]){
+ const test=randomCase(views.cfv,()=>value)
+ const casesFound=['cfv','fv','pop','gsv'].filter(id=>caseFinding(test,views[id]))
+ assert.deepEqual(casesFound,test.answer==='none'?[]:[test.answer])
+}
+assert.equal(caseFinding(randomCase(views.cuff,()=>.33),views.cuff),1)
+console.log('Blinded case coverage passed')

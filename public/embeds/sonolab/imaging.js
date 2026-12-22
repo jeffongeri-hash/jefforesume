@@ -4,7 +4,7 @@ export const probes={
  curved:{label:'Curvilinear',radius:4.8,angle:.56,hint:'Broad curved footprint · Low frequency for a wide abdominal field.'},
  phased:{label:'Phased array',radius:0,angle:.756,hint:'Small footprint · Low frequency sector for narrow acoustic windows.'}
 }
-export function preset(v){return v.linear?'linear':v.cardiac?'phased':'curved'}
+export function preset(v){return v.linear?'linear':(v.cardiac||v.study)?'phased':'curved'}
 export function defaultDepth(v,probe){return probe==='linear'?Math.min(v.depth,7):Math.max(v.depth,7)}
 export function field(v,s){
  const probe=s.probe||preset(v),{angle:a,radius:r,face}=probes[probe],linear=!a
@@ -21,6 +21,7 @@ export function field(v,s){
 }
 export function orientation(v,s){
  const head=['Head','Feet'],rl=['Patient R','Patient L'],ap=['Anterior','Posterior']
+ if(v.msk||v.leg)return [...(s.long?v.cross:v.axis),...(v.id==='joint'||v.id==='pop'?['Posterior','Anterior']:v.id==='cuff'||v.id==='gsv'?['Superficial','Deep']:ap)]
  let axis=head,beam=ap
  if(['luq','ruq','rbase','lbase'].includes(v.id))beam=[v.id[0]==='r'?'Right flank':'Left flank','Medial']
  if(v.id==='transverse')axis=rl

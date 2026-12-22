@@ -66,6 +66,11 @@ export const groups={
  ax:['axillary','plexus','subclavian'],fem:['femoral','junction','femoral-needle']
 }
 export function recommended(v,s){
+ const i=s.finding||0
+ if(v.study)return s.reference||groups[v.id][0]
+ if(v.id==='cuff')return i===1?'cuff-tear':i===2?'partial-tear':s.long?'cuff-across':'cuff-long'
+ if(v.id==='joint')return i===2?'gh-relocation':'gh-anatomy'
+ if(v.msk||v.leg)return groups[v.id][i]
  if(v.normalOnly)return v.id
  if(s.lung==='point')return 'lung-point'
  if(v.id==='ij'&&s.color&&!s.stage&&!s.long)return 'ij-color'
@@ -77,6 +82,13 @@ export function recommended(v,s){
 }
 export function context(v,s,item){
  const id=item.id
+ if(v.study)return 'Independent clip · Example values and graphics are not patient measurements.'
+ if(v.id==='fv'&&id==='femoral')return 'Proximal femoral anatomy reference'
+ if(v.id==='gsv'&&id==='junction')return 'Junction reference · Simulation is farther down the thigh'
+ if(v.id==='cuff'&&s.finding===3)return 'Cuff reference · Bursal distension is simulated'
+ if(v.id==='joint'&&s.finding===1)return 'Posterior anatomy · Joint effusion is simulated'
+ if(v.id==='biceps'&&s.long)return 'Recorded planes may differ from long axis'
+ if(v.msk||v.leg)return recommended(v,s)===id?'':'Additional reference selected'
  if(v.id==='ruq'&&s.tipOnly&&id==='ruq-fluid')return 'Patient clip shows fluid in Morison’s pouch. The simulation isolates a small tip pocket.'
  if(id==='lung-point'&&v.id==='llung')return 'Right-sided patient reference'
  if(s.lung==='b')return 'Sliding reference · B-line is simulated separately'
@@ -90,3 +102,44 @@ export function context(v,s,item){
  if(v.id==='fem'&&s.stage>=2)return 'Groin anatomy · No wire or catheter shown'
  return ''
 }
+
+works.shoulder=['Jatinder Pal Singh · © Indian Journal of Radiology and Imaging 2012','by-nc-sa/3.0','3698891']
+const figure=(id,title,n,note)=>record(id,title,note,'shoulder','Fig. '+n)
+figure('cuff-tear','Supraspinatus · Full-thickness tear',8,'Look between the arrows for loss of fibers from the bursal surface through to the articular side. Full thickness describes depth, not necessarily the entire width.')
+figure('partial-tear','Supraspinatus · Partial tears',11,'Identify which side is disrupted and which fibers remain intact. Compare the different planes in this figure.')
+figure('biceps-tear','Biceps · Torn long head',2,'Look for the empty bicipital groove in panel A. Confirm in the second plane and exclude a displaced tendon.')
+figure('anisotropy','Cuff · Angle artifact',7,'The dark area at the footprint is an angle artifact. Rock the simulated probe and watch intact fibers brighten again.')
+figure('gh-anatomy','Posterior shoulder · Anatomy',14,'Match the posterior probe position to the deep glenohumeral structures and overlying infraspinatus.')
+const shoulder=(id,title,note,ref)=>atlas(id,title,note,'Shoulder Gallery',ref,'shoulder-gallery')
+shoulder('cuff-long','Supraspinatus · Long axis','Follow the tendon toward its attachment. Match the bone contour before comparing orientation.','Supraspinatus (Long Axis)')
+shoulder('cuff-across','Supraspinatus · Short axis','Sweep the tendon width. The tendon is seen in cross section above the humeral head.','Supraspinatus (Short Axis)')
+shoulder('biceps-groove','Biceps · Short axis','Identify the tendon in the groove. Follow its oval profile as the transducer slides.','Biceps Tendon/Bicipital Groove (short axis)')
+shoulder('posterior-cuff','Infraspinatus · Posterior approach','Use the posterior cuff as your near-field landmark. This clip focuses on the tendon rather than the whole joint.','Infraspinatus (Long Axis)')
+atlas('biceps-fluid','Biceps · Sheath effusion','Trace the dark fluid around the bright long head of biceps. This can communicate with the glenohumeral joint.','Eben Alexander & Devesh Patel','Biceps Tendon Sheath Effusion','musculoskeletal')
+atlas('gh-relocation','Shoulder · Relocation','Watch the humeral head move in relation to the glenoid. This pediatric example illustrates a change in alignment. The direction is not specified.','Julie Klensch & Paul Khalil','Shoulder Relocation','musculoskeletal')
+const veinCase=(...args)=>atlas(...args,'dvt')
+veinCase('clot-cfv','Common femoral DVT','Compare the vein with the adjacent artery. The source reports noncompressibility. Color alone is insufficient.','Mandy Peach','Common Femoral DVT')
+veinCase('clot-fv','Femoral DVT','Look for the material within the vein and follow the relationship to the artery through the sweep.','Felipe Urriola','Right Femoral DVT')
+veinCase('pop-clear','Popliteal · Compression','Track the vein as it flattens. Keep the deeper artery as your point of reference.','Hannah Kopinski & Lindsay Davis','Popliteal Compression Test')
+veinCase('clot-pop','Popliteal DVT','The affected vein fails to coapt. Look for both vein walls through each compression.','Christopher Paulo','Popliteal DVT')
+veinCase('clot-gsv','Great saphenous SVT','The clot has echoes similar to the surrounding tissues. Follow the superficial vessel and confirm with compression.','Robert Jones','Great Saphenous Thrombosis')
+const lv=(...args)=>atlas(...args,'left-ventricular-dysfunction')
+lv('septal-dysk','Septal dyskinesis · Subcostal','Watch the septum relative to both cavities during systole. The diagram uses a generic short-axis section.','Justin Bowra et al.','Septal Dyskinesis (Subcostal View)')
+lv('rwma','Regional hypokinesis','The source reports reduced inferior and lateral motion. Compare thickening across the LV rather than following the whole heart as it moves.','Spencer Seballos','Regional Wall Motion Abnormality')
+lv('low-apex','Reduced EF · Apical four chamber','Compare the change in LV area and longitudinal shortening with the normal apical example. No exact EF is inferred from this clip.','Greg Powell','Reduced EF (Apical 4 Chamber)')
+lv('low-short','Reduced EF · Parasternal short axis','Follow the LV circumference from diastole through systole. Compare the amount of cavity narrowing with the normal example.','Greg Powell','Decreased EF (Parasternal Short)')
+const valve=(...args)=>atlas(...args,'valvulopathy')
+valve('stenosis-long','Aortic stenosis · Long axis','The source describes severe AS. Inspect leaflet brightness and reduced systolic excursion. This clip cannot supply the Doppler gradients.','Justin Bowra et al.','Severe Aortic Stenosis · PLAX')
+valve('stenosis-short','Aortic stenosis · Short axis','At the valve level, inspect the opening in systole. Avoid estimating valve area from an oblique section.','Justin Bowra et al.','Severe Aortic Stenosis · PSAX')
+valve('mitral-narrow','Mitral stenosis · Doming','Watch the anterior leaflet bow in diastole. This source case also has mitral regurgitation.','Gordon Johnson','Hockey Stick Sign')
+valve('mitral-leak','Mitral regurgitation · PLAX','Identify systole by leaflet closure. Follow the jet from the LV across the mitral valve into the LA.','Rohan Rastogi','Mitral Regurgitation in Parasternal Long Axis')
+valve('aortic-leak','Aortic regurgitation · PLAX','Look for flow from the aorta back into the LV outflow tract during diastole. Slow the clip and compare mitral opening.','Justin Bowra, Giles & Jacob','Moderate Aortic Regurgitation')
+Object.assign(groups,{
+ cuff:['cuff-long','cuff-across','cuff-tear','partial-tear','anisotropy'],
+ biceps:['biceps-groove','biceps-tear','biceps-fluid'],joint:['gh-anatomy','posterior-cuff','gh-relocation'],
+ cfv:['junction','clot-cfv'],fv:['femoral','clot-fv'],pop:['pop-clear','clot-pop'],gsv:['junction','clot-gsv'],
+ ef:['a4c','a2c','low-apex','psax','low-short','hyper-lv'],motion:['psax','rwma','septal-dysk','low-short'],
+ stenosis:['stenosis-long','stenosis-short','mitral-narrow','plax'],regurg:['mitral-leak','aortic-leak','plax']
+})
+atlas('a2c','Apical two chamber · Normal','Find LV and LA without the RV. This and the four-chamber example come from different exams. Never combine their measurements.','Justin Bowra et al.','Normal Apical 2 Chamber View',heartGallery)
+lv('hyper-lv','Hyperdynamic LV · Short axis','Watch the marked cavity narrowing during systole. The recording has no numeric EF assigned here.','Justin Bowra et al. & Fares','Hyperdynamic Left Ventricle (Short)')

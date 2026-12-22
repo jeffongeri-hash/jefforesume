@@ -1,3 +1,6 @@
+import {exercises} from './practice.js'
+import {echoStudy,studyLesson} from './echo-lab.js'
+let stopStudy
 import {placement,practice,directions,feedback,diagram} from './coach.js'
 import {landmarks,terms,target,flow} from './landmarks.js'
 import {travel} from './model.js'
@@ -43,12 +46,13 @@ function announce(){
  note+=(note?' · ':'')+(seen?'Tip intersects the simulated plane':scan.visible.has('Needle')?'Shaft only. Stop and reacquire the tip.':'Tip outside beam. Stop and realign.')+' · '+status+' in the 3D model.'
  }else note+=(note?' · ':'')+(s.stage===2?'Guidewire check · Confirm intravascular position in both axes before dilation.':'Catheter · Local segment only. Verify final tip location separately.')
  }
- $('feedback').textContent=feedback(v,s,scan,f)
+ $('feedback').textContent=s.blind?quiz.hint(v,s):feedback(v,s,scan,f)
  $('flowMap').hidden=!s.color
  if(s.color)$('flowMap').innerHTML='<i style="background:'+(s.invert?'#258bff':'#f34f39')+'"></i>Toward <i style="background:'+(s.invert?'#f34f39':'#258bff')+'"></i>Away · '+(Math.abs(flow(f,s))<.081?'Near perpendicular':'Simulated flow')
  $('notice').textContent=note
 }
 const syncClinical=comparison(dialog)
+const quiz=exercises(openView)
 function show(rebuild=false,home=false){
  if(rebuild){
  if(!scene&&parts)parts.forEach(p=>p.g.dispose())
@@ -82,6 +86,7 @@ function slider(name,key,lo,hi,format,geo=false,ends){
 function center(extra={}){Object.assign(s,{tilt:0,rock:0,sweep:0,slide:0},extra)}
 function controls(){
  $('placement').innerHTML=placement(v,s)
+ if(v.leg||v.msk)$('locator').innerHTML=diagram(v,s)+'Starting footprint'
  $('practice').innerHTML=practice(v,s)
  const cues=$('cueButtons')
  cues.replaceChildren()
@@ -100,7 +105,21 @@ function controls(){
 
  const c=$('controls');c.replaceChildren();$('mode').replaceChildren()
  function mode(label,on,fn){$('mode').append(button(label,on,()=>{fn();s.selected='';controls();show(true,true)}))}
- if(v.access){
+ if(v.msk||v.leg){
+ v.options.forEach((label,i)=>mode(label,i===s.finding,()=>{s.finding=i;s.pressure=0}))
+ if(v.leg){
+ for(const [label,value] of [['Compress',100],['Release',0]])cues.append(button(label,false,()=>{s.pressure=value;controls();show(true)}))
+ const group=document.createElement('div');group.className='row'
+ group.append(button('Color Doppler',s.color,()=>{s.color=!s.color;controls();show()}))
+ if(s.color)group.append(button('Invert map',s.invert,()=>{s.invert=!s.invert;controls();show()}))
+ c.append(group)
+ slider('Compression','pressure',0,100,x=>x+'%',true)
+ }else if(v.id!=='joint'){
+ const cuff=v.id==='cuff'
+ cues.append(button('Long axis',cuff?!s.long:s.long,()=>{s.long=!cuff;center();controls();show(true,true)}),button('Short axis',cuff?s.long:!s.long,()=>{s.long=cuff;center();controls();show(true,true)}))
+ jump('Angle artifact',{rock:14})
+ }
+ }else if(v.access){
  mode('Short axis',!s.long,()=>{s.long=false;center()})
  mode('Long axis',s.long,()=>{s.long=true;center()})
  const group=document.createElement('div');group.className='row'
@@ -164,23 +183,40 @@ function display(){
 $('probe').onchange=e=>{s.probe=e.target.value;s.depth=defaultDepth(v,s.probe);show()}
 $('less').onclick=()=>{s.depth--;show()}
 $('more').onclick=()=>{s.depth++;show()}
-function openView(id,write=true){
+function openView(id,write=true,review=null){
  const prior=(v?.id==='pelvis'||v?.id==='transverse')&&(id==='pelvis'||id==='transverse')&&id!==v.id?s:null
  v=Object.hasOwn(views,id)?views[id]:views.ruq
- s={slide:0,rock:0,lung:'slide',color:false,steer:20,invert:false,uterus:prior?.uterus??false,probe:preset(v),depth:v.depth,sweep:0,tilt:0,pressure:0,overlap:0,long:false,positive:prior?.positive??false,stage:0,progress:68,labels:true,cut:false,selected:'',freeze:matchMedia('(prefers-reduced-motion: reduce)').matches}
+ stopStudy?.();stopStudy=null;cancelAnimationFrame(anim)
+ document.body.classList.toggle('studying',!!v.study)
+ $('study').hidden=!v.study;$('echo').hidden=!!v.study
+ s={finding:0,slide:0,rock:0,lung:'slide',color:false,steer:20,invert:false,uterus:prior?.uterus??false,probe:preset(v),depth:v.depth,sweep:0,tilt:0,pressure:0,overlap:0,long:false,positive:prior?.positive??false,stage:0,progress:68,labels:true,cut:false,selected:'',freeze:matchMedia('(prefers-reduced-motion: reduce)').matches}
+ if(review)Object.assign(s,review)
+ quiz.enter(v,s,review)
  if(write&&location.hash!=='#'+v.id)history.pushState(null,'','#'+v.id)
- $('modules').replaceChildren(...modules.map((m,i)=>button(m,v.group===i,()=>openView(['ruq','piv','ij'][i]))))
+ $('modules').replaceChildren(...modules.map((m,i)=>button(m,v.group===i,()=>openView(['ruq','piv','ij','cuff','cfv','ef'][i]))))
  $('echoTabs').replaceChildren(...(v.cardiac?Object.values(views).filter(w=>w.cardiac).map(w=>button(w.id==='cardiac'?'Subcostal':w.tab,w.id===v.id,()=>openView(w.id))):[]))
+ if(v.cardiac)$('echoTabs').append(button('Echo lab →',false,()=>openView('ef')))
+ if(v.study)$('echoTabs').append(button('← Cardiac anatomy',false,()=>openView('cardiac')))
  $('windows').replaceChildren(...Object.values(views).filter(w=>v.group===w.group&&w.group!==1&&!w.normalOnly).map(w=>button(w.tab,v.id===w.id||!!v.cardiac&&w.id==='cardiac',()=>openView(w.id))))
  $('windows').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})
  $('title').textContent=v.title
- if(!scene)$('stage').innerHTML='<div style="text-align:center">'+(maps[v.id]||diagram(v,s))+'<br>WebGL unavailable. Scan controls remain active.</div>'
- $('locator').innerHTML=maps[v.id]?maps[v.id]+'Anterior view · Patient R / L':diagram(v,s)+'Starting footprint'
+ if(!v.study&&!scene)$('stage').innerHTML='<div style="text-align:center">'+(maps[v.id]||diagram(v,s))+'<br>WebGL unavailable. Scan controls remain active.</div>'
+ if(!v.study)$('locator').innerHTML=maps[v.id]?maps[v.id]+'Anterior view · Patient R / L':diagram(v,s)+'Starting footprint'
  for(const [k,val] of Object.entries({place:v.site,acquire:v.acquire,read:v.read,pitfall:v.pitfall,safety:safety[v.group]}))$(k).textContent=val
  if(window.parent!==window)window.parent.postMessage({type:'sonolab:view',view:v.id},location.origin)
  document.title=v.title+' · SonoLab'
  document.getElementById('route').hidden=v.group!==2||!scene; if(v.group===2&&scene&&!routeView)routeView=course(); routeView?.(v.id)
- controls();show(true,true);cancelAnimationFrame(anim)
+ if(v.study){
+ $('mode').replaceChildren()
+ $('sub').textContent=v.site+' · Independent practice data and published patient scans'
+ $('practice').innerHTML=studyLesson(v.id)
+ $('notice').textContent=''
+ syncClinical(v,s)
+ stopStudy=echoStudy($('study'),v,key=>{s.reference=key;syncClinical(v,s)})
+ return
+ }
+ $('study').replaceChildren()
+ controls();show(true,true)
  if(v.id.endsWith('lung')){
  const tick=t=>{scan.animate(t);anim=requestAnimationFrame(tick)}
  anim=requestAnimationFrame(tick)
@@ -204,9 +240,16 @@ document.querySelectorAll('.expand').forEach(b=>{
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.full .expand')?.click()})
 function dialog(html){$('info').querySelector('article').innerHTML=html;document.querySelectorAll('article a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});$('info').showModal()}
-$('help').onclick=()=>dialog(`<h2>Explore a scan</h2><p>Choose Compare scans to pair a published recording or figure with your simulation. Changing the window, finding, axis or procedure stage selects a suggested example. Use the clinical menu to explore alternatives. Clip offers playback and half speed. Still shows a selected frame. Use the corners icon to expand either panel.</p><p>Clinical examples come from different exams. Their scale, side, orientation and patient anatomy may differ. Match landmarks using the original markings. Only the simulation responds to probe, depth and positioning changes.</p><p>Choose a window, then drag the 3D anatomy. The camera moves independently of the beam. Pinch or scroll to zoom. Recenter restores the camera.</p><p>The turquoise plane shows the imaging field. Its dot corresponds to the left of the scan. Sweep moves across the footprint. Slide moves along it. Fan angles the beam across the footprint without moving the contact point. Rock angles it along the footprint. Each slider runs from the first named direction to the second. The diagrams show the starting position. Recenter probe restores the reference plane. Cardiac chamber callouts are registered only near that plane. Color Doppler models straight opposing flows and a steered central ray. It does not measure flow or speed. Cutaway removes the near half of the 3D model.</p><p>Use the probe menu to compare fields. Each probe starts at a suggested display depth. Use − and + to change the depth in centimetres along the center beam. The side ticks show simulated distances. The teal dot is the marker side, always on screen left here, including the abdominal cardiac preset. R and L refer to the patient. Head and feet follow the long body axis. Near and far labels describe the central beam before angling. The peripheral example shows a right arm with the palm up.</p><p>Select a structure to highlight its contour. Toggle the finding, then sweep until it disappears. A single slice can miss a fluid pocket.</p><p>In the access modules, compare survey, compression and needle views. Use Find tip to center the slice on the needle tip. The slider demonstrates errors as well as intended positions. Wire and catheter examples reset vessel overlap and show independent stages. They cannot confirm a prior step succeeded.</p><p>Depth and movement are illustrative. The grayscale texture is synthesized from anatomical sections. This model approximates probe shape, depth and relative resolution. Rib shadows are illustrated in the anterior lung and access examples. The abdominal windows assume an intercostal view. Aerated lung is omitted at the pleural bases. The lab omits many acoustic artifacts, soft tissues and anatomical variants. Never use its measurements to plan a procedure.</p>`)
+$('help').onclick=()=>dialog(`<h2>Explore a scan</h2><p>Shoulder and Leg veins use the same 3D scan controls. Echo lab pairs a clinical recording with independent examples. Its graphics and editable values do not measure the recording. Choose Compare scans to pair a published recording or figure with your simulation. Changing the window, finding, axis or procedure stage selects a suggested example. Use the clinical menu to explore alternatives. Clip offers playback and half speed. Still shows a selected frame. Use the corners icon to expand either panel.</p><p>Clinical examples come from different exams. Their scale, side, orientation and patient anatomy may differ. Match landmarks using the original markings. Only the simulation responds to probe, depth and positioning changes.</p><p>Choose a window, then drag the 3D anatomy. The camera moves independently of the beam. Pinch or scroll to zoom. Recenter restores the camera.</p><p>The turquoise plane shows the imaging field. Its dot corresponds to the left of the scan. Sweep moves across the footprint. Slide moves along it. Fan angles the beam across the footprint without moving the contact point. Rock angles it along the footprint. Each slider runs from the first named direction to the second. The diagrams show the starting position. Recenter probe restores the reference plane. Cardiac chamber callouts are registered only near that plane. Color Doppler models straight opposing flows and a steered central ray. It does not measure flow or speed. Cutaway removes the near half of the 3D model.</p><p>Use the probe menu to compare fields. Each probe starts at a suggested display depth. Use − and + to change the depth in centimetres along the center beam. The side ticks show simulated distances. The teal dot is the marker side, always on screen left here, including the abdominal cardiac preset. R and L refer to the patient. Head and feet follow the long body axis. Near and far labels describe the central beam before angling. The peripheral example shows a right arm with the palm up.</p><p>Select a structure to highlight its contour. Toggle the finding, then sweep until it disappears. A single slice can miss a fluid pocket.</p><p>In the access modules, compare survey, compression and needle views. Use Find tip to center the slice on the needle tip. The slider demonstrates errors as well as intended positions. Wire and catheter examples reset vessel overlap and show independent stages. They cannot confirm a prior step succeeded.</p><p>Depth and movement are illustrative. The grayscale texture is synthesized from anatomical sections. This model approximates probe shape, depth and relative resolution. Rib shadows are illustrated in the anterior lung and access examples. The abdominal windows assume an intercostal view. Aerated lung is omitted at the pleural bases. The lab omits many acoustic artifacts, soft tissues and anatomical variants. Never use its measurements to plan a procedure.</p>`)
 $('sources').onclick=()=>dialog(`<h2>References & credits</h2><ul>
 <li><a href="https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner/">ACEP Sonoguide · Ultrasound physics and probes</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3698891/">Singh · Shoulder ultrasound anatomy, technique and tears</a></li>
+<li><a href="https://www.acep.org/sonoguide/basic/dvt">ACEP · DVT ultrasound</a></li>
+<li><a href="https://thrombosiscanada.ca/hcp/practice/clinical_guides?guideID=90&amp;language=en-ca">Thrombosis Canada · Superficial venous thrombosis</a></li>
+<li><a href="https://www.asecho.org/wp-content/uploads/2016/02/2015_ChamberQuantificationREV.pdf">ASE / EACVI · LV quantification and wall motion</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8115410/">BSE · Aortic stenosis</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8495880/">BSE · Mitral valve disease</a></li>
+<li><a href="https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf">ASE · Native valve regurgitation</a></li>
 <li><a href="https://www.acep.org/sonoguide/basic/cardiac">ACEP · Emergency echocardiography and orientation</a></li>
 <li><a href="https://www.acep.org/sonoguide/basic/early-pregnancy">ACEP · Pelvic anatomy</a></li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8411676/">CICM · Lung ultrasound signs</a></li>
@@ -218,7 +261,7 @@ $('sources').onclick=()=>dialog(`<h2>References & credits</h2><ul>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5572160/">Ultrasound-guided central venous catheter placement</a></li></ul>
 <p>Interaction concept inspired by <a href="https://axialsprint.com/teaching/heart-3d">AxialSprint’s heart viewer</a>. Independently implemented for SonoLab.</p>
 <p>Selected thoracic and abdominal models adapted from BodyParts3D © The Database Center for Life Science, via <a href="https://github.com/MervinR07/open-anatomy-3d">open-anatomy-3d</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, reoriented, smoothed and recolored. <a href="model-credits.txt">Full attribution</a>.</p>
-<p>Access, lung surface and pelvic anatomy, renal sinus and fluid overlays are procedural schematics. The cardiac view is static. Depth marks are illustrative. Independent clinical validation is pending.</p><a href="three-license.txt">Three.js</a> · <a href="font-license.txt">IBM Plex Sans</a>${allCredits()}`)
+<p>Shoulder, leg veins, access, lung surface and pelvic anatomy, renal sinus and fluid overlays are procedural schematics. The cardiac view is static. Depth marks are illustrative. Independent clinical validation is pending.</p><a href="three-license.txt">Three.js</a> · <a href="font-license.txt">IBM Plex Sans</a>${allCredits()}`)
 async function init(){
  const res=await fetch('organs.bin');if(!res.ok)throw Error('Model download failed')
  decode(await res.arrayBuffer())

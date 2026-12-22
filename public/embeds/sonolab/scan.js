@@ -6,6 +6,7 @@ let seed=2543
 for(let i=0;i<random.length;i++){seed=seed*16807%2147483647;random[i]=seed/2147483647-.5}
 export function renderScan(canvas,sections,f,v,s){
  const ctx=canvas.getContext('2d',{willReadFrequently:true}),{scale,oy}=f
+ const boneTop=new Float32Array(W).fill(Infinity)
  const layers=[],shadows=[],visible=new Set(),owner=new Uint8Array(W*H),renal=[],regions=[]
  const project=([x,d])=>[ox+x*scale,oy+d*scale]
  const inField=(x,y)=>f.inside((x-ox)/scale,(y-oy)/scale)
@@ -35,6 +36,10 @@ export function renderScan(canvas,sections,f,v,s){
  if(name==='Diaphragm'){
  const pos=f.at(((x+b)/2-ox)/scale,((y+c)/2-oy)/scale)
  if(-pos.y>11.95||pos.x>(v.id.endsWith('base')?2:v.id==='ruq'?-6.3:-3.3))continue
+ }
+ if(part.cortex){
+ for(let i=Math.max(0,Math.ceil(Math.min(x,b)));i<Math.min(W,Math.max(x,b));i++)
+ boneTop[i]=Math.min(boneTop[i],y+(c-y)*(i-x)/(b-x))
  }
  if(name==='Pleural line'){
  for(let i=Math.max(0,Math.ceil(Math.min(x,b)));i<Math.min(W,Math.max(x,b));i++)
@@ -124,19 +129,28 @@ export function renderScan(canvas,sections,f,v,s){
  }
  const im=ctx.getImageData(0,0,W,H),pixels=im.data
  const signal=flow(f,s)
+ const fiberGain=Math.max(.15,1-Math.abs(s.rock||0)*.074-Math.abs(s.tilt)*.026)
  for(let k=0;k<random.length;k++){
  const x=k%W,y=k/W|0,i=k*4,a=pixels[i]
  if(a!==pixels[i+1])continue
  const j=(y>>(f.linear?1:2))*W+(x>>(f.probe==='phased'?3:2)),noise=random[k]*.63+random[j]*.91+random[((y>>2)*W+(x>>3)+350000)%random.length]*.68
  const fade=f.linear?Math.exp(-.32*Math.max(0,(y-oy)/scale-4)):1
- const val=Math.min(253,Math.max(0,a*(1+noise)*(1.09-.21*y/H)*fade))
+ let val=Math.min(253,Math.max(0,a*(1+noise)*(1.09-.21*y/H)*fade))
  const region=regions[owner[k]-1]
+ if(v.msk){
+ if(y>boneTop[x]+5){pixels[i]=pixels[i+1]=pixels[i+2]=Math.max(1,10+noise*8);continue}
+ if(region?.part.fiber){
+ const axial=(v.id==='cuff')!==s.long
+ const offset=Number.isFinite(boneTop[x])?y-boneTop[x]:y
+ val*=fiberGain*(axial?.81+.31*Math.sin(offset*1.45):.96)
+ }
+ }
  if(region&&!region.part.ghost&&fade>.20&&inField(x,y)){
  if(!region.samples)region.samples=[]
  if(!(x%2)||region.part.instrument)region.samples.push(k)
  }
  pixels[i]=val*.988;pixels[i+1]=val;pixels[i+2]=val*1.04
- if(v.access&&s.color&&region?.part.lumen&&a<35&&Math.abs(signal)>.08&&inField(x,y)){
+ if((v.access||v.leg)&&s.color&&region?.part.lumen&&!(region.part.targetVein&&s.finding&&Math.abs(f.center.z+f.u.z*(x-ox)/scale+f.down.z*(y-oy)/scale)<1.46)&&a<35&&Math.abs(signal)>.08&&inField(x,y)){
  const toward=(signal>0)!==region.part.name.includes('vein')
  const red=toward!==!!s.invert
  const power=Math.min(250,82+230*Math.abs(signal)+noise*31)*fade
@@ -151,10 +165,11 @@ export function renderScan(canvas,sections,f,v,s){
  let mx=0,my=0
  for(const k of samples){mx+=k%W;my+=k/W|0}
  mx/=samples.length;my/=samples.length
- if(name==='Bladder wall'||part.shadow)my=oy
+ if(name==='Bladder wall'||part.shadow||part.cortex)my=oy
  if(part.lumen&&v.access&&!s.long&&s.stage)mx-=scale*.25
  if(name==='Pleural line')mx=ox+28
  if(s.long&&part.lumen)mx=ox+101
+ if(v.id==='gsv'&&name==='Great saphenous vein')mx+=scale*.22
  if(s.long&&instrument)mx=ox
  if(name.includes('kidney'))my+=scale*1.3
  let best=Infinity,x,y
@@ -189,7 +204,8 @@ export function renderScan(canvas,sections,f,v,s){
  const dot=f.linear?ox-f.span*scale:f.top?ox-f.face*scale:ox-20
  ctx.fillStyle='#66e8d0';ctx.beginPath();ctx.arc(dot,oy-f.top*scale-12,8,0,Math.PI*2);ctx.fill()
  const selected=layers.find(l=>l.name===s.selected)
- const labels=[...layers].sort((a,b)=>Number(b===selected)-Number(a===selected)||Number(!!b.instrument)-Number(!!a.instrument)||Number(b.name.includes('fluid'))-Number(a.name.includes('fluid')))
+ const priority=l=>v.leg&&l.name.includes('vein')?3:['Tear gap','Thrombus','Empty groove','Joint fluid','Sheath fluid','Bursal fluid'].includes(l.name)?2:l.name==='Skin'?0:1
+ const labels=[...layers].sort((a,b)=>Number(b===selected)-Number(a===selected)||priority(b)-priority(a)||Number(!!b.instrument)-Number(!!a.instrument)||Number(b.name.includes('fluid'))-Number(a.name.includes('fluid')))
  const used=[[],[]],named=new Set()
  for(const l of labels){
  if(named.has(l.name))continue
@@ -200,8 +216,8 @@ export function renderScan(canvas,sections,f,v,s){
  if(bank.some(k=>Math.abs(k-y)<40))continue
  bank.push(y);named.add(l.name)
  const x=right?835:5,c=l===selected?'#ffcc7b':'#c9e6eb'
- const label=l.name.replace('Hepatorenal fluid','Free fluid').replace('Pericardial fluid','Effusion').replace('Perisplenic fluid','Free fluid').replace('Great saphenous vein','GSV').replace('Pectoralis major','Pec major').replace('Brachial plexus','Plexus').replace('Common carotid','Carotid').replace('Superior vena cava','SVC').replace('Inferior vena cava','IVC').replace('Common femoral ','Femoral ').replace('Sternocleidomastoid','SCM').replace('Internal jugular vein','IJ vein')
- ctx.font=canvas.clientWidth<460?'500 28px Plex, sans-serif':'500 22px Plex, sans-serif';const width=ctx.measureText(label).width+18
+ const label=l.name.replace('Common femoral vein','CFV').replace('Common femoral artery','CFA').replace('Great saphenous vein','GSV').replace('Hepatorenal fluid','Free fluid').replace('Pericardial fluid','Effusion').replace('Perisplenic fluid','Free fluid').replace('Great saphenous vein','GSV').replace('Pectoralis major','Pec major').replace('Brachial plexus','Plexus').replace('Common carotid','Carotid').replace('Superior vena cava','SVC').replace('Inferior vena cava','IVC').replace('Common femoral ','Femoral ').replace('Sternocleidomastoid','SCM').replace('Internal jugular vein','IJ vein')
+ ctx.font=canvas.clientWidth<460?'500 30px Plex, sans-serif':'500 22px Plex, sans-serif';const width=ctx.measureText(label).width+18
  ctx.strokeStyle=c;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(x+(right?-1:1)*width*.62,y);ctx.stroke()
  ctx.fillStyle=c;ctx.beginPath();ctx.arc(l.x,l.y,4,0,Math.PI*2);ctx.fill()
  ctx.fillStyle='#07141dea';ctx.fillRect(right?x-width:x,y-17,width,34);ctx.textAlign=right?'right':'left';ctx.fillStyle=c;ctx.fillText(label,x+(right?-9:9),y+7)
