@@ -68,7 +68,6 @@ export function course(){
  line([[-10.6,77,5],[-10.5,85,5.6],[-9.9,90,3.7]],'#f6bc4e',.34)
  }else{
  for(const k of ['ribs_r','ribs_l','sternum','clavicle_l','clavicle_r','spine_thoracic','humerus_r'])organ(k,bone,k.includes('clavicle')?.7:.22)
- organ('lung_r','#dd9e9e',.135);organ('lung_l','#dd9e9e',.135)
  organ('heart','#bc544f',.76);organ('carotid_r',red,.97);organ('aorta',red,.81);organ('trachea','#e8dbbb',.48)
  line([[-4.5,154,1.53],...routes.ij.map(n=>n[1]),...upper.map(n=>n[1]),[-1.48,134.5,1.7]],blue,.69)
  line([[-17,133,1.3],...routes.ax.map(n=>n[1])],blue,.66)

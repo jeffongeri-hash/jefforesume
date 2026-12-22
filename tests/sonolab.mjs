@@ -25,3 +25,76 @@ for(const v of Object.values(views)){
  }
 }
 console.log(count,'plane configurations across',Object.keys(views).length,'views passed')
+
+import {probes,orientation,preset,ticks} from '../public/embeds/sonolab/imaging.js'
+const neutral={long:false,positive:true,sweep:0,tilt:0,pressure:0,overlap:0,stage:0}
+const sections=(id,s=neutral)=>intersect(build(views[id],s),frame(views[id],s))
+const byName=(parts,name)=>parts.find(p=>p.name===name).lines
+// Range of a tissue contour along a ray in the section, in simulated cm.
+function range(lines,x,horizontal=false){
+ const hits=[]
+ for(let n=0;n<lines.length;n+=4){
+ let [a,b,c,d]=lines.slice(n,n+4)
+ if(horizontal)[a,b,c,d]=[b,a,d,c]
+ if((a<=x)!==(c<=x))hits.push(b+(d-b)*(x-a)/(c-a))
+ }
+ assert(hits.length>=2,'contour missing at '+x)
+ return [Math.min(...hits),Math.max(...hits)]
+}
+let fields=0
+for(const v of Object.values(views)){
+ assert.equal(probes[preset(v)].label,v.probe)
+ for(const probe of Object.keys(probes)){
+ for(const depth of [2,5,probe==='linear'?10:26]){
+ const s={...neutral,probe,depth}
+ const f=frame(v,s)
+ assert.equal(f.D,depth)
+ assert(f.inside(0,depth-.001)&&!f.inside(0,depth+.001))
+ assert(f.inside(0,0)&&!f.inside(f.span+.01,depth/2))
+ assert(f.border.every(([x,y])=>Math.abs(x*f.scale)<420&&f.oy+y*f.scale>=0&&f.oy+y*f.scale<=600))
+ assert.equal(ticks(depth).filter(t=>t.label).at(-1).n,depth)
+ assert.deepEqual(f.at(0,2).toArray(),frame(v,neutral).at(0,2).toArray())
+ fields++
+ }
+ }
+}
+assert.deepEqual(orientation(views.transverse,neutral),['Patient R','Patient L','Anterior','Posterior'])
+assert.deepEqual(orientation(views.pelvis,neutral),['Head','Feet','Anterior','Posterior'])
+assert.deepEqual(orientation(views.ij,neutral),orientation(views.transverse,neutral))
+assert.deepEqual(orientation(views.ij,{long:true}),orientation(views.pelvis,neutral))
+assert.equal(orientation(views.fem,{long:true})[0],'Distal')
+assert.equal(orientation(views.ax,{long:true})[0],'Lateral')
+assert.equal(orientation(views.cardiac,neutral)[0],'Patient R')
+for(const id of ['transverse','pelvis']){
+ const parts=sections(id)
+ for(const x of [-1,.005,1]){
+ const [near,far]=range(byName(parts,'Pelvic fluid'),x)
+ assert(near>range(byName(parts,'Bladder wall'),x)[1])
+ assert(far<range(byName(parts,'Rectum'),x)[0])
+ }
+}
+for(const [id,fluid,target,side,positions] of [
+ ['cardiac','Pericardial fluid','Heart',false,[-1,0,1,2,3,4]],
+ ['luq','Perisplenic fluid','Spleen',true,[4.5,5,5.5,6]],
+ ['rbase','Pleural fluid','Diaphragm',true,[5,6,7,8,9,10]],
+ ['lbase','Pleural fluid','Diaphragm',true,[5,6,7,8,9,10]]
+]){
+ const parts=sections(id)
+ for(const x of positions)assert(range(byName(parts,fluid),x,side)[1]<range(byName(parts,target),x,side)[0],id+' fluid on wrong side at '+x)
+}
+const ruq=sections('ruq')
+for(const x of [-2.4,-1,-.5,.5,1]){
+ const [a,b]=range(byName(ruq,'Hepatorenal fluid'),x)
+ assert(a>range(byName(ruq,'Liver'),x)[1])
+ if(x>0)assert(b<range(byName(ruq,'Right kidney'),x)[0])
+}
+for(const id of ['piv','ij','ax','fem']){
+ const parts=sections(id),compressed=sections(id,{...neutral,pressure:100})
+ const vein=parts.find(p=>p.lumen&&p.name.endsWith('vein'))
+ const artery=parts.find(p=>p.lumen&&!p.name.endsWith('vein'))
+ const width=(list,key)=>{const [a,b]=range(byName(list,key),0);return b-a}
+ assert(width(compressed,vein.name)<width(parts,vein.name)*.1)
+ const left=range(artery.lines,range(vein.lines,0)[1]+(id==='fem'?-.85:.3),true)
+ assert(id==='ij'?left[0]>0:left[1]<0)
+}
+console.log(fields,'probe/depth combinations and anatomical landmark checks passed')

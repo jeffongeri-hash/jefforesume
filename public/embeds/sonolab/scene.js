@@ -26,7 +26,7 @@ export function setup(host,onPick){
  }
  }
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
- const a=w/h,b=D*(v?.access?.93:.815)*Math.max(1,1.32/a)
+ const a=w/h,b=Math.max(D,f?.D||0,(f?.span||0)*.91)*(v?.access?.93:.815)*Math.max(1,1.32/a)
  camera.top=b;camera.bottom=-b;camera.left=-b*a;camera.right=b*a;camera.updateProjectionMatrix()
  renderer.setSize(w,h,false);paint()}
  function home(){
@@ -64,23 +64,23 @@ export function setup(host,onPick){
  function line(pts,c,a=1,top=false){
  const g=new T.BufferGeometry().setFromPoints(pts),mat=new T.LineBasicMaterial({color:c,opacity:a,transparent:true,depthTest:!top,depthWrite:false})
  mat.color.convertSRGBToLinear();const m=new T.Line(g,mat);m.renderOrder=8;probe.add(m)}
- const shape=new T.Shape(),border=[]
- if(f.linear)border.push([-f.span,0],[f.span,0],[f.span,D],[-f.span,D])
- else {
- for(let j=0;j<=54;j++){let a=-.74+j*1.48/54;border.push([Math.sin(a)*1.102*D,Math.cos(a)*1.102*D-.102*D])}
- for(let j=12;j>=0;j--){let a=-.74+j*1.48/12;border.push([Math.sin(a)*.123*D,Math.cos(a)*.123*D-.102*D])}
- }
+ const shape=new T.Shape(),border=f.border
  border.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath()
  const mat=new T.Matrix4().makeBasis(f.u,f.down,f.w).setPosition(f.center)
  add(new T.ShapeGeometry(shape).applyMatrix4(mat),'#23dace',.145,false,true)
  line([...border,border[0]].map(([x,d])=>at(x,d)),'#58f6e2',.95,true)
- const width=f.linear?.61:.112
- const profile=[[0,.91],[.028,.98],[.055,1],[.10,.95],[.135,.73],[.165,.48],[.19,.38],[.255,.32],[.287,.25],[.295,.15],[.31,.14]]
+ const width=f.face/D
+ const profile=[[-f.top/D,1],[.028,.98],[.055,1],[.10,.95],[.135,.73],[.165,.48],[.19,.38],[.255,.32],[.287,.25],[.295,.15],[.31,.14]]
  for(let i=1;i<profile.length;i++){
  const [d0,r0]=profile[i-1],[d1,r1]=profile[i]
  const g=new T.CylinderGeometry(r1,r0,(d1-d0)*D,40,1,false)
  g.scale(width*D,1,(f.linear?.091:.081)*D);g.translate(0,-(d0+d1)*D/2,0);g.applyMatrix4(mat)
  add(g,i<2?'#2c4250':i===3?'#52c5bc':i===7?'#9ab0bb':i>9?'#576978':'#eaf2f5',1,true)
+ }
+ if(f.top){
+ const cap=new T.SphereGeometry(1,48,16,0,Math.PI*2,0,Math.PI/2)
+ cap.scale(f.face,f.top,.081*D);cap.translate(0,-f.top,0);cap.applyMatrix4(mat)
+ add(cap,'#2c4250',1,true)
  }
  const dot=new T.SphereGeometry(.024*D,18,12).translate(-width*D,-.093*D,.073*D).applyMatrix4(mat)
  add(dot,'#40ffe0',1,false,true)
@@ -89,12 +89,12 @@ export function setup(host,onPick){
  const pts=[]
  for(let i=0;i<p.lines.length;i+=4){
  let [x,y,b,c]=p.lines.slice(i,i+4)
- if(y<0||y>D||Math.abs(x)>(f.linear?f.span:.91*(y+.102*D))||!f.linear&&Math.hypot(x,y+.102*D)>1.102*D)continue
+ if(!f.inside(x,y)||!f.inside(b,c))continue
  pts.push(at(x,y),at(b,c))
  }
  const m=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:s.selected===p.name?0xffba36:0xb6fdf1,transparent:true,opacity:.98,depthTest:false}));m.renderOrder=10;probe.add(m)
  }
- paint()
+ resize()
  }
  let down
  renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY])
