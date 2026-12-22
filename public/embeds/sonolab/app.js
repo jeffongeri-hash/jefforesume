@@ -1,3 +1,4 @@
+import {comparison,allCredits} from './compare.js'
 import {probes,preset,defaultDepth,orientation,ticks} from './imaging.js'
 import {course} from "./course.js"
 let routeView
@@ -39,6 +40,7 @@ function announce(){
  }
  $('notice').textContent=note
 }
+const syncClinical=comparison(dialog)
 function show(rebuild=false,home=false){
  if(rebuild){
  if(!scene&&parts)parts.forEach(p=>p.g.dispose())
@@ -50,6 +52,7 @@ function show(rebuild=false,home=false){
  if(home)scene?.home()
  scan=renderScan($('scan'),sections,f,v,s)
  display()
+ syncClinical(v,s)
  announce()
  $('labels').setAttribute('aria-pressed',s.labels);$('clip').setAttribute('aria-pressed',s.cut)
 }
@@ -148,7 +151,7 @@ document.querySelectorAll('.expand').forEach(b=>{
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.full .expand')?.click()})
 function dialog(html){$('info').querySelector('article').innerHTML=html;document.querySelectorAll('article a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});$('info').showModal()}
-$('help').onclick=()=>dialog(`<h2>Explore a scan</h2><p>Choose a window, then drag the 3D anatomy. The camera moves independently of the beam. Pinch or scroll to zoom. Recenter restores the camera.</p><p>The turquoise plane shows the imaging field. Its dot corresponds to the left of the scan. Use Sweep to translate the probe and Fan angle to pivot the beam. Cutaway removes the near half of the 3D model.</p><p>Use the probe menu to compare fields. Each probe starts at a suggested display depth. Use − and + to change the depth in centimetres along the center beam. The side ticks show simulated distances. The teal dot is the marker side, always on screen left here, including the abdominal cardiac preset. R and L refer to the patient. Head and feet follow the long body axis. Near and far labels describe the central beam before angling. The peripheral example shows a right arm with the palm up.</p><p>Select a structure to highlight its contour. Toggle the finding, then sweep until it disappears. A single slice can miss a fluid pocket.</p><p>In the access modules, compare survey, compression and needle views. Use Find tip to center the slice on the needle tip. The slider demonstrates errors as well as intended positions. Wire and catheter examples reset vessel overlap and show independent stages. They cannot confirm a prior step succeeded.</p><p>Depth and movement are illustrative. The grayscale texture is synthesized from anatomical sections. This model approximates probe shape, depth and relative resolution. Rib shadows are illustrated in the anterior lung and access examples. The abdominal windows assume an intercostal view. Aerated lung is omitted at the pleural bases. The lab omits many acoustic artifacts, soft tissues and anatomical variants. Never use its measurements to plan a procedure.</p>`)
+$('help').onclick=()=>dialog(`<h2>Explore a scan</h2><p>Choose Compare scans to pair a published recording or figure with your simulation. Changing the window, finding, axis or procedure stage selects a suggested example. Use the clinical menu to explore alternatives. Clip offers playback and half speed. Still shows a selected frame. Use the corners icon to expand either panel.</p><p>Clinical examples come from different exams. Their scale, side, orientation and patient anatomy may differ. Match landmarks using the original markings. Only the simulation responds to probe, depth and positioning changes.</p><p>Choose a window, then drag the 3D anatomy. The camera moves independently of the beam. Pinch or scroll to zoom. Recenter restores the camera.</p><p>The turquoise plane shows the imaging field. Its dot corresponds to the left of the scan. Use Sweep to translate the probe and Fan angle to pivot the beam. Cutaway removes the near half of the 3D model.</p><p>Use the probe menu to compare fields. Each probe starts at a suggested display depth. Use − and + to change the depth in centimetres along the center beam. The side ticks show simulated distances. The teal dot is the marker side, always on screen left here, including the abdominal cardiac preset. R and L refer to the patient. Head and feet follow the long body axis. Near and far labels describe the central beam before angling. The peripheral example shows a right arm with the palm up.</p><p>Select a structure to highlight its contour. Toggle the finding, then sweep until it disappears. A single slice can miss a fluid pocket.</p><p>In the access modules, compare survey, compression and needle views. Use Find tip to center the slice on the needle tip. The slider demonstrates errors as well as intended positions. Wire and catheter examples reset vessel overlap and show independent stages. They cannot confirm a prior step succeeded.</p><p>Depth and movement are illustrative. The grayscale texture is synthesized from anatomical sections. This model approximates probe shape, depth and relative resolution. Rib shadows are illustrated in the anterior lung and access examples. The abdominal windows assume an intercostal view. Aerated lung is omitted at the pleural bases. The lab omits many acoustic artifacts, soft tissues and anatomical variants. Never use its measurements to plan a procedure.</p>`)
 $('sources').onclick=()=>dialog(`<h2>References & credits</h2><ul>
 <li><a href="https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner/">ACEP Sonoguide · Ultrasound physics and probes</a></li>
 <li><a href="https://www.acep.org/sonoguide/basic/lung">ACEP Sonoguide · Lung</a></li>
@@ -158,7 +161,7 @@ $('sources').onclick=()=>dialog(`<h2>References & credits</h2><ul>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5572160/">Ultrasound-guided central venous catheter placement</a></li></ul>
 <p>Interaction concept inspired by <a href="https://axialsprint.com/teaching/heart-3d">AxialSprint’s heart viewer</a>. Independently implemented for SonoLab.</p>
 <p>Selected thoracic and abdominal models adapted from BodyParts3D © The Database Center for Life Science, via <a href="https://github.com/MervinR07/open-anatomy-3d">open-anatomy-3d</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, reoriented, smoothed and recolored. <a href="model-credits.txt">Full attribution</a>.</p>
-<p>Access, lung surface and pelvic anatomy, renal sinus and fluid overlays are procedural schematics. The cardiac view is static. Depth marks are illustrative. Independent clinical validation is pending.</p><a href="three-license.txt">Three.js</a> · <a href="font-license.txt">IBM Plex Sans</a>`)
+<p>Access, lung surface and pelvic anatomy, renal sinus and fluid overlays are procedural schematics. The cardiac view is static. Depth marks are illustrative. Independent clinical validation is pending.</p><a href="three-license.txt">Three.js</a> · <a href="font-license.txt">IBM Plex Sans</a>${allCredits()}`)
 async function init(){
  const res=await fetch('organs.bin');if(!res.ok)throw Error('Model download failed')
  decode(await res.arrayBuffer())

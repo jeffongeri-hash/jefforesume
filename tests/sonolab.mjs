@@ -98,3 +98,35 @@ for(const id of ['piv','ij','ax','fem']){
  assert(id==='ij'?left[0]>0:left[1]<0)
 }
 console.log(fields,'probe/depth combinations and anatomical landmark checks passed')
+
+import {cases,groups,recommended,context} from '../public/embeds/sonolab/cases.js'
+import {readdirSync} from 'node:fs'
+const mediaDir=new URL('../public/embeds/sonolab/clinical/',import.meta.url)
+const mediaFiles=new Set(readdirSync(mediaDir))
+assert.deepEqual(new Set(Object.keys(groups)),new Set(Object.keys(views)))
+assert.deepEqual(new Set(Object.values(groups).flat()),new Set(Object.keys(cases)))
+for(const item of Object.values(cases)){
+ assert(item.credit&&item.license&&item.source.startsWith('https://')&&item.note&&item.ref)
+ const file=item.id+'.jpg'
+ assert(mediaFiles.delete(file),file)
+ assert.equal(readFileSync(new URL(file,mediaDir)).readUInt16BE(0),0xffd8)
+ if(item.image)continue
+ const movie=item.id+'.mp4'
+ assert(mediaFiles.delete(movie),movie)
+ const data=readFileSync(new URL(movie,mediaDir))
+ assert.equal(data.toString('ascii',4,8),'ftyp')
+ assert(data.indexOf('moov')>0&&data.indexOf('moov')<data.indexOf('mdat')&&data.includes('avc1'))
+}
+assert.equal(mediaFiles.size,0)
+for(const v of Object.values(views)){
+ assert(groups[v.id].some(key=>!cases[key].image))
+ for(const stage of [0,1,2,3])for(const positive of [true,false])for(const long of [true,false]){
+ const s={stage,positive,long},key=recommended(v,s)
+ assert(groups[v.id].includes(key))
+ assert.equal(typeof context(v,s,cases[key]),'string')
+ }
+}
+assert.equal(recommended(views.ij,{stage:2,long:true}),'wire-long')
+assert.equal(recommended(views.ij,{stage:2,long:false}),'wire-short')
+assert.equal(recommended(views.ruq,{positive:true}),'ruq-fluid')
+console.log('Clinical coverage and media checks passed for',Object.keys(cases).length,'examples')
