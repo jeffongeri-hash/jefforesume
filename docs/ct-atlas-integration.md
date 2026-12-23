@@ -1,6 +1,6 @@
 # CT atlas import readiness
 
-Status: waiting for the original `ct-atlas-for-lovable.zip` upload. The repository currently contains neither `public/ct-atlas/index.html` nor `src/components/CtAtlas.tsx`; no CT routes, navigation cards, public links or substitute images are enabled.
+Status: imported. The uploaded `ct-atlas-for-lovable.zip` (289 entries: 283 atlas files, `CtAtlas.tsx`, the README and four folders) was copied byte-for-byte to `public/ct-atlas/` and `src/components/CtAtlas.tsx`. `/ct-atlas` and `/abdominal-ct-atlas` are registered, linked from the clinical navigation, marked `noindex` and left out of the sitemap until the review gates below are met. The steps below are kept as the record of how the import was done.
 
 ## Required source package
 

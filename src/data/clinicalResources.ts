@@ -33,6 +33,18 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
     description: 'Rotate linked anatomy and probe planes while exploring simulated FAST/eFAST, vascular-access and cardiac ultrasound views.',
     featured: true,
   },
+  {
+    title: 'Head & Trunk CT Atlas',
+    path: '/ct-atlas',
+    eyebrow: 'Interactive CT anatomy',
+    description: 'Scroll head, chest and trunk CT scans in three planes beside a 3D model, with credited open-access cases. For teaching, not diagnosis.',
+  },
+  {
+    title: 'Abdominal CT Atlas',
+    path: '/abdominal-ct-atlas',
+    eyebrow: 'Interactive CT anatomy',
+    description: 'Abdomen and pelvis CT anatomy with guided reads and credited open-access cases. For teaching, not diagnosis.',
+  },
 ];
 
 export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [

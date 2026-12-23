@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emergency CT atlas</title>
+<meta name="claude:search" content="Interactive CT anatomy atlas for emergency clinicians. Scroll real head, chest and abdominal CT scans in three planes beside a 3D model, click any structure to name it, and follow guided reads, compare CT windows side by side, and study real emergency cases with the finding outlined. Dark reading-room look with a deep plum or teal ground. Also known as a radiology viewer, cross-sectional anatomy atlas or CT teaching tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#24151f;--panel:#33202d;--line:#573a4d;--ink:#f8ece8;--soft:#d3b9c4;--hot:#ff9a7a;--on:#2a1119}
+:root[data-atlas=abdomen]{--bg:#0f2629;--panel:#18373b;--line:#2f5a5e;--ink:#eef6f1;--soft:#a9c9c6;--hot:#f4c27a;--on:#1d1a0c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--hot)}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:8px}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+[aria-pressed=true],[aria-selected=true]{background:var(--ink)!important;color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 18px}
+h1{font-size:32px;margin-right:auto}
+.seg{display:flex;gap:2px;background:var(--panel);border-radius:10px;padding:3px}
+.seg button{min-height:40px;white-space:nowrap}
+</style>
+<div id="app">
+<header>
+  <h1 id="title">Emergency CT atlas</h1>
+  <div class="seg" id="atlases" role="group" aria-label="Atlas"></div>
+  <div class="seg" id="scans" role="group" aria-label="Scan"></div>
+</header>
+<style>
+#view{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,20%);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:0 0 10px 18px}
+#stage{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:280px}
+#thumbs{display:grid;grid-auto-rows:minmax(0,1fr);gap:6px}
+.pane{position:relative;background:#000;border-radius:10px;overflow:hidden}
+.pane canvas,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane>button{position:absolute;left:6px;top:6px;min-height:32px;padding:0 10px;font-size:14px;background:#000a;color:#fff}
+.pane>button:hover{background:#333}
+#name{position:absolute;left:12px;bottom:8px;max-width:70%;pointer-events:none;color:#fff;font-size:17px;text-shadow:0 0 5px #000,0 0 2px #000}
+#name small{display:block;font-size:14px;color:#ddd}
+#where{position:absolute;right:12px;top:8px;pointer-events:none;color:#ddd;font-size:14px;text-align:right;text-shadow:0 0 4px #000;font-variant-numeric:tabular-nums}
+#key{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;padding:6px 10px;background:#000c;color:#fff;font-size:14px}#key span{display:flex;align-items:center;gap:6px}#key i{width:12px;height:12px;border-radius:3px}
+#tip{position:absolute;z-index:2;pointer-events:none;background:#000d;color:#fff;padding:6px 10px;border-radius:8px;font-size:15px;line-height:1.3;max-width:240px}#tip i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}#tip b{font-weight:600}#tip span{display:block;color:#ccc;font-size:14px}
+.tog{border:1px solid var(--line)}
+#case{position:absolute;inset:0;z-index:3;background:#000;display:grid;place-items:center;overflow:hidden;touch-action:none}#film{position:relative}#film img,#film svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+#marks *{vector-effect:non-scaling-stroke;stroke:var(--m);stroke-width:2;stroke-linejoin:round;fill:color-mix(in srgb,var(--m) 9%,transparent);transition:opacity .15s}#marks .lit{fill:color-mix(in srgb,var(--m) 38%,transparent)}#marks .dim{opacity:.12}#marks title{stroke:none}
+.casing #thumbs{display:none}.casing #stage{grid-column:1/-1}
+#casetools input{accent-color:var(--hot);width:110px;min-height:44px}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#000;color:#fff;padding:20px}
+#load i{display:block;height:6px;width:min(260px,60vw);background:#333;border-radius:3px;overflow:hidden;margin:auto}
+#load b{display:block;height:100%;width:0;background:var(--hot)}
+#more{position:absolute;left:0;top:0;height:3px;background:var(--hot)}
+#tools,#casetools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#tools input[type=range]{flex:1 1 180px;accent-color:var(--hot);min-height:44px}
+#tools label,#casetools label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;color:var(--ink);font-size:16px}
+</style>
+<main id="view">
+  <div id="stage"><canvas id="big" tabindex="0" aria-label="CT slice. Use the arrow keys to change slice."></canvas>
+    <p id="name" aria-live="polite"></p><p id="where"></p>
+    <div id="key" hidden></div><div id="tip" hidden></div>
+    <div id="case" hidden><div id="film"><img id="shot" alt="" draggable="false"><svg id="marks" aria-hidden="true"></svg></div></div>
+    <div id="load"><p id="loadmsg">Opening the scan</p><i><b id="bar"></b></i></div><div id="more"></div></div>
+  <div id="thumbs"></div>
+  <div id="tools">
+    <input type="range" id="slice" aria-label="Slice" min="0" max="1" value="0">
+    <label>Window <select id="window"></select></label>
+    <label>Compare with <select id="cmp"></select></label>
+    <label>Show <select id="show"><option value="all">everything</option></select></label>
+    <label>Labels <select id="labels"><option value="key">on</option><option value="all">both sides</option><option value="off">off</option></select></label>
+    <label>Drag to <select id="tool"><option value="scroll">change slice</option><option value="window">adjust window</option><option value="pan">move image</option><option value="measure">measure</option></select></label>
+    <label>Color <select id="colour"><option value="pick">selected only</option><option value="all">every structure</option><option value="none">off</option><option value="territory" hidden>arterial territories</option><option value="aspects" hidden>ASPECTS regions</option></select></label>
+    <button id="hover" class="tog" aria-pressed="true">Color on hover</button>
+    <button id="reset">Reset view</button>
+  </div>
+  <div id="casetools" hidden>
+    <button id="leave">Back to scan</button><button id="prev">Previous</button><button id="next">Next</button><button id="mk" class="tog">Hide highlights</button>
+    <label>Brightness <input type="range" id="bri" min="40" max="220" value="100"></label><label>Contrast <input type="range" id="con" min="50" max="260" value="100"></label>
+  </div>
+</main>
+<style>
+aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:0 18px 10px 14px;gap:10px}
+#card{background:var(--panel);border-radius:10px;padding:16px;max-height:56vh;overflow:auto}
+#card h2{font-size:27px;margin-bottom:8px}
+#card h3{font-size:19px;margin:12px 0 2px;color:var(--hot)}
+#card .of{color:var(--soft);font-size:15px;margin-bottom:4px}
+#card .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#card .row button{border:1px solid var(--line)}
+#card .go{background:var(--hot);color:var(--on);font-weight:600;border-color:transparent!important}
+#card .go:hover{background:var(--ink)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr)}#tabs button{padding:0 6px;font-size:15px}
+#list{overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--line) transparent}
+#find{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;margin-bottom:6px}
+#find::placeholder{color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:space-between;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--soft)}details[open]>summary::after{content:"–"}
+.it{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:4px 8px}
+.it i{flex:none;width:12px;height:12px;border-radius:50%}
+.grade select{width:100%}.gf{display:flex;gap:8px;align-items:end;margin:8px 0}.gf label{flex:1;display:grid;gap:4px}.gf input{width:100%;font:inherit;padding:9px 10px;border-radius:8px;border:1px solid #ffffff30;background:#0004;color:inherit}.verdict{margin:12px 0;padding:12px 14px;border-radius:10px;background:#0004;border:2px solid #ffffff30;display:grid;gap:4px}.verdict b{font-size:18px}.verdict[data-n="0"]{border-color:#5fd08a}.verdict[data-n="1"]{border-color:#ffe15a}.verdict[data-n="2"]{border-color:#ffa04d}.verdict[data-n="3"]{border-color:#ff6b6b}.small{font-size:14px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.chips button{border:1px solid var(--line);min-height:36px;padding:0 11px;border-radius:18px;font-size:14px}
+.case{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:5px 8px;line-height:1.25}.case img{flex:none;width:60px;height:48px;object-fit:cover;border-radius:6px;background:#000}
+#card .mk{display:flex;gap:10px;padding:5px 0}.mk i{flex:none;width:13px;height:13px;border-radius:4px;margin-top:5px}#card ol{margin:0;padding-left:20px}#card li{margin:3px 0}#card .credit{margin-top:14px;font-size:13px;color:var(--soft)}
+.casing #card{max-height:64vh}
+.learn,.tissues,.win{padding:10px 8px 14px;border-bottom:1px solid var(--line);font-size:15px}.learn h3,.tissues h3,.win h3{font-size:20px;color:var(--hot);margin-bottom:4px}.big{font-size:23px;padding:18px 8px 4px}
+.slide{margin-top:10px}.slide input{width:100%;accent-color:var(--hot);min-height:32px;display:block}.slide small,.win .of,.why{color:var(--soft);font-size:14px}.slide output{font-variant-numeric:tabular-nums}#ends{margin-top:8px;font-weight:600}
+.tissues p{display:grid;grid-template-columns:44px minmax(0,1fr) auto 72px;align-items:center;gap:10px}.tissues .why{display:block;margin-top:8px}.sw{height:24px;border:1px solid var(--line)}.tissues b{font-weight:500}.tissues i{font-style:normal;color:var(--soft);font-size:14px}.tissues small{white-space:nowrap;text-align:right;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.win[data-on=true]{box-shadow:inset 3px 0 var(--hot);padding-left:14px}.win p+p{margin-top:4px}.win .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.win .row button{border:1px solid var(--line)}.win .go{background:var(--hot);color:var(--on);font-weight:600;border-color:transparent!important}.win .go:hover{background:var(--ink)}
+.grp h3{font-size:18px;color:var(--hot);padding:10px 8px 2px}.grp .it{min-height:38px}
+.read{display:block;width:100%;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:0}
+.read[aria-pressed=true] span{color:inherit}.read b{display:block;font-weight:600}.read span{color:var(--soft);font-size:15px}
+#about{padding:12px 0 20px;font-size:15px;color:var(--soft)}#about p+p{margin-top:10px}
+@media(max-width:1000px){html,body{height:auto}#app{display:block;height:auto}header{padding:10px 16px}h1{font-size:28px;flex-basis:100%}
+#view{padding:0 16px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}#stage{height:min(58vh,104vw)}#thumbs{grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(110px,26vw,220px)}
+aside{display:block;padding:12px 16px}aside>*+*{margin-top:12px}#card,#list,.casing #card{max-height:none}}
+@media(max-width:480px){#scans{flex-wrap:wrap;width:100%}#scans button{flex:1 1 40%}#name{font-size:14px}#name small{font-size:13px}#tools input[type=range]{flex-basis:100%}#tools label{flex:1 1 44%;display:block}#tools select{width:100%}.seg button{padding:0 10px}}
+</style>
+<aside>
+  <section id="card" aria-live="polite"></section>
+  <div class="seg" id="tabs" role="group" aria-label="Browse"><button data-tab="slice" aria-pressed="true">This slice</button><button data-tab="cases" aria-pressed="false">Cases</button><button data-tab="windows" aria-pressed="false">Windows</button><button data-tab="reads" aria-pressed="false">Reads</button><button data-tab="grade" aria-pressed="false" hidden>Grade it</button><button data-tab="parts" aria-pressed="false">Find</button><button data-tab="about" aria-pressed="false">Credits</button></div>
+  <div id="list"></div>
+</aside>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

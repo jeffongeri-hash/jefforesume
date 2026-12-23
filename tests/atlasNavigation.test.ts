@@ -19,8 +19,18 @@ describe('clinical atlas navigation', () => {
   it('does not expose CT destinations before both required imports exist', () => {
     const assetsPresent = existsSync('public/ct-atlas/index.html') && existsSync('src/components/CtAtlas.tsx');
     if (assetsPresent) {
-      expect(app).toContain('path="/ct-atlas"');
-      expect(app).toContain('path="/abdominal-ct-atlas"');
+      expect(app).toContain('<Route path="/ct-atlas" element={<CtAtlasPage atlas="ct" />} />');
+      expect(app).toContain('<Route path="/abdominal-ct-atlas" element={<CtAtlasPage atlas="abdomen" />} />');
+      // Only the extensionless React routes are registered; the supplied standalone document keeps /ct-atlas/index.html.
+      expect(app).not.toContain('path="/ct-atlas/"');
+      for (const path of ['/ct-atlas', '/abdominal-ct-atlas']) {
+        expect(EMERGENCY_RESOURCES.some(resource => resource.path === path)).toBe(true);
+        expect(header).toContain(`href: '${path}'`);
+      }
+      // The supplied component is used as delivered and its credits stay in the bundle.
+      expect(readFileSync('src/components/CtAtlas.tsx', 'utf8')).toContain('/ct-atlas/index.html?atlas=${atlas}');
+      expect(existsSync('public/ct-atlas/vendor/three-LICENSE.txt')).toBe(true);
+      expect(readFileSync('src/pages/CtAtlasPage.tsx', 'utf8')).toContain('noindex');
       return;
     }
     expect(app).not.toContain('path="/ct-atlas"');

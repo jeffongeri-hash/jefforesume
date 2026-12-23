@@ -23,3 +23,5 @@
 - Genetic and congenital atlases use direct query-parameter condition links from typed registries, shared phase controls and original code-native organ/molecular SVG scenes; screening is distinguished from diagnosis, inheritance risks are conditional, and congenital-heart flow/ductal-dependence state is pure data so lesions never share a blanket PGE1 rule.
 
 - Clinical mechanism graphs share the dermatology renderer through `MechanismPathway`; atlas-specific pure modules adapt maintained records, with association edges distinct from causation and non-inhibitory targets explicitly labeled, so anatomy/playback and original clinical panels remain independent.
+
+- The CT atlases are the supplied static bundle in `public/ct-atlas/` (own vendored three.js, credits and licenses), shown unmodified through `src/components/CtAtlas.tsx` in an iframe at `/ct-atlas` and `/abdominal-ct-atlas`; never edit, re-host or partially copy the bundle, and never register a `/ct-atlas/` route, so attribution stays intact and the SPA route cannot collide with the standalone document.

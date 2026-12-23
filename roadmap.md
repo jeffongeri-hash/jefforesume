@@ -2,7 +2,9 @@
 - [x] Feature the existing `/ultrasound-lab` in clinical resources and the desktop/mobile site directory.
 - [x] Confirm the exact CT ZIP, `public/ct-atlas/` and `src/components/CtAtlas.tsx` are absent; keep CT routes and links disabled.
 - [x] Document the unchanged-file import, route/static-file conflict check, radiologist review and CC BY-NC gates in `docs/ct-atlas-integration.md`.
-- [ ] Import and enable `/ct-atlas` and `/abdominal-ct-atlas` only after the original ZIP is uploaded and verified.
+- [x] Import the uploaded ZIP unchanged and enable `/ct-atlas` and `/abdominal-ct-atlas` (noindex, not in sitemap).
+- [ ] Owner: clinical/radiologist review before publishing; remove the eight CC BY-NC case images if the site sells, runs ads or promotes a paid product.
+- [ ] After the next publish, confirm the live host serves the React page (not the standalone document) at `/ct-atlas`.
 
 # Current request: Freedom Countdown April target
 - [x] End the countdown on April 30, 2027 with 140 work days; retain saved records and exclude later keys from the count.
