@@ -1,3 +1,9 @@
+# Current request: ultrasound navigation and CT atlas readiness
+- [x] Feature the existing `/ultrasound-lab` in clinical resources and the desktop/mobile site directory.
+- [x] Confirm the exact CT ZIP, `public/ct-atlas/` and `src/components/CtAtlas.tsx` are absent; keep CT routes and links disabled.
+- [x] Document the unchanged-file import, route/static-file conflict check, radiologist review and CC BY-NC gates in `docs/ct-atlas-integration.md`.
+- [ ] Import and enable `/ct-atlas` and `/abdominal-ct-atlas` only after the original ZIP is uploaded and verified.
+
 # Current request: Freedom Countdown April target
 - [x] End the countdown on April 30, 2027 with 140 work days; retain saved records and exclude later keys from the count.
 - [x] Verify the date rules and desktop/phone calendar without publishing.

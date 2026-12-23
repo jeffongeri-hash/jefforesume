@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse } from 'lucide-react';
+import { Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ThemeToggle from './ThemeToggle';
 import { cn } from '@/lib/utils';
@@ -60,6 +60,7 @@ const Header = () => {
       label: 'Emergency Medicine',
       items: [
         { name: 'Emergency Pathophysiology Atlas', href: '/pathophysiology-atlas', icon: HeartPulse, desc: 'Acute illness, injury, shock and toxicology' },
+        { name: '3D Ultrasound Lab', href: '/ultrasound-lab', icon: ScanLine, desc: 'Interactive anatomy, probe planes and simulated scans' },
       ],
     },
     {

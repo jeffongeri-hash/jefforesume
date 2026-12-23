@@ -26,6 +26,13 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
     eyebrow: 'Emergency learning resource',
     description: 'CTA orientation for cerebral, cervical and pulmonary vessels, with schematic occlusion examples and interpretation limits.',
   },
+  {
+    title: '3D Ultrasound Lab',
+    path: '/ultrasound-lab',
+    eyebrow: 'Interactive ultrasound atlas',
+    description: 'Rotate linked anatomy and probe planes while exploring simulated FAST/eFAST, vascular-access and cardiac ultrasound views.',
+    featured: true,
+  },
 ];
 
 export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [
