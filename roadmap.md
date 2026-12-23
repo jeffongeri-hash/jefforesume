@@ -1,8 +1,9 @@
 # Current request: publish CT atlases and add their drop-down index
 - [x] Group Head & Trunk and Abdominal CT Atlas under a dedicated CT Atlases heading in the desktop/mobile Browse menu.
-- [ ] Verify the menu index and both routes on desktop and narrow phone.
+- [x] Verify the menu index and both routes on desktop and narrow phone.
 - [x] Owner confirmed clinical/radiologist review on December 23, 2026; enable normal indexing and sitemap entries.
-- [ ] Publish both CT atlases and the drop-down index after verification.
+- [x] Request publication of both CT atlases and the drop-down index after verification.
+- [ ] Confirm the deployed host serves the React pages at both extensionless routes.
 
 # Previous request: ultrasound navigation and CT atlas readiness
 - [x] Feature the existing `/ultrasound-lab` in clinical resources and the desktop/mobile site directory.
