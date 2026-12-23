@@ -61,6 +61,11 @@ const Header = () => {
       items: [
         { name: 'Emergency Pathophysiology Atlas', href: '/pathophysiology-atlas', icon: HeartPulse, desc: 'Acute illness, injury, shock and toxicology' },
         { name: '3D Ultrasound Lab', href: '/ultrasound-lab', icon: ScanLine, desc: 'Interactive anatomy, probe planes and simulated scans' },
+      ],
+    },
+    {
+      label: 'CT Atlases',
+      items: [
         { name: 'Head & Trunk CT Atlas', href: '/ct-atlas', icon: ScanLine, desc: 'Head, chest and trunk CT anatomy in three planes' },
         { name: 'Abdominal CT Atlas', href: '/abdominal-ct-atlas', icon: ScanLine, desc: 'Abdomen and pelvis CT anatomy and guided reads' },
       ],

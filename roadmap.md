@@ -1,4 +1,10 @@
-# Current request: ultrasound navigation and CT atlas readiness
+# Current request: publish CT atlases and add their drop-down index
+- [x] Group Head & Trunk and Abdominal CT Atlas under a dedicated CT Atlases heading in the desktop/mobile Browse menu.
+- [ ] Verify the menu index and both routes on desktop and narrow phone.
+- [x] Owner confirmed clinical/radiologist review on December 23, 2026; enable normal indexing and sitemap entries.
+- [ ] Publish both CT atlases and the drop-down index after verification.
+
+# Previous request: ultrasound navigation and CT atlas readiness
 - [x] Feature the existing `/ultrasound-lab` in clinical resources and the desktop/mobile site directory.
 - [x] Confirm the exact CT ZIP, `public/ct-atlas/` and `src/components/CtAtlas.tsx` are absent; keep CT routes and links disabled.
 - [x] Document the unchanged-file import, route/static-file conflict check, radiologist review and CC BY-NC gates in `docs/ct-atlas-integration.md`.

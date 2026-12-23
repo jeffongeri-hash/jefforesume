@@ -22,8 +22,6 @@ export default function CtAtlasPage({ atlas }: { atlas: keyof typeof PAGES }) {
       <Helmet>
         <title>{`${page.title} | Jefney Ongeri, PA-C`}</title>
         <meta name="description" content={page.description} />
-        {/* Kept out of search results until the supplied content has had clinical/radiologist review. */}
-        <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
       <main className="min-h-0 flex-1">

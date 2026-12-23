@@ -1,6 +1,6 @@
 # CT atlas import readiness
 
-Status: imported. The uploaded `ct-atlas-for-lovable.zip` (289 entries: 283 atlas files, `CtAtlas.tsx`, the README and four folders) was copied byte-for-byte to `public/ct-atlas/` and `src/components/CtAtlas.tsx`. `/ct-atlas` and `/abdominal-ct-atlas` are registered, linked from the clinical navigation, marked `noindex` and left out of the sitemap until the review gates below are met. The steps below are kept as the record of how the import was done.
+Status: imported and approved for publication by the owner after clinical/radiologist review was confirmed on December 23, 2026. The uploaded `ct-atlas-for-lovable.zip` (289 entries: 283 atlas files, `CtAtlas.tsx`, the README and four folders) was copied byte-for-byte to `public/ct-atlas/` and `src/components/CtAtlas.tsx`. `/ct-atlas` and `/abdominal-ct-atlas` are registered, grouped under CT Atlases in the Browse menu, indexable and included in the sitemap. The steps below are kept as the record of how the import was done.
 
 ## Required source package
 

@@ -23,14 +23,18 @@ describe('clinical atlas navigation', () => {
       expect(app).toContain('<Route path="/abdominal-ct-atlas" element={<CtAtlasPage atlas="abdomen" />} />');
       // Only the extensionless React routes are registered; the supplied standalone document keeps /ct-atlas/index.html.
       expect(app).not.toContain('path="/ct-atlas/"');
+      const ctMenuIndex = header.match(/label: 'CT Atlases',\s*items: \[([\s\S]*?)\]/);
+      expect(ctMenuIndex).not.toBeNull();
       for (const path of ['/ct-atlas', '/abdominal-ct-atlas']) {
         expect(EMERGENCY_RESOURCES.some(resource => resource.path === path)).toBe(true);
-        expect(header).toContain(`href: '${path}'`);
+        expect(ctMenuIndex?.[1]).toContain(`href: '${path}'`);
       }
       // The supplied component is used as delivered and its credits stay in the bundle.
       expect(readFileSync('src/components/CtAtlas.tsx', 'utf8')).toContain('/ct-atlas/index.html?atlas=${atlas}');
       expect(existsSync('public/ct-atlas/vendor/three-LICENSE.txt')).toBe(true);
-      expect(readFileSync('src/pages/CtAtlasPage.tsx', 'utf8')).toContain('noindex');
+      expect(readFileSync('src/pages/CtAtlasPage.tsx', 'utf8')).not.toContain('noindex');
+      const sitemapSource = readFileSync('scripts/generate-sitemap.ts', 'utf8');
+      expect(sitemapSource).toContain('"/ct-atlas", "/abdominal-ct-atlas"');
       return;
     }
     expect(app).not.toContain('path="/ct-atlas"');
