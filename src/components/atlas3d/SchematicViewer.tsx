@@ -130,18 +130,20 @@ export default function SchematicViewer<P>({ label, sceneKey, build, params, pla
       content.update?.(clock, latest.current.params);
       renderer.render(scene, camera);
       const w = el.clientWidth, h = el.clientHeight;
-      const placed: { x: number; y: number }[] = [];
-      for (const node of Array.from(layer.current?.children ?? []) as HTMLElement[]) {
+      // place warnings and key labels first, then drop any label that would cover one already placed
+      const placed: { left: number; right: number; y: number }[] = [];
+      const rank = (n: HTMLElement) => (n.className.includes('bg-rose') ? 0 : n.className.includes('bg-amber') ? 1 : 2);
+      for (const node of (Array.from(layer.current?.children ?? []) as HTMLElement[]).sort((m, n) => rank(m) - rank(n))) {
         projected.set(Number(node.dataset.x), Number(node.dataset.y), Number(node.dataset.z)).project(camera);
         const x = (projected.x + 1) / 2 * w, y = (1 - projected.y) / 2 * h;
-        const visible = projected.z < 1 && x > 2 && x < w - 2 && y > 2 && y < h - 2 && !placed.some((q) => Math.abs(q.x - x) < 70 && Math.abs(q.y - y) < 17);
-        node.style.display = visible ? '' : 'none';
-        if (visible) {
-          placed.push({ x, y });
-          // keep the whole label inside the viewport on narrow screens
-          const width = node.offsetWidth, left = Math.max(4, Math.min(x > w * 0.55 ? x - width - 6 : x + 6, w - width - 4));
-          node.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px) translate(0, -50%)`;
-        }
+        const inside = projected.z < 1 && x > 2 && x < w - 2 && y > 2 && y < h - 2;
+        node.style.display = inside ? '' : 'none';
+        if (!inside) continue;
+        // keep the whole label inside the viewport on narrow screens
+        const width = node.offsetWidth, left = Math.max(4, Math.min(x > w * 0.55 ? x - width - 6 : x + 6, w - width - 4));
+        if (placed.some((q) => left < q.right && left + width > q.left && Math.abs(q.y - y) < 18)) { node.style.display = 'none'; continue; }
+        placed.push({ left, right: left + width, y });
+        node.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px) translate(0, -50%)`;
       }
     };
     raf = requestAnimationFrame(loop);

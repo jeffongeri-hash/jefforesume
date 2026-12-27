@@ -42,7 +42,14 @@ export type AtlasViewerProps = {
   clock?: number;
   /** A single tracked bolus (guided tours). */
   cursor?: { position: Vec3; color: string } | null;
-  body?: { key: string; opacity: number; color: (code: Uint8Array, offset: number, position: Float32Array, vertex: number) => [number, number, number] } | null;
+  body?: {
+    key: string; opacity: number;
+    color: (code: Uint8Array, offset: number, position: Float32Array, vertex: number) => [number, number, number];
+    /** When given, a contour is drawn wherever this value changes across the skin (deficit boundaries). */
+    region?: (code: Uint8Array, offset: number, position: Float32Array, vertex: number) => number;
+  } | null;
+  /** Per-vertex colouring of selected reference meshes (territory and perfusion maps). */
+  paint?: { key: string; test: (name: string) => boolean; color: (name: string, x: number, y: number, z: number) => [number, number, number] | null } | null;
   focus: Focus;
   /** When set, the camera is driven by the caller (guided tours). */
   camera?: { position: Vec3; target: Vec3 } | null;
@@ -52,7 +59,29 @@ export type AtlasViewerProps = {
   heightClass?: string;
 };
 
-type MeshItem = { mesh: THREE.Mesh; name: string; system: AtlasSystem; material: THREE.MeshStandardMaterial };
+type MeshItem = { mesh: THREE.Mesh; name: string; system: AtlasSystem; material: THREE.MeshStandardMaterial; shared: THREE.BufferGeometry; own?: THREE.BufferGeometry };
+
+/** Paints a viewer-private copy of a mesh; the cached reference geometry is never modified. */
+function paintItem(item: MeshItem, paint: NonNullable<AtlasViewerProps['paint']> | null | undefined, fallback: string) {
+  const wanted = !!paint && paint.test(item.name);
+  if (item.material.vertexColors !== wanted) { item.material.vertexColors = wanted; item.material.needsUpdate = true; }
+  if (!wanted) { item.mesh.geometry = item.shared; return; }
+  if (!item.own) {
+    item.own = item.shared.clone();
+    item.own.setAttribute('color', new THREE.BufferAttribute(new Float32Array(item.own.attributes.position.count * 3), 3));
+  }
+  const position = item.own.attributes.position as THREE.BufferAttribute, colors = item.own.attributes.color as THREE.BufferAttribute;
+  const base = new THREE.Color(fallback), point = new THREE.Vector3();
+  for (let i = 0; i < position.count; i++) {
+    point.fromBufferAttribute(position, i).applyMatrix4(item.mesh.matrix);
+    const rgb = paint!.color(item.name, point.x, point.y, point.z);
+    if (rgb) colors.setXYZ(i, rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+    else colors.setXYZ(i, base.r, base.g, base.b);
+  }
+  colors.needsUpdate = true;
+  item.material.color.set('#ffffff');
+  item.mesh.geometry = item.own;
+}
 
 const VIEW_DIRECTION: Record<ViewName, Vec3> = {
   front: [0, 0, 1], back: [0, 0, -1], left: [1, 0, 0], right: [-1, 0, 0], top: [0, 1, 0.001], bottom: [0, -1, 0.001], oblique: [0.55, 0.18, 0.82],
@@ -161,7 +190,7 @@ export default function AtlasViewer(props: AtlasViewerProps) {
     const state = {
       renderer, scene, camera, controls, meshGroup, extraGroup, flowGroup, bodyGroup,
       items: [] as MeshItem[], extraPickables: [] as THREE.Object3D[], flows: [] as { flow: Flow; mesh: THREE.InstancedMesh; lengths: number[]; count: number }[],
-      dirty: true, clock: 0, loaded: new Set<AtlasSystem>(), body: null as BodySurface | null, bodyMesh: null as THREE.Mesh | null, cancelled: false,
+      dirty: true, clock: 0, loaded: new Set<AtlasSystem>(), body: null as BodySurface | null, bodyMesh: null as THREE.Mesh | null, contour: null as THREE.LineSegments | null, cancelled: false,
     };
     engine.current = state;
 
@@ -309,7 +338,7 @@ export default function AtlasViewer(props: AtlasViewerProps) {
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('keydown', onKey);
       canvas.removeEventListener('webglcontextlost', onLost);
-      state.items.forEach((i) => i.material.dispose()); // shared geometry stays cached
+      state.items.forEach((i) => { i.material.dispose(); i.own?.dispose(); }); // shared geometry stays cached
       for (const group of [extraGroup, flowGroup, bodyGroup]) group.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
@@ -341,7 +370,7 @@ export default function AtlasViewer(props: AtlasViewerProps) {
             mesh.matrix.copy(source.matrix);
             mesh.matrixWorldNeedsUpdate = true;
             mesh.userData.meshName = source.name;
-            state.items.push({ mesh, name: source.name, system, material });
+            state.items.push({ mesh, name: source.name, system, material, shared: source.geometry });
             state.meshGroup.add(mesh);
           }
           state.applyStyles();
@@ -373,12 +402,13 @@ export default function AtlasViewer(props: AtlasViewerProps) {
         item.material.transparent = transparent;
         item.material.opacity = opacity;
         item.material.depthWrite = !transparent;
+        paintItem(item, latest.current.paint, next.color);
         item.mesh.renderOrder = transparent ? 2 : 0;
       }
       state.dirty = true;
     };
     state.applyStyles();
-  }, [props.styleKey, systemsKey, attempt]);
+  }, [props.styleKey, props.paint?.key, systemsKey, attempt]);
 
   // ── schematic tubes, organ outlines and markers ──
   useEffect(() => {
@@ -455,6 +485,7 @@ export default function AtlasViewer(props: AtlasViewerProps) {
     if (!state) return;
     if (!bodyKey) {
       if (state.bodyMesh) state.bodyMesh.visible = false;
+      if (state.contour) state.contour.visible = false;
       state.dirty = true;
       return;
     }
@@ -481,6 +512,26 @@ export default function AtlasViewer(props: AtlasViewerProps) {
       }
       colors.needsUpdate = true;
       (state.bodyMesh.material as THREE.MeshStandardMaterial).opacity = spec.opacity;
+      if (state.contour) { state.contour.geometry.dispose(); (state.contour.material as THREE.Material).dispose(); state.bodyGroup.remove(state.contour); state.contour = null; }
+      if (spec.region) {
+        const region = new Int16Array(colors.count);
+        for (let i = 0; i < colors.count; i++) region[i] = spec.region(surface.codes, i * 4, surface.positions, i);
+        const points: number[] = [], p = surface.positions;
+        for (let t = 0; t < surface.index.length; t += 3) {
+          const tri = [surface.index[t], surface.index[t + 1], surface.index[t + 2]];
+          const mids: number[][] = [];
+          for (let e = 0; e < 3; e++) {
+            const a = tri[e], b = tri[(e + 1) % 3];
+            if (region[a] !== region[b]) mids.push([0, 1, 2].map((k) => (p[a * 3 + k] + p[b * 3 + k]) / 2));
+          }
+          if (mids.length >= 2) points.push(...mids[0], ...mids[1]);
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(points), 3));
+        state.contour = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 }));
+        state.contour.renderOrder = 7;
+        state.bodyGroup.add(state.contour);
+      }
       state.bodyMesh.visible = true;
       state.dirty = true;
     }).catch(() => { if (!stale) setLoadError(true); });

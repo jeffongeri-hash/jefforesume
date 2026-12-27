@@ -1,10 +1,18 @@
-# Current request: nerve and circulation atlases
+# Current request: neuropathy lab and stroke atlas
+- [x] Neuropathy lab at `/nerve-atlas?view=neuropathy` with the learner-supplied lecture picture.
+- [x] Stroke atlas at `/stroke-atlas`: territories, perfusion, imaging, reperfusion, haemorrhage/TIA/prevention, cases.
+- [x] Menu, atlas cards, article list, cross-links, sitemap, tests, desktop and phone checks.
+- [ ] Owner: clinical review of teaching text, guideline summaries and schematic overlays before relying on them.
+- [ ] Owner: confirm permission to publish the lecture picture (it shows a lecturer).
+- Not done: real licensed scan examples; sensory-potential and EMG waveform traces.
+- Not requested: publishing.
+
+# Previous request: nerve and circulation atlases
 - [x] `/nerve-atlas`: 3D body, plexuses, cranial nerves, cord, receptors, pathways, lidocaine and lesion views; 2D fallback.
 - [x] `/vascular-atlas`: 3D body, guided tours, wall physiology and pathology views; 2D fallback.
 - [x] Menu, atlas cards, article list, cross-links and sitemap; anatomy and teaching-rule tests; phone checks.
-- [ ] Record the arterial and venous leg tours as muted MP4s and offer them on the tour view.
-- [ ] Owner: clinical review of the new teaching text and schematic paths before relying on it.
-- Not requested yet: publishing these two pages.
+- [x] Arterial and venous leg tours recorded as muted MP4s on the tour view.
+- [ ] Owner: clinical review of the teaching text and schematic paths.
 
 # Current request: publish CT atlases and add their drop-down index
 - [x] Group Head & Trunk and Abdominal CT Atlas under a dedicated CT Atlases heading in the desktop/mobile Browse menu.

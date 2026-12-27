@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse, ScanLine, Activity } from 'lucide-react';
+import { Brain, Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse, ScanLine, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ThemeToggle from './ThemeToggle';
 import { cn } from '@/lib/utils';
@@ -71,10 +71,12 @@ const Header = () => {
       ],
     },
     {
-      label: 'Nerves & Vessels',
+      label: 'Nerves, Vessels & Stroke',
       items: [
         { name: 'Neural Anatomy Atlas', href: '/nerve-atlas', icon: Activity, desc: 'Rotatable nerves, plexuses, receptors and blocks' },
         { name: 'Circulation Atlas', href: '/vascular-atlas', icon: HeartPulse, desc: 'Arteries, veins, flow tours and pathology' },
+        { name: 'Neuropathy Lab', href: '/nerve-atlas?view=neuropathy', icon: Activity, desc: 'Localise by pattern and time course; NCS/EMG' },
+        { name: 'Stroke Atlas', href: '/stroke-atlas', icon: Brain, desc: 'Territories, perfusion, imaging and reperfusion' },
       ],
     },
     {

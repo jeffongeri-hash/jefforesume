@@ -15,6 +15,12 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
     featured: true,
   },
   {
+    title: 'Stroke Neuroanatomy, Imaging & Reperfusion Atlas',
+    path: '/stroke-atlas',
+    eyebrow: 'Rotatable 3D stroke lab',
+    description: 'Arterial territories and syndromes, perfusion and collaterals, synthetic CT/CTA/CTP/MRI teaching images and 2026 guideline summaries. Education only.',
+  },
+  {
     title: 'Shock & Circulation',
     path: '/pathophysiology-atlas/hemorrhagic-shock',
     eyebrow: 'Emergency-specific lesson',
@@ -53,6 +59,12 @@ export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [
     path: '/nerve-atlas',
     eyebrow: 'Rotatable 3D nervous system',
     description: 'Plexuses, cranial nerves, spinal cord, sensory receptors and pathways, lidocaine block physiology and lesion localisation.',
+  },
+  {
+    title: 'Peripheral Neuropathy Localisation Lab',
+    path: '/nerve-atlas?view=neuropathy',
+    eyebrow: 'Pattern × time course',
+    description: 'Localise nerve, root, plexus, cord and brain patterns on the 3D body, look inside the nerve and compare teaching NCS/EMG traces.',
   },
   {
     title: 'Arterial & Venous Circulation Atlas',

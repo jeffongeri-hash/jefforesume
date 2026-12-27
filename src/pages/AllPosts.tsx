@@ -1359,6 +1359,17 @@ export const blogPosts: Post[] = [
     tags: ["Neurology", "Anatomy", "3D", "Clinical Education"]
   },
   {
+    title: "Stroke Neuroanatomy, Imaging & Reperfusion Atlas",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 27, 2026",
+    excerpt: "Occlude an artery in 3D, see territory and findings, then follow perfusion, imaging, reperfusion, haemorrhage and TIA.",
+    image: businessPost,
+    slug: "stroke-atlas",
+    href: "/stroke-atlas",
+    tags: ["Neurology", "Stroke", "3D", "Emergency Medicine"]
+  },
+  {
     title: "Arterial & Venous Circulation Atlas — Rotatable 3D",
     category: "HEALTHCARE",
     subcategory: "Clinical Education",
@@ -1531,6 +1542,7 @@ const AllPosts = () => {
     "neurologic-emergencies-atlas": "Neurology",
     "neuralgia-migraine-spine-atlas": "Neurology",
     "nerve-atlas": "Neurology",
+    "stroke-atlas": "Neurology",
     // Toxicology
     "toxidrome-atlas": "Toxicology",
     // Procedures

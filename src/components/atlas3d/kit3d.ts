@@ -36,3 +36,11 @@ export function bead(parent: THREE.Object3D, points: Vec3[], radius: number, col
 }
 
 export const frac = (x: number) => ((x % 1) + 1) % 1;
+
+/** Rounded cylinder along +y; the pinned three.js release has no CapsuleGeometry. */
+export function capsule(radius: number, length: number, segments = 8, radial = 20) {
+  const profile: THREE.Vector2[] = [];
+  for (let i = 0; i <= segments; i++) { const a = -Math.PI / 2 + (i / segments) * (Math.PI / 2); profile.push(new THREE.Vector2(Math.max(0, Math.cos(a)) * radius, -length / 2 + Math.sin(a) * radius)); }
+  for (let i = 0; i <= segments; i++) { const a = (i / segments) * (Math.PI / 2); profile.push(new THREE.Vector2(Math.max(0, Math.cos(a)) * radius, length / 2 + Math.sin(a) * radius)); }
+  return new THREE.LatheGeometry(profile, radial);
+}

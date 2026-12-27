@@ -102,6 +102,7 @@ const MskMovementMechanics = lazy(() => import("./pages/MskMovementMechanics"));
 const UltrasoundLab = lazy(() => import("./pages/UltrasoundLab"));
 const NerveAtlas = lazy(() => import("./pages/NerveAtlas"));
 const VascularAtlas = lazy(() => import("./pages/VascularAtlas"));
+const StrokeAtlas = lazy(() => import("./pages/StrokeAtlas"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -265,6 +266,7 @@ const App = () => (
                 <Route path="/ultrasound-lab" element={<UltrasoundLab />} />
                 <Route path="/nerve-atlas" element={<NerveAtlas />} />
                 <Route path="/vascular-atlas" element={<VascularAtlas />} />
+                <Route path="/stroke-atlas" element={<StrokeAtlas />} />
                 <Route path="/ct-atlas" element={<CtAtlasPage atlas="ct" />} />
                 <Route path="/abdominal-ct-atlas" element={<CtAtlasPage atlas="abdomen" />} />
                 <Route path="/blog/:slug" element={<BlogDetail />} />
