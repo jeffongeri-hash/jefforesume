@@ -1348,6 +1348,28 @@ export const blogPosts: Post[] = [
     tags: ["POCUS", "Ultrasound", "3D", "Clinical Education"]
   },
   {
+    title: "Neural Anatomy & Pathophysiology Atlas — Rotatable 3D",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 27, 2026",
+    excerpt: "Rotate the nervous system: cervical, brachial and lumbosacral plexuses, cranial nerves, spinal cord, sensory receptors and pathways, lidocaine block physiology and lesion localisation.",
+    image: businessPost,
+    slug: "nerve-atlas",
+    href: "/nerve-atlas",
+    tags: ["Neurology", "Anatomy", "3D", "Clinical Education"]
+  },
+  {
+    title: "Arterial & Venous Circulation Atlas — Rotatable 3D",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 27, 2026",
+    excerpt: "Trace arteries, veins, portal and pulmonary routes, ride guided blood-flow tours, open the vessel wall and compare vascular disease states.",
+    image: businessPost,
+    slug: "vascular-atlas",
+    href: "/vascular-atlas",
+    tags: ["Vascular", "Cardiology", "3D", "Clinical Education"]
+  },
+  {
     title: "Toxidrome Atlas — Recognition, Overdoses & Antidotes",
     category: "HEALTHCARE",
     subcategory: "Clinical Education",
@@ -1508,6 +1530,7 @@ const AllPosts = () => {
     // Neurology
     "neurologic-emergencies-atlas": "Neurology",
     "neuralgia-migraine-spine-atlas": "Neurology",
+    "nerve-atlas": "Neurology",
     // Toxicology
     "toxidrome-atlas": "Toxicology",
     // Procedures
@@ -1574,6 +1597,7 @@ const AllPosts = () => {
     "cardiothoracic-surgery-atlas-vol1": "Cardiology",
     "vascular-atlas-vol1": "Cardiology",
     "vascular-atlas-vol2": "Cardiology",
+    "vascular-atlas": "Cardiology",
     "ekg-atlas-vol3-tachycardia": "Cardiology",
     "adult-trauma-resuscitation-atlas": "Pulmonary & Critical Care",
     // Hematology

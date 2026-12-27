@@ -49,6 +49,18 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
 
 export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [
   {
+    title: 'Neural Anatomy & Pathophysiology Atlas',
+    path: '/nerve-atlas',
+    eyebrow: 'Rotatable 3D nervous system',
+    description: 'Plexuses, cranial nerves, spinal cord, sensory receptors and pathways, lidocaine block physiology and lesion localisation.',
+  },
+  {
+    title: 'Arterial & Venous Circulation Atlas',
+    path: '/vascular-atlas',
+    eyebrow: 'Rotatable 3D circulation',
+    description: 'Arteries, veins, portal and pulmonary routes with guided flow tours, vessel wall physiology and vascular pathology.',
+  },
+  {
     title: 'Common Disease Atlas',
     path: '/common-disease-atlas',
     eyebrow: '43 conditions',

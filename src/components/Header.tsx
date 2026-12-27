@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse, ScanLine } from 'lucide-react';
+import { Search, Facebook, Twitter, Instagram, Menu, X, User, FileText, Award, TrendingUp, Calculator, MapPin, Plane, BookOpen, DollarSign, Stethoscope, ChevronRight, House, Earth, Bone, HeartPulse, ScanLine, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ThemeToggle from './ThemeToggle';
 import { cn } from '@/lib/utils';
@@ -68,6 +68,13 @@ const Header = () => {
       items: [
         { name: 'Head & Trunk CT Atlas', href: '/ct-atlas', icon: ScanLine, desc: 'Head, chest and trunk CT anatomy in three planes' },
         { name: 'Abdominal CT Atlas', href: '/abdominal-ct-atlas', icon: ScanLine, desc: 'Abdomen and pelvis CT anatomy and guided reads' },
+      ],
+    },
+    {
+      label: 'Nerves & Vessels',
+      items: [
+        { name: 'Neural Anatomy Atlas', href: '/nerve-atlas', icon: Activity, desc: 'Rotatable nerves, plexuses, receptors and blocks' },
+        { name: 'Circulation Atlas', href: '/vascular-atlas', icon: HeartPulse, desc: 'Arteries, veins, flow tours and pathology' },
       ],
     },
     {

@@ -100,6 +100,8 @@ const HemorrhagicShockLesson = lazy(() => import("./pages/HemorrhagicShockLesson
 const CtAtlasPage = lazy(() => import("./pages/CtAtlasPage"));
 const MskMovementMechanics = lazy(() => import("./pages/MskMovementMechanics"));
 const UltrasoundLab = lazy(() => import("./pages/UltrasoundLab"));
+const NerveAtlas = lazy(() => import("./pages/NerveAtlas"));
+const VascularAtlas = lazy(() => import("./pages/VascularAtlas"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -261,6 +263,8 @@ const App = () => (
                 <Route path="/msk-anatomy-atlas/upper-extremity/wrist-hand" element={<MskAnatomyAtlas />} />
                 <Route path="/msk-anatomy-atlas/upper-extremity/shoulder" element={<MskAnatomyAtlas />} />
                 <Route path="/ultrasound-lab" element={<UltrasoundLab />} />
+                <Route path="/nerve-atlas" element={<NerveAtlas />} />
+                <Route path="/vascular-atlas" element={<VascularAtlas />} />
                 <Route path="/ct-atlas" element={<CtAtlasPage atlas="ct" />} />
                 <Route path="/abdominal-ct-atlas" element={<CtAtlasPage atlas="abdomen" />} />
                 <Route path="/blog/:slug" element={<BlogDetail />} />

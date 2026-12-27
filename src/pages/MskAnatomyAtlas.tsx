@@ -252,6 +252,9 @@ const MskAnatomyAtlas = () => {
           </Link>
         </section>}
         {!specialist && <Link to={MECHANICS_PATH} className="mt-3 block max-w-xl rounded-md border border-border bg-card p-4 hover:border-primary"><p className="text-xs font-semibold uppercase text-primary">Specialist unit · Mechanics lab</p><h2 className="mt-2 font-journal text-xl">Movement &amp; Injury Mechanics</h2><p className="mt-2 text-sm text-muted-foreground">Controlled 3D movement phases, muscle roles and educational injury mechanisms.</p></Link>}
+        {!specialist && <div className="mt-3 grid max-w-xl gap-3 sm:grid-cols-2" aria-label="Nerve and vessel atlases">
+          {[['/nerve-atlas', 'Neural Anatomy Atlas', 'Rotatable nerves, plexuses, cranial nerves and block physiology.'], ['/vascular-atlas', 'Circulation Atlas', 'Arteries, veins, flow tours, vessel walls and pathology.']].map(([to, title, text]) => <Link key={to} to={to} className="block rounded-md border border-border bg-card p-4 hover:border-primary focus-visible:ring-2 focus-visible:ring-ring"><p className="text-xs font-semibold uppercase text-primary">Related 3D atlas</p><h2 className="mt-2 font-journal text-xl">{title}</h2><p className="mt-2 text-sm text-muted-foreground">{text}</p></Link>)}
+        </div>}
         {specialist && <Button variant="outline" asChild className="mt-5 rounded-md"><Link to="/msk-anatomy-atlas"><ArrowLeft />Full MSK overview</Link></Button>}
 
         <div className="relative mt-6 max-w-xl">

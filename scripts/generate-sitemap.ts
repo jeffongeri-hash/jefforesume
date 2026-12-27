@@ -9,6 +9,7 @@ const staticPaths = [
   "/cta-learning-atlas",
   "/ultrasound-lab",
   "/ct-atlas", "/abdominal-ct-atlas",
+  "/nerve-atlas", "/vascular-atlas",
   "/neurology-atlas/visual-pathways",
   "/pathophysiology-atlas/traumatic-intracranial-hemorrhage", "/pathophysiology-atlas/pelvic-fracture-hemorrhage", "/pathophysiology-atlas/open-fracture",
   "/pathophysiology-atlas/infantile-pyloric-stenosis", "/pathophysiology-atlas/malrotation-midgut-volvulus", "/pathophysiology-atlas/pediatric-dehydration",

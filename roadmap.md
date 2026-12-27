@@ -1,3 +1,11 @@
+# Current request: nerve and circulation atlases
+- [x] `/nerve-atlas`: 3D body, plexuses, cranial nerves, cord, receptors, pathways, lidocaine and lesion views; 2D fallback.
+- [x] `/vascular-atlas`: 3D body, guided tours, wall physiology and pathology views; 2D fallback.
+- [x] Menu, atlas cards, article list, cross-links and sitemap; anatomy and teaching-rule tests; phone checks.
+- [ ] Record the arterial and venous leg tours as muted MP4s and offer them on the tour view.
+- [ ] Owner: clinical review of the new teaching text and schematic paths before relying on it.
+- Not requested yet: publishing these two pages.
+
 # Current request: publish CT atlases and add their drop-down index
 - [x] Group Head & Trunk and Abdominal CT Atlas under a dedicated CT Atlases heading in the desktop/mobile Browse menu.
 - [x] Verify the menu index and both routes on desktop and narrow phone.
