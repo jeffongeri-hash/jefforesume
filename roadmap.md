@@ -19,7 +19,7 @@
 - [x] Verify the menu index and both routes on desktop and narrow phone.
 - [x] Owner confirmed clinical/radiologist review on December 23, 2026; enable normal indexing and sitemap entries.
 - [x] Request publication of both CT atlases and the drop-down index after verification.
-- [ ] Confirm the deployed host serves the React pages at both extensionless routes.
+- [ ] Live `/abdominal-ct-atlas` shows the site page; live `/ct-atlas` serves the standalone bundle without the site header. Owner: decide whether to move it to a different address.
 
 # Previous request: ultrasound navigation and CT atlas readiness
 - [x] Feature the existing `/ultrasound-lab` in clinical resources and the desktop/mobile site directory.
