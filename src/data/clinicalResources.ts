@@ -40,6 +40,12 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
     featured: true,
   },
   {
+    title: 'Vascular Access & Catheter Care Atlas',
+    path: '/vascular-access-atlas',
+    eyebrow: '3D lines, ultrasound and care',
+    description: 'IVs, midlines, PICCs, central lines, Hickman catheters, ports and dialysis lines with a simulated ultrasound lab, tip navigation, care checklists and complications. Professional education.',
+  },
+  {
     title: 'Head & Trunk CT Atlas',
     path: '/ct-atlas',
     eyebrow: 'Interactive CT anatomy',

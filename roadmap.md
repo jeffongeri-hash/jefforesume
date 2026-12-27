@@ -1,4 +1,11 @@
-# Current request: "Why the window?" pharmacology on the stroke atlas
+# Current request: Vascular Access & Catheter Care Atlas
+- [x] `/vascular-access-atlas`: 3D device routes and close-ups, selection and precautions, ASRA PICC/POCUS summary, ultrasound lab, tip navigation, care checklists, complications and quiz.
+- [x] Links from the menu, atlas cards, article list, circulation atlas, SonoLab access windows and POCUS atlas; sitemap.
+- [x] Tests, desktop and phone checks. Not published.
+- [ ] Owner: clinical review of teaching text, device routes and simulated images before relying on them.
+- Not done: real licensed sonograms or recorded videos.
+
+# Previous request: "Why the window?" pharmacology on the stroke atlas
 - [x] `/stroke-atlas?view=pharmacology`: time/tissue 3D timeline, fast vs slow progressor, cell cascade, windows and clocks.
 - [x] Drug cards with routes, label vs guideline, weight bands, indication comparison, support and complications.
 - [x] Older guideline cards corrected against the 2026 tables (late thrombectomy, smaller vessels, early antiplatelets, glucose).

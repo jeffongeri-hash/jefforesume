@@ -1370,6 +1370,17 @@ export const blogPosts: Post[] = [
     tags: ["Neurology", "Stroke", "3D", "Emergency Medicine"]
   },
   {
+    title: "Vascular Access & Catheter Care Atlas",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 27, 2026",
+    excerpt: "IVs, PICCs, central lines, Hickman catheters and ports in 3D, with a simulated ultrasound lab, tip navigation, line care and complications.",
+    image: businessPost,
+    slug: "vascular-access-atlas",
+    href: "/vascular-access-atlas",
+    tags: ["Vascular", "Procedures", "POCUS", "3D", "Emergency Medicine"]
+  },
+  {
     title: "Arterial & Venous Circulation Atlas — Rotatable 3D",
     category: "HEALTHCARE",
     subcategory: "Clinical Education",
@@ -1549,6 +1560,7 @@ const AllPosts = () => {
     "reduction-field-manual": "Procedures",
     "pocus-atlas": "Procedures",
     "ultrasound-lab": "Procedures",
+    "vascular-access-atlas": "Procedures",
     "procedural-companions-atlas": "Procedures",
     "sedation-master-atlas": "Procedures",
     "wound-burn-abscess-atlas": "Procedures",

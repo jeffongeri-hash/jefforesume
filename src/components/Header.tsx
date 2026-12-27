@@ -75,6 +75,7 @@ const Header = () => {
       items: [
         { name: 'Neural Anatomy Atlas', href: '/nerve-atlas', icon: Activity, desc: 'Rotatable nerves, plexuses, receptors and blocks' },
         { name: 'Circulation Atlas', href: '/vascular-atlas', icon: HeartPulse, desc: 'Arteries, veins, flow tours and pathology' },
+        { name: 'Vascular Access Atlas', href: '/vascular-access-atlas', icon: Activity, desc: 'IVs, PICCs, central lines, ports and line care' },
         { name: 'Neuropathy Lab', href: '/nerve-atlas?view=neuropathy', icon: Activity, desc: 'Localise by pattern and time course; NCS/EMG' },
         { name: 'Stroke Atlas', href: '/stroke-atlas', icon: Brain, desc: 'Territories, perfusion, imaging and reperfusion' },
       ],

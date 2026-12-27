@@ -205,6 +205,9 @@ function openView(id,write=true,review=null){
  for(const [k,val] of Object.entries({place:v.site,acquire:v.acquire,read:v.read,pitfall:v.pitfall,safety:safety[v.group]}))$(k).textContent=val
  if(window.parent!==window)window.parent.postMessage({type:'sonolab:view',view:v.id},location.origin)
  document.title=v.title+' · SonoLab'
+ const accessSite={piv:'arm',ij:'neck',ax:'infraclav',fem:'femoral'}[v.id]
+ $('accessAtlas').hidden=!accessSite
+ if(accessSite)$('accessAtlas').href='/vascular-access-atlas?view=ultrasound&site='+accessSite
  document.getElementById('route').hidden=v.group!==2||!scene; if(v.group===2&&scene&&!routeView)routeView=course(); routeView?.(v.id)
  if(v.study){
  $('mode').replaceChildren()
