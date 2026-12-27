@@ -3,11 +3,12 @@ import { Panel } from '@/components/atlas3d/ui';
 import { SOURCES, type Card } from '@/data/strokeAtlas/guidelines';
 import { STRUCTURE_BY_MESH } from '@/data/nerveAtlas/structures';
 import { VESSEL_BY_MESH } from '@/data/vascularAtlas/vessels';
-import { cortexTerritory, sliceTerritory, type Territory } from '@/data/strokeAtlas/territories';
+import { cortexTerritory, sliceTerritory, type Side, type Territory } from '@/data/strokeAtlas/territories';
+import type { TissueState } from '@/data/strokeAtlas/perfusion';
 import { TISSUE } from '@/data/strokeAtlas/slices';
 import branches from '@/data/strokeAtlas/branches.json';
 import routes from '@/data/atlas3d/routes.json';
-import type { Vec3 } from '@/lib/atlas3d/geometry';
+import { dist, type Vec3 } from '@/lib/atlas3d/geometry';
 import type { AtlasSystem } from '@/lib/atlas3d/loader';
 
 export const BRAIN_BOX: [Vec3, Vec3] = [[-0.078, 1.54, -0.1], [0.078, 1.702, 0.09]];
@@ -44,6 +45,23 @@ export function meshTerritory(mesh: string, x: number, y: number, z: number): Te
 }
 
 export const brainSystems: AtlasSystem[] = ['nervous', 'cardiovascular', 'skeletal'];
+
+export const STATE_COLOR: Record<TissueState, [number, number, number]> = { normal: [168, 148, 148], oligemia: [250, 204, 21], penumbra: [52, 211, 120], core: [150, 30, 90], reperfused: [96, 165, 250] };
+export const stateCss = (s: TissueState) => `rgb(${STATE_COLOR[s].join(',')})`;
+
+/** Schematic leptomeningeal anastomoses: distal ACA/PCA ends joined to the nearest distal MCA ends. */
+export function collaterals(side: Side) {
+  const mca = BRANCHES.filter((b) => b.side === side && b.group === 'mca');
+  return BRANCHES.filter((b) => b.side === side && (b.group === 'aca' || b.group === 'pca')).map((donor) => {
+    const from = donor.points[donor.points.length - 1];
+    let best = mca[0];
+    for (const b of mca) if (dist(b.points[b.points.length - 1], from) < dist(best.points[best.points.length - 1], from)) best = b;
+    const to = best.points[best.points.length - 1];
+    const sign = side === 'l' ? 1 : -1;
+    const bulge: Vec3 = [(from[0] + to[0]) / 2 + sign * 0.008, (from[1] + to[1]) / 2 + 0.006, (from[2] + to[2]) / 2];
+    return { id: donor.id, points: [from, bulge, to] as Vec3[] };
+  });
+}
 
 export function GuidelineCard({ card, defaultOpen = false }: { card: Card; defaultOpen?: boolean }) {
   const source = SOURCES[card.source];

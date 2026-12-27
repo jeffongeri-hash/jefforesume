@@ -7,26 +7,8 @@ import { stateAt, surfaceRank, type PerfusionState } from '@/data/strokeAtlas/ma
 import { clotFor, OCCLUSION_BY_ID } from '@/data/strokeAtlas/syndromes';
 import type { Side } from '@/data/strokeAtlas/territories';
 import { LINKS } from '@/data/strokeAtlas/guidelines';
-import { dist, type Vec3 } from '@/lib/atlas3d/geometry';
-import { BRAIN_BOX, BRANCHES, brainPart, isCerebralVessel, meshTerritory, vesselBase } from './common';
+import { BRAIN_BOX, BRANCHES, STATE_COLOR, brainPart, collaterals, isCerebralVessel, meshTerritory, stateCss as css, vesselBase } from './common';
 import SliceCanvas, { type Modality } from './SliceCanvas';
-
-const STATE_COLOR: Record<TissueState, [number, number, number]> = { normal: [168, 148, 148], oligemia: [250, 204, 21], penumbra: [52, 211, 120], core: [150, 30, 90], reperfused: [96, 165, 250] };
-const css = (s: TissueState) => `rgb(${STATE_COLOR[s].join(',')})`;
-
-/** Schematic leptomeningeal anastomoses: distal ACA/PCA ends joined to the nearest distal MCA ends. */
-function collaterals(side: Side) {
-  const mca = BRANCHES.filter((b) => b.side === side && b.group === 'mca');
-  return BRANCHES.filter((b) => b.side === side && (b.group === 'aca' || b.group === 'pca')).map((donor) => {
-    const from = donor.points[donor.points.length - 1];
-    let best = mca[0];
-    for (const b of mca) if (dist(b.points[b.points.length - 1], from) < dist(best.points[best.points.length - 1], from)) best = b;
-    const to = best.points[best.points.length - 1];
-    const sign = side === 'l' ? 1 : -1;
-    const bulge: Vec3 = [(from[0] + to[0]) / 2 + sign * 0.008, (from[1] + to[1]) / 2 + 0.006, (from[2] + to[2]) / 2];
-    return { id: donor.id, points: [from, bulge, to] as Vec3[] };
-  });
-}
 
 export default function PerfusionView() {
   const [side, setSide] = useState<Side>('l');

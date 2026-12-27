@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import * as THREE from 'three';
 import SchematicViewer, { type SchematicScene } from '@/components/atlas3d/SchematicViewer';
 import { frac, mat, mesh, sphere, tube } from '@/components/atlas3d/kit3d';
@@ -108,6 +109,7 @@ export default function ReperfusionView() {
 
   return (
     <div className="space-y-3">
+      <p className="text-sm"><Link className="text-primary underline underline-offset-2" to="/stroke-atlas?view=pharmacology">Why the window? Time and tissue, doses, routes and other uses of these drugs</Link></p>
       <ChipRow label="Clot">
         <Chip active={kind === 'embolus'} onClick={() => setKind('embolus')}>Embolus (e.g. atrial fibrillation)</Chip>
         <Chip active={kind === 'plaque'} onClick={() => setKind('plaque')}>Thrombosis on plaque rupture</Chip>

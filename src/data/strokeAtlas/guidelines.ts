@@ -71,10 +71,11 @@ export const REPERFUSION_CARDS: Card[] = [
     title: 'Endovascular thrombectomy — anterior circulation', source: 'ais', cor: 'COR 1 / 2a (subgroups differ)',
     points: [
       'COR 1, 0–6 h: ICA or M1 occlusion, NIHSS ≥6, prestroke mRS 0–1, ASPECTS 3–10.',
-      'COR 1, 6–24 h, selected patients: age <80, NIHSS ≥6, mRS 0–1, ASPECTS 3–5 without significant mass effect (other late-window groups are selected by perfusion or clinical–core mismatch in the full guideline).',
+      'COR 1, 6–24 h: ICA or M1 occlusion, NIHSS ≥6, mRS 0–1, ASPECTS ≥6.',
+      'COR 1, 6–24 h, selected patients: age <80, NIHSS ≥6, mRS 0–1, ASPECTS 3–5 without significant mass effect.',
       'COR 2a, 0–6 h: age <80 with ASPECTS 0–2 without significant mass effect, or prestroke mRS 2 with ASPECTS ≥6.',
       'Bridge: give IV thrombolysis to eligible patients; do not wait to see if it works.',
-      'Medium and distal vessel occlusions: two recent trials showed no overall benefit; individualise.',
+      'Dominant proximal M2, 0–6 h: reasonable in selected patients (COR 2a, benefit uncertain). Nondominant or codominant M2, distal MCA, ACA and PCA occlusions: not recommended (COR 3: no benefit).',
     ],
   },
   {
@@ -85,7 +86,7 @@ export const REPERFUSION_CARDS: Card[] = [
     title: 'Blood pressure and glucose without thrombolysis', source: 'ais',
     points: [
       'Permissive hypertension is usual; if severe (commonly above 220/120) or another emergency demands it, lower by about 15% initially.',
-      'Treat glucose below 60 mg/dL; treating persistent values above 180 mg/dL is reasonable. Intensive 80–130 mg/dL control is not recommended.',
+      'Treat glucose below 60 mg/dL; for hyperglycaemia a target of 140–180 mg/dL is reasonable. Intensive 80–130 mg/dL control is not recommended.',
       'After successful thrombectomy, systolic targets below 140 mm Hg are harmful.',
     ],
   },
@@ -122,10 +123,11 @@ export const TIA_CARDS: Card[] = [
 
 export const PREVENTION_CARDS: Card[] = [
   {
-    title: 'Antiplatelet therapy', source: 'ais', cor: 'COR 2a (the specific group below)',
+    title: 'Antiplatelet therapy', source: 'ais', cor: 'COR 1 / 2a (groups differ)',
     points: [
-      'Noncardioembolic minor stroke or high-risk TIA: short dual antiplatelet therapy (aspirin + clopidogrel), typically 21 days, then a single agent.',
-      '2026 group: NIHSS ≤5 or ABCD² ≥4 at 24–72 h (or NIHSS 4–5 within 24 h), no thrombolysis, presumed atherosclerotic cause → 21 days of DAPT is reasonable. Classic trials enrolled NIHSS ≤3 or high-risk TIA within 24 h.',
+      'Aspirin within 48 h of ischaemic stroke onset (COR 1); after thrombolysis, normally once the 24 h scan is done.',
+      'COR 1: noncardioembolic stroke with NIHSS ≤3 or TIA with ABCD² ≥4, no thrombolysis → aspirin + clopidogrel (with a clopidogrel loading dose) started within 24 h, for 21 days, then a single agent.',
+      'COR 2a: NIHSS ≤5 or ABCD² ≥4 at 24–72 h (or NIHSS 4–5 within 24 h), no thrombolysis, presumed atherosclerotic cause → 21 days of DAPT is reasonable.',
       'Long-term dual therapy is not routine. Antiplatelets prevent; they do not reopen an occluded artery.',
     ],
   },

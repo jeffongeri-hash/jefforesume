@@ -1,4 +1,11 @@
-# Current request: neuropathy lab and stroke atlas
+# Current request: "Why the window?" pharmacology on the stroke atlas
+- [x] `/stroke-atlas?view=pharmacology`: time/tissue 3D timeline, fast vs slow progressor, cell cascade, windows and clocks.
+- [x] Drug cards with routes, label vs guideline, weight bands, indication comparison, support and complications.
+- [x] Older guideline cards corrected against the 2026 tables (late thrombectomy, smaller vessels, early antiplatelets, glucose).
+- [x] Tests, desktop and phone checks. Not published.
+- [ ] Owner: clinical review of doses and teaching text before relying on them.
+
+# Previous request: neuropathy lab and stroke atlas
 - [x] Neuropathy lab at `/nerve-atlas?view=neuropathy` with the learner-supplied lecture picture.
 - [x] Stroke atlas at `/stroke-atlas`: territories, perfusion, imaging, reperfusion, haemorrhage/TIA/prevention, cases.
 - [x] Menu, atlas cards, article list, cross-links, sitemap, tests, desktop and phone checks.

@@ -3,13 +3,17 @@ import TerritoryView from '@/components/strokeAtlas/TerritoryView';
 import PerfusionView from '@/components/strokeAtlas/PerfusionView';
 import ImagingView from '@/components/strokeAtlas/ImagingView';
 import ReperfusionView from '@/components/strokeAtlas/ReperfusionView';
+import PharmacologyView from '@/components/strokeAtlas/PharmacologyView';
 import PreventionView from '@/components/strokeAtlas/PreventionView';
 import CasesView from '@/components/strokeAtlas/CasesView';
 import { LINKS } from '@/data/strokeAtlas/guidelines';
+import { DRUG_SOURCES } from '@/data/strokeAtlas/drugs';
+import { WINDOW_SOURCES } from '@/data/strokeAtlas/window';
 
 const TABS = [
   { id: 'territories', label: 'Anatomy & territories' }, { id: 'perfusion', label: 'Perfusion lab' }, { id: 'imaging', label: 'Imaging' },
-  { id: 'reperfusion', label: 'Reperfusion' }, { id: 'prevention', label: 'Haemorrhage, TIA & prevention' }, { id: 'cases', label: 'Cases' },
+  { id: 'reperfusion', label: 'Reperfusion' }, { id: 'pharmacology', label: 'Why the window? • Pharmacology' },
+  { id: 'prevention', label: 'Haemorrhage, TIA & prevention' }, { id: 'cases', label: 'Cases' },
 ];
 
 const REFERENCES = [
@@ -21,6 +25,8 @@ const REFERENCES = [
   { label: '2021 AHA/ASA secondary prevention (ACC summary)', url: LINKS.prevention },
   { label: 'CT perfusion review (PMC6727131)', url: LINKS.ctpReview },
   { label: 'Acute stroke imaging chapter (NBK608608)', url: LINKS.imagingBook },
+  ...Object.values(WINDOW_SOURCES).filter((s) => s.url !== LINKS.ais),
+  ...Object.values(DRUG_SOURCES).filter((s) => ![LINKS.ais, LINKS.prevention].includes(s.url)),
   { label: 'BodyParts3D / Z-Anatomy model licence (CC BY-SA)', url: '/anatomy-models/License.txt' },
 ];
 
@@ -38,6 +44,7 @@ export default function StrokeAtlas() {
         if (view === 'perfusion') return <PerfusionView />;
         if (view === 'imaging') return <ImagingView />;
         if (view === 'reperfusion') return <ReperfusionView />;
+        if (view === 'pharmacology') return <PharmacologyView />;
         if (view === 'prevention') return <PreventionView />;
         if (view === 'cases') return <CasesView />;
         return <TerritoryView />;
