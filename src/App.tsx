@@ -30,6 +30,9 @@ const SearchResults = lazy(() => import("./pages/SearchResults"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Resume = lazy(() => import("./pages/Resume"));
+const FacialNerveBlockAtlas = lazy(() => import("./pages/FacialNerveBlockAtlas"));
+const AcutePainAtlas = lazy(() => import("./pages/AcutePainAtlas"));
+const OralAnesthesiaAtlas = lazy(() => import("./pages/OralAnesthesiaAtlas"));
 const FreedomCountdown = lazy(() => import("./pages/FreedomCountdown"));
 const DayTrip = lazy(() => import("./pages/DayTrip"));
 const Vacation = lazy(() => import("./pages/Vacation"));
@@ -269,6 +272,9 @@ const App = () => (
                 <Route path="/vascular-access-atlas" element={<VascularAccessAtlas />} />
                 <Route path="/vascular-atlas" element={<VascularAtlas />} />
                 <Route path="/stroke-atlas" element={<StrokeAtlas />} />
+                <Route path="/atlas/facial-nerve-blocks" element={<FacialNerveBlockAtlas />} />
+                <Route path="/atlas/acute-pain-pharmacology" element={<AcutePainAtlas />} />
+                <Route path="/atlas/oral-maxillofacial-anesthesia" element={<OralAnesthesiaAtlas />} />
                 <Route path="/ct-atlas" element={<CtAtlasPage atlas="ct" />} />
                 <Route path="/abdominal-ct-atlas" element={<CtAtlasPage atlas="abdomen" />} />
                 <Route path="/blog/:slug" element={<BlogDetail />} />

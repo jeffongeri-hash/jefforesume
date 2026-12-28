@@ -81,6 +81,14 @@ const Header = () => {
       ],
     },
     {
+      label: 'Pain & Regional Anesthesia',
+      items: [
+        { name: 'Facial Nerve Blocks', href: '/atlas/facial-nerve-blocks', icon: Activity, desc: 'Territories, landmarks and animated blocks' },
+        { name: 'Acute Pain Pharmacology', href: '/atlas/acute-pain-pharmacology', icon: Brain, desc: 'Nociception, drug targets and ED cases' },
+        { name: 'Oral & Maxillofacial Anesthesia', href: '/atlas/oral-maxillofacial-anesthesia', icon: Activity, desc: 'Teeth, jaws, dental blocks and abscess signs' },
+      ],
+    },
+    {
       label: 'Clinical Anatomy & Disease',
       items: [
         { name: 'MSK Anatomy Atlas', href: '/msk-anatomy-atlas', icon: Bone, desc: 'Interactive 3D anatomy modules' },

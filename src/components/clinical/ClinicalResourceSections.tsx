@@ -1,6 +1,6 @@
-import { ArrowUpRight, BookOpen, HeartPulse } from 'lucide-react';
+import { ArrowUpRight, BookOpen, HeartPulse, Syringe } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { EMERGENCY_RESOURCES, LONGITUDINAL_RESOURCES, type ClinicalResource } from '@/data/clinicalResources';
+import { EMERGENCY_RESOURCES, LONGITUDINAL_RESOURCES, PAIN_RESOURCES, type ClinicalResource } from '@/data/clinicalResources';
 
 function ResourceCard({ resource, emergency = false }: { resource: ClinicalResource; emergency?: boolean }) {
   return (
@@ -35,6 +35,20 @@ export default function ClinicalResourceSections() {
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {EMERGENCY_RESOURCES.map(resource => <ResourceCard key={resource.path} resource={resource} emergency />)}
+        </div>
+      </section>
+
+      <section aria-labelledby="pain-regional-heading" className="container-blog scroll-mt-28 border-t border-border py-10 md:py-12">
+        <div className="flex items-start gap-4">
+          <span className="rounded-lg bg-primary/10 p-3 text-primary"><Syringe className="h-6 w-6" aria-hidden="true" /></span>
+          <div>
+            <p className="kicker text-primary">Analgesia · nerve blocks · dental</p>
+            <h2 id="pain-regional-heading" className="mt-1 font-serif text-3xl text-foreground md:text-4xl">Pain &amp; Regional Anesthesia</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Three interactive atlases for clinician education: facial blocks, acute pain drugs and oral anesthesia.</p>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {PAIN_RESOURCES.map(resource => <ResourceCard key={resource.path} resource={resource} />)}
         </div>
       </section>
 

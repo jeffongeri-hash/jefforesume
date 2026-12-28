@@ -1,0 +1,20 @@
+import frontSkin from '@/assets/pain-atlas/face-front-skin.webp';
+import frontSkull from '@/assets/pain-atlas/face-front-skull.webp';
+import sideSkin from '@/assets/pain-atlas/face-side-skin.webp';
+import sideSkull from '@/assets/pain-atlas/face-side-skull.webp';
+import backSkin from '@/assets/pain-atlas/face-back-skin.webp';
+import backSkull from '@/assets/pain-atlas/face-back-skull.webp';
+import ear from '@/assets/pain-atlas/ear.webp';
+import orbit from '@/assets/pain-atlas/orbit.webp';
+import cheek from '@/assets/pain-atlas/cheek.webp';
+import chin from '@/assets/pain-atlas/chin.webp';
+import pathway from '@/assets/pain-atlas/pathway.webp';
+import mandibleMedial from '@/assets/pain-atlas/mandible-medial.webp';
+import maxillaSide from '@/assets/pain-atlas/maxilla-side.webp';
+import palate from '@/assets/pain-atlas/palate.webp';
+import openMouth from '@/assets/pain-atlas/open-mouth.webp';
+import toothSection from '@/assets/pain-atlas/tooth-section.webp';
+import skinInjury from '@/assets/pain-atlas/skin-injury.webp';
+import cordSection from '@/assets/pain-atlas/cord-section.webp';
+
+export const IMG = { frontSkin, frontSkull, sideSkin, sideSkull, backSkin, backSkull, ear, orbit, cheek, chin, pathway, mandibleMedial, maxillaSide, palate, openMouth, toothSection, skinInjury, cordSection };

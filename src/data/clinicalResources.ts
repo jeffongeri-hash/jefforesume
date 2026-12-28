@@ -59,6 +59,27 @@ export const EMERGENCY_RESOURCES: ClinicalResource[] = [
   },
 ];
 
+export const PAIN_RESOURCES: ClinicalResource[] = [
+  {
+    title: 'Facial Regional Nerve Blocks',
+    path: '/atlas/facial-nerve-blocks',
+    eyebrow: 'Territory and depth',
+    description: 'Face, ear and scalp territories on layered head views, trigeminal pathways, animated blocks, local anesthetic arithmetic and toxicity response.',
+  },
+  {
+    title: 'Acute Pain Pharmacology',
+    path: '/atlas/acute-pain-pharmacology',
+    eyebrow: 'Injury to perception',
+    description: 'Animated nociception, where each analgesic acts, organ risks and emergency department cases with AAFP, CDC and ADA sources.',
+  },
+  {
+    title: 'Oral & Maxillofacial Regional Anesthesia',
+    path: '/atlas/oral-maxillofacial-anesthesia',
+    eyebrow: 'Teeth, jaws and spaces',
+    description: 'Intraoral landmarks, mandible and maxilla views, a tooth-by-tooth block selector, pulpitis and airway danger signs.',
+  },
+];
+
 export const LONGITUDINAL_RESOURCES: ClinicalResource[] = [
   {
     title: 'Neural Anatomy & Pathophysiology Atlas',

@@ -1370,6 +1370,39 @@ export const blogPosts: Post[] = [
     tags: ["Neurology", "Stroke", "3D", "Emergency Medicine"]
   },
   {
+    title: "Facial Regional Nerve Block Atlas",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 28, 2026",
+    excerpt: "Face, ear and scalp nerve territories, animated blocks, landmarks and local anesthetic safety.",
+    image: businessPost,
+    slug: "facial-nerve-blocks",
+    href: "/atlas/facial-nerve-blocks",
+    tags: ["Regional Anesthesia", "Pain", "Procedures"]
+  },
+  {
+    title: "Acute Pain Pharmacology Atlas",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 28, 2026",
+    excerpt: "From injury to perception: drug targets, organ risks and emergency department pain cases.",
+    image: businessPost,
+    slug: "acute-pain-pharmacology",
+    href: "/atlas/acute-pain-pharmacology",
+    tags: ["Pain", "Pharmacology", "Emergency Medicine"]
+  },
+  {
+    title: "Oral & Maxillofacial Regional Anesthesia Atlas",
+    category: "HEALTHCARE",
+    subcategory: "Clinical Education",
+    date: "December 28, 2026",
+    excerpt: "Dental and jaw blocks tooth by tooth, pulpitis, abscess spread and airway danger signs.",
+    image: businessPost,
+    slug: "oral-maxillofacial-anesthesia",
+    href: "/atlas/oral-maxillofacial-anesthesia",
+    tags: ["Dental", "Regional Anesthesia", "Procedures"]
+  },
+  {
     title: "Vascular Access & Catheter Care Atlas",
     category: "HEALTHCARE",
     subcategory: "Clinical Education",
@@ -1561,6 +1594,9 @@ const AllPosts = () => {
     "pocus-atlas": "Procedures",
     "ultrasound-lab": "Procedures",
     "vascular-access-atlas": "Procedures",
+    "facial-nerve-blocks": "Pain & Regional Anesthesia",
+    "acute-pain-pharmacology": "Pain & Regional Anesthesia",
+    "oral-maxillofacial-anesthesia": "Pain & Regional Anesthesia",
     "procedural-companions-atlas": "Procedures",
     "sedation-master-atlas": "Procedures",
     "wound-burn-abscess-atlas": "Procedures",
