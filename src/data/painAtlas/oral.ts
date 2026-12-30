@@ -59,6 +59,33 @@ export const ORAL_BLOCKS: OralBlock[] = [
   { id: 'akinosi', label: 'Vazirani-Akinosi (specialist)', arch: 'lower', pulp: range(1, 8), buccal: range(1, 8), inner: range(1, 8), soft: 'Tongue and floor of mouth.', target: 'Pterygomandibular space with the mouth closed, level with the upper molar gum margin.', spread: 'Diffuses downward to inferior alveolar, lingual and often long buccal nerves.', limit: 'The option when trismus limits opening. Trismus itself may signal deep infection that needs imaging and airway assessment first. Buccal coverage varies.' },
 ];
 
+/** Validated URL state; infiltration always belongs to the selected tooth. */
+export function teethSelection(search: URLSearchParams) {
+  const block = ORAL_BLOCKS.find((b) => b.id === search.get('block')) ?? ORAL_BLOCKS.find((b) => b.id === 'ian')!;
+  const selected = TEETH.find((t) => t.key === search.get('tooth')) ?? TEETH.find((t) => t.key === 'lower-right-6')!;
+  const param = search.get('side');
+  const side: Side = block.id === 'infiltration' ? selected.side : param === 'left' || param === 'right' ? param : selected.side;
+  return { block, selected, side };
+}
+
+/** Preserve unrelated query parameters and explicit block side across selections. */
+export function updateTeethSelection(search: URLSearchParams, next: { block?: string; tooth?: string; side?: Side }) {
+  const current = teethSelection(search);
+  const result = new URLSearchParams(search);
+  result.set('view', 'teeth');
+  result.set('block', next.block ?? current.block.id);
+  result.set('tooth', next.tooth ?? current.selected.key);
+  const param = search.get('side');
+  result.set('side', next.side ?? (param === 'left' || param === 'right' ? param : current.side));
+  const resolved = teethSelection(result);
+  if (resolved.block.id === 'infiltration') {
+    // A side click selects the corresponding tooth, never a contralateral deposit.
+    if (next.side) result.set('tooth', `${resolved.selected.arch}-${next.side}-${resolved.selected.position}`);
+    result.set('side', teethSelection(result).selected.side);
+  }
+  return result;
+}
+
 export type Coverage = { pulp: boolean; partialPulp: boolean; buccal: boolean; inner: boolean };
 
 /** What a block on `side` is expected to numb at one tooth. Infiltration covers only the chosen tooth. */

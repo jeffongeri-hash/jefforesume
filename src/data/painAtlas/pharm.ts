@@ -147,6 +147,7 @@ export function medicationWarnings(selected: ProductId[]) {
   if (count('acetaminophen') > 1) out.push('Duplicate acetaminophen: total every product against one daily limit.');
   if (count('nsaid') > 1) out.push('Two NSAIDs together: more bleeding and kidney risk without useful extra analgesia. Choose one.');
   if (count('nsaid') && count('antiplatelet')) out.push('NSAID with aspirin: added GI bleeding, and some NSAIDs can blunt aspirin’s antiplatelet effect.');
+  if (count('opioid') > 1) out.push('Concurrent opioids can cause additive sedation and respiratory depression. Review the combined regimen; this is not a blanket contraindication.');
   if (count('opioid') && count('sedative')) out.push('Opioid with a sedative: serious risk of oversedation and respiratory depression.');
   return out;
 }

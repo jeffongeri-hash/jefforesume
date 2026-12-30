@@ -159,7 +159,7 @@ export function CautionsView() {
         <p>Tap what the patient is already taking.</p>
         <ChipRow label="Taking">{PRODUCTS.map((p) => <Chip key={p.id} active={list.includes(p.id)} onClick={() => setList((l) => (l.includes(p.id) ? l.filter((x) => x !== p.id) : [...l, p.id]))}>{p.label}</Chip>)}</ChipRow>
         <div role="status" aria-label="Medication check result">
-          {warnings.length ? <Bullets items={warnings} /> : <p className="text-muted-foreground">{list.length ? 'No duplicate or sedative overlap in this short list. This is not a full interaction check.' : 'Nothing selected.'}</p>}
+          {warnings.length ? <Bullets items={warnings} /> : <p className="text-muted-foreground">No overlap detected by these limited demo rules. This is not a full interaction check or assurance of safety.</p>}
         </div>
       </Card>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">

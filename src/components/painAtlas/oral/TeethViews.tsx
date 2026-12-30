@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Chip, ChipRow, Facts, Legend, Transport } from '@/components/atlas3d/ui';
-import { coverage, DANGER_SIGNS, DISEASE, ORAL_BLOCKS, PULP_CHAMBER, PULP_NERVES, TEETH, TOOTH_SIZE, toothSupply, type Side, type Tooth } from '@/data/painAtlas/oral';
+import { coverage, DANGER_SIGNS, DISEASE, ORAL_BLOCKS, PULP_CHAMBER, PULP_NERVES, TEETH, TOOTH_SIZE, teethSelection, updateTeethSelection, toothSupply, type Side, type Tooth } from '@/data/painAtlas/oral';
 import { PAIN_SOURCES } from '@/data/painAtlas/sources';
 import { IMG } from '../images';
 import Plate, { type PlateGlow, type PlateMark, type PlatePath, type PlateRegion } from '../Plate';
@@ -20,19 +20,17 @@ function place(t: Tooth): { x: number; y: number; r: number } {
 
 export function TeethView() {
   const [search, setSearch] = useSearchParams();
-  const block = ORAL_BLOCKS.find((b) => b.id === search.get('block')) ?? ORAL_BLOCKS.find((b) => b.id === 'ian')!;
-  const selected = TEETH.find((t) => t.key === search.get('tooth')) ?? TEETH.find((t) => t.key === 'lower-right-6')!;
-  const [side, setSide] = useState<Side>('right');
+  const { block, selected, side } = teethSelection(search);
   const [numbering, setNumbering] = useState<'universal' | 'fdi'>('universal');
   const supply = toothSupply(selected);
   const here = coverage(block, side, selected, selected.key);
-  const set = (next: { block?: string; tooth?: string }) => setSearch({ view: 'teeth', block: next.block ?? block.id, tooth: next.tooth ?? selected.key }, { replace: true });
+  const set = (next: { block?: string; tooth?: string; side?: Side }) => setSearch((previous) => updateTeethSelection(previous, next), { replace: true });
 
   return (
     <div className="space-y-4">
       <ChipRow label="Block or technique">{ORAL_BLOCKS.map((b) => <Chip key={b.id} active={b.id === block.id} onClick={() => set({ block: b.id })}>{b.label}</Chip>)}</ChipRow>
       <ChipRow label="Side of block">
-        {(['right', 'left'] as Side[]).map((s) => <Chip key={s} active={side === s} onClick={() => setSide(s)}>Patient’s {s}</Chip>)}
+        {(['right', 'left'] as Side[]).map((s) => <Chip key={s} active={side === s} onClick={() => set({ side: s })}>Patient’s {s}</Chip>)}
         <Chip active={numbering === 'universal'} onClick={() => setNumbering('universal')}>Universal numbers</Chip>
         <Chip active={numbering === 'fdi'} onClick={() => setNumbering('fdi')}>FDI numbers</Chip>
       </ChipRow>
