@@ -64,6 +64,14 @@ const Header = () => {
       ],
     },
     {
+      label: 'Procedure Labs',
+      items: [
+        { name: 'Procedure Lab — Emergency Medicine', href: '/procedure-lab', icon: Stethoscope, desc: 'Emergency procedures and specialist modules' },
+        { name: 'Joint Aspiration & Ultrasound Lab', href: '/joint-aspiration-lab', icon: ScanLine, desc: 'Joint landmarks and simulated ultrasound' },
+        { name: 'Wound Dressing & Hemostasis Lab', href: '/wound-care-lab', icon: Activity, desc: 'Wound care, dressings and bleeding control' },
+      ],
+    },
+    {
       label: 'CT Atlases',
       items: [
         { name: 'Head & Trunk CT Atlas', href: '/ct-atlas', icon: ScanLine, desc: 'Head, chest and trunk CT anatomy in three planes' },
