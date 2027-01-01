@@ -8,6 +8,24 @@ export type ClinicalResource = {
 
 export const EMERGENCY_RESOURCES: ClinicalResource[] = [
   {
+    title: 'Procedure Lab — Emergency Medicine',
+    path: '/procedure-lab',
+    eyebrow: 'Interactive emergency procedures',
+    description: 'Procedure anatomy, specialist joints, synthetic ultrasound localization and wound care. Educational diagrams for trained clinicians, not diagnostic scans or procedural depth guides.',
+  },
+  {
+    title: 'Joint Aspiration & Ultrasound Lab',
+    path: '/joint-aspiration-lab',
+    eyebrow: 'Joints and localization',
+    description: 'Joint compartments, approach comparisons and synthetic ultrasound scenarios with specialist targets. Supervised training and clinical protocols remain essential.',
+  },
+  {
+    title: 'Wound Dressing & Hemostasis Lab',
+    path: '/wound-care-lab',
+    eyebrow: 'Dressings, mechanisms and evidence',
+    description: 'Interactive wound dressings, hemostasis mechanisms and literature summaries for clinician education, not patient-specific recommendations.',
+  },
+  {
     title: 'Emergency Pathophysiology Atlas',
     path: '/pathophysiology-atlas',
     eyebrow: 'Independent emergency medicine atlas',

@@ -102,6 +102,7 @@ const InheritedHemostasisLesson = lazy(() => import("./pages/InheritedHemostasis
 const HemorrhagicShockLesson = lazy(() => import("./pages/HemorrhagicShockLesson"));
 const CtAtlasPage = lazy(() => import("./pages/CtAtlasPage"));
 const MskMovementMechanics = lazy(() => import("./pages/MskMovementMechanics"));
+const ProcedureLab = lazy(() => import("./pages/ProcedureLab"));
 const UltrasoundLab = lazy(() => import("./pages/UltrasoundLab"));
 const NerveAtlas = lazy(() => import("./pages/NerveAtlas"));
 const VascularAtlas = lazy(() => import("./pages/VascularAtlas"));
@@ -267,6 +268,9 @@ const App = () => (
                 <Route path="/msk-anatomy-atlas/upper-extremity/elbow-forearm" element={<MskAnatomyAtlas />} />
                 <Route path="/msk-anatomy-atlas/upper-extremity/wrist-hand" element={<MskAnatomyAtlas />} />
                 <Route path="/msk-anatomy-atlas/upper-extremity/shoulder" element={<MskAnatomyAtlas />} />
+                <Route path="/procedure-lab" element={<ProcedureLab />} />
+                <Route path="/joint-aspiration-lab" element={<ProcedureLab />} />
+                <Route path="/wound-care-lab" element={<ProcedureLab />} />
                 <Route path="/ultrasound-lab" element={<UltrasoundLab />} />
                 <Route path="/nerve-atlas" element={<NerveAtlas />} />
                 <Route path="/vascular-access-atlas" element={<VascularAccessAtlas />} />

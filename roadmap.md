@@ -1,4 +1,8 @@
-# Current request: Vascular Access & Catheter Care Atlas
+# Current request: Procedure Lab integration
+- [x] Copy all eight supplied files verbatim and add three lazy entry routes and clinical resource links.
+- [x] Verified all eight files byte-identical, 41 modules, 13 specialist joints and 19 dressings; desktop/mobile defaults, deep links and navigation pass; build OK. No publishing requested.
+
+# Previous request: Vascular Access & Catheter Care Atlas
 - [x] `/vascular-access-atlas`: 3D device routes and close-ups, selection and precautions, ASRA PICC/POCUS summary, ultrasound lab, tip navigation, care checklists, complications and quiz.
 - [x] Links from the menu, atlas cards, article list, circulation atlas, SonoLab access windows and POCUS atlas; sitemap.
 - [x] Tests, desktop and phone checks. Not published.
